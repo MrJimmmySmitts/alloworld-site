@@ -1,0 +1,47 @@
+# alloworld-site
+
+AlloWorld's website: the landing page for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up),
+where the app is downloaded. Plain static files (HTML, CSS, one small script), no build
+step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
+
+© 2026 AlloWorld, all rights reserved.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The landing page: features, free and full, privacy, downloads |
+| `privacy/number-go-up/index.html` | The app's privacy policy, at an address that never changes (stores link to it) |
+| `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
+| `downloads.js` | Points the download links at the files of the app's latest GitHub release |
+| `images/` | The app's icon and screenshots of the Town Square and Mini view |
+
+## How it follows the app
+
+- **Colours, sizes and fonts** are the app's tokens (`numbergoup/design.py` and
+  `numbergoup/palette.py`, the default theme), listed at the top of `styles.css`. Change
+  them there, never as a number in a rule.
+- **Downloads** need no edit for a new release: `downloads.js` asks GitHub for the latest
+  published release and links its files by their endings (`-setup.exe`,
+  `-android.apk`, ...). Without the script every link opens the latest release's page.
+  A draft release isn't "latest" until it's published.
+- **The privacy page** is made from the app's `docs/privacy.md`. When the policy
+  changes, change it there first, then here.
+- **Screenshots** come from the app's `task shots` (on a real screen,
+  `QT_QPA_PLATFORM=windows`), saved as WebP.
+
+## Trying it
+
+```
+python -m http.server 8000
+```
+
+then open <http://localhost:8000>.
+
+## The domain
+
+The site is served at the repository's github.io address until the domain is ready. To
+move it to the domain: add a `CNAME` file holding the domain (for example
+`alloworld.com.au`), set the custom domain in the repository's Pages settings, and point
+the domain's DNS at GitHub Pages (`A` records for the bare domain, a `CNAME` for `www`),
+then turn on "Enforce HTTPS".
