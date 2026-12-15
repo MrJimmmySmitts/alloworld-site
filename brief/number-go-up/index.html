@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art and audio brief: Number Go Up | AlloWorld</title>
+<meta name="description" content="The icons, images, sounds and music Number Go Up needs, for its artist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/png" href="../../images/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="brief.css">
+<script src="brief.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Number Go Up, home">
+      <img src="../../images/icon.png" alt="" width="32" height="32">
+      Number Go Up
+    </a>
+    <nav aria-label="Brief">
+      <a href="#look">Look and feel</a>
+      <a href="#art">Art</a>
+      <a href="#audio">Audio</a>
+      <a class="keep" href="#talk">Comments and uploads</a>
+    </nav>
+  </div>
+</header>
+
+<div class="toolbar" role="region" aria-label="Filling in">
+  <div class="wrap">
+    <span id="state" class="muted small" aria-live="polite"></span>
+    <div class="tools">
+      <button type="button" class="button secondary small-button" id="edit">Fill in</button>
+      <button type="button" class="button secondary small-button" id="save" hidden>Save answers file</button>
+      <label class="button secondary small-button" id="load-label" hidden>Load answers file
+        <input type="file" id="load" accept="application/json,.json" hidden></label>
+      <button type="button" class="button secondary small-button" id="clear" hidden>Forget my edits</button>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap brief">
+  <section class="intro">
+    <p class="kicker">Art and audio brief</p>
+    <h1>Number Go Up</h1>
+    <p class="lead">The icons, images, sound effects and music the app needs. Each item says
+      where it appears and what the app uses there now; what it should become is still to be
+      decided, in the fields below.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-about">
+    <div class="banner"><h2 id="h-about">About the app</h2></div>
+    <div class="panel-body prose-in">
+      <p>Number Go Up is a task tracker, journal and note taker that plays like an RPG.
+        Everyday jobs are quests: each task has a rarity (Common, Uncommon, Rare, Epic or
+        Legendary), trains one of six stats (Strength, Dexterity, Constitution,
+        Intelligence, Wisdom and Charisma), and pays out XP and coins.</p>
+      <p>Its home is <strong>the Town Square</strong>, a grid of panels: the Bounty Board
+        (today's tasks), the Character sheet, the Coffers (a budget), the Calendar, the
+        Journal, Notes, the Quest Board and Side Quests (small games). It runs on Windows
+        and Linux, with an Android companion that syncs over Wi-Fi. It is free, works
+        offline, and has no accounts.</p>
+      <p>Finishing a task is the moment that matters most. The player holds a task until a
+        ring fills; it snaps, a chime plays, coins burst out, the XP counts up, and rarer
+        tasks get a bigger finish. It is heard and seen many times a day.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-brief">
+    <div class="banner"><h2 id="h-brief">The brief</h2></div>
+    <div class="panel-body"><div class="fields" data-group="brief"></div></div>
+  </section>
+
+  <section class="panel" id="look" aria-labelledby="h-look">
+    <div class="banner"><h2 id="h-look">Look and feel</h2></div>
+    <div class="panel-body">
+      <div class="fields" data-group="look"></div>
+      <h3 class="sub">What the app uses now</h3>
+      <p class="muted small">For reference: the colours and fonts on screen today, from the
+        app's design tokens. Whether the art follows them is decided above.</p>
+      <div id="swatches" class="swatches"></div>
+      <p class="small"><strong>Fonts:</strong> DM Serif Display for titles, DM Sans for
+        everything else. <strong>Shapes:</strong> a 4 px grid, corners of 4, 8, 12, 16 and
+        28 px, flat tones with no gradients; panels open with a banner over a line in the
+        highlight colour. Players can pick 5 backgrounds and 5 highlight colours.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-files">
+    <div class="banner"><h2 id="h-files">Files and delivery</h2></div>
+    <div class="panel-body">
+      <div class="fields" data-group="files"></div>
+      <p class="muted small">What the app can play and show today: pictures as PNG, sound
+        effects as WAV (made in code, 16-bit mono), music as MP3. Stat emblems and most icons
+        are drawn in code, so new ones need a small change to the app either way.</p>
+    </div>
+  </section>
+
+  <section id="art" aria-labelledby="h-art">
+    <div class="section-head">
+      <p class="kicker">Section 1</p>
+      <h2 id="h-art">Art: icons and images</h2>
+      <p><span class="tag now">In the app</span> exists now and would be replaced.
+        <span class="tag idea">Suggested</span> is new: keep it or mark it Not needed.</p>
+    </div>
+    <div class="items" data-list="art"></div>
+    <button type="button" class="button secondary add" data-add="art" hidden>Add an art item</button>
+  </section>
+
+  <section id="audio" aria-labelledby="h-audio">
+    <div class="section-head">
+      <p class="kicker">Section 2</p>
+      <h2 id="h-audio">Audio: sound effects and music</h2>
+      <p>Every effect is made in code today. Finishing a task plays several of them mixed
+        together (charge, snap, chime, coins, ticks and the rarity's ending), so each is a
+        separate item.</p>
+    </div>
+    <div class="items" data-list="audio"></div>
+    <button type="button" class="button secondary add" data-add="audio" hidden>Add an audio item</button>
+  </section>
+
+  <section class="panel" id="talk" aria-labelledby="h-talk">
+    <div class="banner"><h2 id="h-talk">Comments and uploads</h2></div>
+    <div class="panel-body prose-in">
+      <p>Questions, comments and work in progress go in one GitHub Discussion (a free GitHub
+        account is needed to post). Name each upload by its item's ID, such as
+        <code>A-02-coin.png</code>. GitHub takes images and some files directly; put sounds,
+        SVGs and source files in a .zip.</p>
+      <p id="talk-link" class="muted">The Discussion's link will be here.</p>
+      <p class="muted small">This page and the Discussion are public. Keep rates, budgets
+        and contracts to private messages.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AlloWorld. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="../../privacy/number-go-up/">Privacy policy</a>
+      <a href="../../licence/number-go-up/">Licence</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
