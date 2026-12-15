@@ -11,7 +11,11 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | Path | What it is |
 | --- | --- |
 | `index.html` | The landing page: features, free and full, privacy, downloads |
-| `privacy/number-go-up/index.html` | The app's privacy policy, at an address that never changes (stores link to it) |
+| `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
+| `support/` | Where to get help, forgotten passwords, the full version |
+| `licence/number-go-up/` | The app's end-user licence |
+| `privacy/number-go-up/` | The app's privacy policy, at an address that never changes (stores link to it) |
+| `tools/build_pages.py` | Makes the pages above from the app's own docs |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of the app's latest GitHub release |
 | `images/` | The app's icon and screenshots of the Town Square and Mini view |
@@ -25,8 +29,13 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
   published release and links its files by their endings (`-setup.exe`,
   `-android.apk`, ...). Without the script every link opens the latest release's page.
   A draft release isn't "latest" until it's published.
-- **The privacy page** is made from the app's `docs/privacy.md`. When the policy
-  changes, change it there first, then here.
+- **The document pages** (install guides, licence, privacy policy) are made from the
+  app's own files (`docs/install-desktop.md`, `docs/install-android.md`, `LICENSE`,
+  `docs/privacy.md`) by `tools/build_pages.py`, so the words live in one place. Change
+  them in the app's repository, then run `python tools/build_pages.py` here (it finds the
+  app's checkout beside this one) and commit the pages. The install pages keep only the
+  sections for people installing, not building; the support page's words are in the
+  script.
 - **Screenshots** come from the app's `task shots` (on a real screen,
   `QT_QPA_PLATFORM=windows`), saved as WebP.
 

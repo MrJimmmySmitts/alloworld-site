@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing on Windows and Linux: Number Go Up | AlloWorld</title>
+<meta name="description" content="How to install Number Go Up on Windows and Linux.">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/png" href="../../images/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Number Go Up, home">
+      <img src="../../images/icon.png" alt="" width="32" height="32">
+      Number Go Up
+    </a>
+    <nav aria-label="Main">
+      <a href="../../install/windows-linux/">Windows and Linux</a>
+      <a href="../../install/android/">Android</a>
+      <a href="../../support/">Support</a>
+      <a class="keep" href="../../#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article class="prose">
+<p class="kicker">Install</p>
+<h1>Installing on Windows and Linux</h1>
+<p class="lead">The downloads don't need Python or anything else installed first.</p>
+<h2>Windows</h2>
+<ol>
+  <li>Download <code>NumberGoUp-&lt;version&gt;-setup.exe</code> and run it.</li>
+  <li>If <strong>Windows protected your PC</strong> appears, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+  <li>It installs for you only (no admin password) and adds Number Go Up to the Start menu. Tick the box for a desktop shortcut too, if you like.</li>
+</ol>
+<p>Updating: run the newer installer; it replaces the old version. Uninstalling (Settings, Apps) leaves your profiles alone: they're in <code>%APPDATA%\NumberGoUp</code>.</p>
+<p>Rather not install? <code>NumberGoUp-&lt;version&gt;-windows-x64.zip</code> holds the same program: unzip it anywhere and run <code>NumberGoUp.exe</code>.</p>
+<h2>Linux</h2>
+<ol>
+  <li>Download <code>NumberGoUp-&lt;version&gt;-linux-x86_64.AppImage</code>.</li>
+  <li>Make it runnable: <code>chmod +x NumberGoUp-*.AppImage</code> (or the file's Properties, Permissions), then run it. (Some systems need <code>libfuse2</code> for AppImages.)</li>
+</ol>
+<p>Or unpack <code>NumberGoUp-&lt;version&gt;-linux-x86_64.tar.gz</code> and run <code>NumberGoUp/NumberGoUp</code>. Profiles are in <code>~/.local/share/numbergoup</code> (or <code>$XDG_DATA_HOME/numbergoup</code>).</p>
+<h2>Syncing with a phone</h2>
+<p>The computer and the phone find each other on your Wi-Fi. If your firewall asks whether Number Go Up may use the network, allow it on private networks (it listens on TCP port 47474 and UDP port 47475, on your local network only).</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AlloWorld. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="../../privacy/number-go-up/">Privacy policy</a>
+      <a href="../../licence/number-go-up/">Licence</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
