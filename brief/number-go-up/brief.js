@@ -24,8 +24,7 @@ const LOOK_FIELDS = [
   { key: "style", label: "Visual style", long: true },
   { key: "colours", label: "Colours for the art", long: true },
   { key: "sound", label: "Sound and music feel", long: true },
-  { key: "references", label: "References", hint: "Links to pictures, games or music to look at or listen to", long: true },
-  { key: "avoid", label: "Things to avoid", wide: true, long: true },
+  { key: "references", label: "References", hint: "Links to pictures, games or music to look at or listen to", wide: true, long: true },
 ];
 
 const FILE_FIELDS = [
