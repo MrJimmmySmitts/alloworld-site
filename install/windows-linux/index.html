@@ -46,6 +46,10 @@
   <li>Make it runnable: <code>chmod +x NumberGoUp-*.AppImage</code> (or the file's Properties, Permissions), then run it. (Some systems need <code>libfuse2</code> for AppImages.)</li>
 </ol>
 <p>Or unpack <code>NumberGoUp-&lt;version&gt;-linux-x86_64.tar.gz</code> and run <code>NumberGoUp/NumberGoUp</code>. Profiles are in <code>~/.local/share/numbergoup</code> (or <code>$XDG_DATA_HOME/numbergoup</code>).</p>
+<h3>Troubleshooting: it closes by itself on Linux</h3>
+<p>Version 0.7.0 can crash ("Segmentation fault") on Linux desktops that use Wayland, which most now do, Ubuntu's among them: it faded its windows in a way Wayland doesn't support. Later versions don't. On 0.7.0, start it on X11 instead (through XWayland, which Wayland desktops include):</p>
+<pre><code>QT_QPA_PLATFORM=xcb ./NumberGoUp-0.7.0-linux-x86_64.AppImage</code></pre>
+<p>Under Wayland, windows open and close without fading, and the mini window can't be pinned on top (Wayland doesn't let an app do either); everything else is the same.</p>
 <h2>Syncing with a phone</h2>
 <p>The computer and the phone find each other on your Wi-Fi. If your firewall asks whether Number Go Up may use the network, allow it on private networks (it listens on TCP port 47474 and UDP port 47475, on your local network only).</p>
 </article>
