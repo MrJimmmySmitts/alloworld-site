@@ -1,22 +1,5 @@
 {
-  "fields": {
-    "discussion": "https://github.com/MrJimmmySmitts/alloworld-site/discussions/1",
-    "from": "AlloWorld",
-    "artist": "\"The artist who shall not be named\"",
-    "deadline": "Heat death of the universe",
-    "delivery": "Shared Google Drive? Github uploads work too",
-    "rights": "We will discuss this",
-    "look.mood": "Peaceful RPG Village",
-    "look.style": "It might be a village but I still want the vast majority of the UI to remain clean. This does mean we can go kinda buck wild with the focus points, namely the icons.",
-    "look.colours": "I think we are on the same vibe when it comes to colour schemes, though I'm still not happy with this set I have lol.",
-    "look.sound": "Distinct, short tunes, have to be pleasing to hear over and over.\n\nMusic I would like for the basic town square to be some light background ambience, something that you would be happy to have running quietly in the background while you do other stuff.",
-    "look.references": "Stardew is an obvious reference for sound design, it's kind of peak. Art wise I would like to go with a pixelated feel for icons and things, which would lend toward a more 8-Bit sound design, but I am open to suggestions",
-    "files.icons": "Pixel art, PNG with a transparent background, one file per icon, drawn at the size it is shown: 24×24 px for stat emblems, category icons, tab icons, panel emblems and title bar buttons; 32×32 for the coin and sound pack emblems; 64×64 for game icons and the prize box. The app scales pixel art up by whole steps with no blurring, so no larger copies are needed. For tab icons, an outline and a filled (selected) version.",
-    "files.images": "Pixel art PNG. The app icon at 64×64, plus a hand-tuned 16×16 for the taskbar; the app makes every other size from these. Store graphics drawn small and scaled up without smoothing: the Play Store's 1024×500 from 256×125 (4×), itch.io's 630×500 from 315×250 (2×). Empty page pictures at 128×96. Source files too: Aseprite (.aseprite) or a layered PSD.",
-    "files.effects": "WAV, 16-bit, mono, 22,050 Hz (what the app makes and plays now). Trimmed tight, with no silence before the sound starts. Each layer of finishing a task (S-01 to S-11) as its own file, since the app mixes them; one file per pitch or version (5 chimes, 5 coins, 5 charge lengths).",
-    "files.music": "MP3, stereo, 44,100 Hz, at least 192 kbps, made to loop without a gap or click (the app plays it on a loop). A WAV master too.",
-    "files.naming": "The item's ID, then its name, then a number for each version, lower case with hyphens: A-03-coin.png, A-12-tab-calendar-filled.png, S-03-chime-1.wav, S-22-town-theme.mp3."
-  },
+  "comments": {},
   "items": {},
   "extra": {
     "art": [],

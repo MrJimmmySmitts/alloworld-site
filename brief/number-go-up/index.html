@@ -23,9 +23,9 @@
     </a>
     <nav aria-label="Brief">
       <a href="#look">Look and feel</a>
+      <a href="#files">Files</a>
       <a href="#art">Art</a>
-      <a href="#audio">Audio</a>
-      <a class="keep" href="#talk">Comments and uploads</a>
+      <a class="keep" href="#audio">Audio</a>
     </nav>
   </div>
 </header>
@@ -47,56 +47,107 @@
   <section class="intro">
     <p class="kicker">Art and audio brief</p>
     <h1>Number Go Up</h1>
-    <p class="lead">The icons, images, sound effects and music the app needs. Each item says
-      where it appears and what the app uses there now; what it should become is still to be
-      decided, in the fields below.</p>
+    <p class="lead">The icons, images, sound effects and music the app needs.</p>
   </section>
 
   <section class="panel" aria-labelledby="h-about">
     <div class="banner"><h2 id="h-about">About the app</h2></div>
     <div class="panel-body prose-in">
-      <p>Number Go Up is a task tracker, journal and note taker that plays like an RPG.
-        Everyday jobs are quests: each task has a rarity (Common, Uncommon, Rare, Epic or
-        Legendary), trains one of six stats (Strength, Dexterity, Constitution,
-        Intelligence, Wisdom and Charisma), and pays out XP and coins.</p>
-      <p>Its home is <strong>the Town Square</strong>, a grid of panels: the Bounty Board
-        (today's tasks), the Character sheet, the Coffers (a budget), the Calendar, the
-        Journal, Notes, the Quest Board and Side Quests (small games). It runs on Windows
-        and Linux, with an Android companion that syncs over Wi-Fi. It is free, works
-        offline, and has no accounts.</p>
-      <p>Finishing a task is the moment that matters most. The player holds a task until a
-        ring fills; it snaps, a chime plays, coins burst out, the XP counts up, and rarer
-        tasks get a bigger finish. It is heard and seen many times a day.</p>
+      <p>A task tracker and journal that plays like an RPG: tasks have rarities, train six
+        stats and pay out XP and coins. It works on Windows, Linux and Android, and is still
+        early: the screens are working skeletons waiting for their art.</p>
+      <div class="comments" data-comments="about"></div>
     </div>
   </section>
 
   <section class="panel" aria-labelledby="h-brief">
     <div class="banner"><h2 id="h-brief">The brief</h2></div>
-    <div class="panel-body"><div class="fields" data-group="brief"></div></div>
+    <div class="panel-body">
+      <dl class="facts-grid">
+        <div><dt>From</dt><dd>AlloWorld</dd></div>
+        <div><dt>Artist</dt><dd>The artist who shall not be named</dd></div>
+        <div><dt>Deadline</dt><dd>None: take the time the work needs</dd></div>
+        <div><dt>Rights and credit</dt><dd>To be agreed between us, in private</dd></div>
+        <div><dt>Talking</dt><dd><a href="https://github.com/MrJimmmySmitts/alloworld-site/discussions/1">The brief's GitHub Discussion</a></dd></div>
+        <div><dt>Files</dt><dd>A shared Google Drive folder (see Files and delivery)</dd></div>
+      </dl>
+      <div class="comments" data-comments="brief"></div>
+    </div>
   </section>
 
   <section class="panel" id="look" aria-labelledby="h-look">
     <div class="banner"><h2 id="h-look">Look and feel</h2></div>
     <div class="panel-body">
-      <div class="fields" data-group="look"></div>
-      <h3 class="sub">What the app uses now</h3>
-      <p class="muted small">For reference: the colours and fonts on screen today, from the
-        app's design tokens. Whether the art follows them is decided above.</p>
+      <dl class="facts-grid">
+        <div><dt>Mood</dt><dd>A peaceful RPG village.</dd></div>
+        <div><dt>Style</dt><dd>The interface stays clean and quiet. The icons are the focus
+          points, so they can be bold and full of character.</dd></div>
+        <div><dt>Art</dt><dd>Pixel art for icons and pictures.</dd></div>
+        <div><dt>Colours</dt><dd>The app's colours below are a starting point, not final:
+          suggestions are welcome.</dd></div>
+        <div><dt>Sound</dt><dd>Distinct, short tunes that are still pleasing the hundredth time.
+          Stardew Valley is the reference. Pixel art leans towards 8-bit sound; open to
+          suggestions.</dd></div>
+        <div><dt>Music</dt><dd>Light background ambience for the Town Square: something you'd
+          happily leave running quietly while doing other things.</dd></div>
+      </dl>
+      <h3 class="sub">The app's colours and fonts now</h3>
       <div id="swatches" class="swatches"></div>
       <p class="small"><strong>Fonts:</strong> DM Serif Display for titles, DM Sans for
-        everything else. <strong>Shapes:</strong> a 4 px grid, corners of 4, 8, 12, 16 and
-        28 px, flat tones with no gradients; panels open with a banner over a line in the
-        highlight colour. Players can pick 5 backgrounds and 5 highlight colours.</p>
+        everything else. Flat tones, no gradients. Players can pick 5 backgrounds and 5
+        highlight colours, so art should sit well on any dark background.</p>
+      <div class="comments" data-comments="look"></div>
     </div>
   </section>
 
-  <section class="panel" aria-labelledby="h-files">
+  <section class="panel" id="files" aria-labelledby="h-files">
     <div class="banner"><h2 id="h-files">Files and delivery</h2></div>
-    <div class="panel-body">
-      <div class="fields" data-group="files"></div>
-      <p class="muted small">What the app can play and show today: pictures as PNG, sound
-        effects as WAV (made in code, 16-bit mono), music as MP3. Stat emblems and most icons
-        are drawn in code, so new ones need a small change to the app either way.</p>
+    <div class="panel-body prose-in">
+      <h3 class="sub first">How work arrives</h3>
+      <ol>
+        <li><strong>Sketch.</strong> A rough version goes in the shared Google Drive folder, and
+          a note in the Discussion says it's there.</li>
+        <li><strong>Review.</strong> AlloWorld says OK or asks for changes, in the Discussion.</li>
+        <li><strong>Final.</strong> The finished files go in the folder. The item's status on
+          this page moves from To do, to In progress, to Review, to Done.</li>
+      </ol>
+      <p>The folder's link is sent privately. It has three folders: <code>art</code>,
+        <code>audio</code> and <code>source</code>. Work on the P1 items first.</p>
+
+      <h3 class="sub">Pictures</h3>
+      <ul>
+        <li>Pixel art, as PNG with a transparent background, one file per picture.</li>
+        <li>Drawn at the size listed on each item, and no larger: the app scales pixel art up
+          by whole steps with no blurring.</li>
+        <li>Store graphics are drawn small and scaled up the same way: the Play Store's
+          1024×500 from 256×125, itch.io's 630×500 from 315×250.</li>
+        <li>Source files go in <code>source</code>: Aseprite (.aseprite) or a layered PSD.</li>
+      </ul>
+
+      <h3 class="sub">Sound effects</h3>
+      <ul>
+        <li>WAV, 16-bit, mono, 22,050 Hz, at the length listed on each item.</li>
+        <li>Trimmed tight: no silence before the sound starts, and a short natural tail.</li>
+        <li>One file per version: finishing a task plays several sounds at once (charge, snap,
+          chime, coins, ticks and an ending), and the app mixes them itself.</li>
+      </ul>
+
+      <h3 class="sub">Music</h3>
+      <ul>
+        <li>MP3, stereo, 44,100 Hz, 192 kbps or more, plus a WAV master in <code>source</code>.</li>
+        <li>Made to loop: the end runs into the start with no gap or click.</li>
+      </ul>
+
+      <h3 class="sub">Names</h3>
+      <p>The item's ID, its name, then a number for each version, in lower case with hyphens:
+        <code>A-03-coin.png</code>, <code>A-12-tab-calendar-filled.png</code>,
+        <code>S-03-chime-1.wav</code>, <code>S-22-town-theme.mp3</code>. A changed file keeps
+        its name with <code>-v2</code>, <code>-v3</code> on the end.</p>
+
+      <h3 class="sub">Your own work</h3>
+      <p>Everything delivered is your own work. If any part comes from somewhere else (a
+        sample, a font, a tool that makes art), say what and where.</p>
+      <div class="comments" data-comments="files"></div>
     </div>
   </section>
 
@@ -104,38 +155,25 @@
     <div class="section-head">
       <p class="kicker">Section 1</p>
       <h2 id="h-art">Art: icons and images</h2>
-      <p>Only pictures styling can't make: icons and larger images. Moments such as rarity,
-        levelling up and the hold ring are styled in the app and aren't listed.</p>
-      <p><span class="tag now">In the app</span> exists now and would be replaced.
-        <span class="tag idea">Suggested</span> is new: keep it or mark it Not needed.</p>
+      <p>Pictures styling can't make. <span class="tag now">In the app</span> replaces
+        something there now; <span class="tag idea">New</span> is new. P1 is needed first, P3
+        last.</p>
     </div>
     <div class="items" data-list="art"></div>
     <button type="button" class="button secondary add" data-add="art" hidden>Add an art item</button>
+    <div class="comments section-comments" data-comments="art"></div>
   </section>
 
   <section id="audio" aria-labelledby="h-audio">
     <div class="section-head">
       <p class="kicker">Section 2</p>
       <h2 id="h-audio">Audio: sound effects and music</h2>
-      <p>Every effect is made in code today. Finishing a task plays several of them mixed
-        together (charge, snap, chime, coins, ticks and the rarity's ending), so each is a
-        separate item.</p>
+      <p>Every effect is made in code today. Lengths are a guide, except the charge, which
+        must match how long a task is held.</p>
     </div>
     <div class="items" data-list="audio"></div>
     <button type="button" class="button secondary add" data-add="audio" hidden>Add an audio item</button>
-  </section>
-
-  <section class="panel" id="talk" aria-labelledby="h-talk">
-    <div class="banner"><h2 id="h-talk">Comments and uploads</h2></div>
-    <div class="panel-body prose-in">
-      <p>Questions, comments and work in progress go in one GitHub Discussion (a free GitHub
-        account is needed to post). Name each upload by its item's ID, such as
-        <code>A-02-coin.png</code>. GitHub takes images and some files directly; put sounds,
-        SVGs and source files in a .zip.</p>
-      <p id="talk-link" class="muted">The Discussion's link will be here.</p>
-      <p class="muted small">This page and the Discussion are public. Keep rates, budgets
-        and contracts to private messages.</p>
-    </div>
+    <div class="comments section-comments" data-comments="audio"></div>
   </section>
 </main>
 

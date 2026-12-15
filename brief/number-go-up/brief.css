@@ -22,6 +22,19 @@ button.button { font-family: var(--sans); }
   font-size: 14px; background: var(--raised); padding: 1px var(--space-xs); border-radius: var(--corner-s);
 }
 .sub { margin-top: var(--space-xl); font-size: 18px; color: var(--accent); }
+.sub.first { margin-top: 0; }
+.prose-in h3 + p, .prose-in h3 + ul, .prose-in h3 + ol { margin-top: var(--space-s); }
+.prose-in ul, .prose-in ol { margin: var(--space-s) 0 0; padding-left: var(--space-xl); max-width: 46em; }
+.prose-in li + li { margin-top: var(--space-xs); }
+
+/* Settled answers, as label and text */
+.facts-grid { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-l); }
+.facts-grid dt { font: 600 12px var(--sans); color: var(--muted); letter-spacing: .04em; }
+.facts-grid dd { margin: var(--space-xs) 0 0; }
+
+/* The comment under each panel */
+.comments:not(:empty) { margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid var(--border); }
+.section-comments:not(:empty) { border-top: 0; padding-top: 0; }
 
 /* A field: its label, then its answer or its input */
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-l); }
@@ -69,6 +82,9 @@ button.button { font-family: var(--sans); }
 }
 .tag.now { color: var(--success); border-color: rgba(52, 211, 153, .4); }
 .tag.idea { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
+.tag.p1 { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.tag.p2 { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
+.tag.p3 { color: var(--muted); }
 .tag.mine { color: #8EC5FF; border-color: rgba(142, 197, 255, .4); }
 .add { margin-top: var(--space-l); }
 
