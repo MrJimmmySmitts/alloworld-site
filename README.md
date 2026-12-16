@@ -1,7 +1,8 @@
 # alloworld-site
 
-AlloWorld's website: the landing page for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up),
-where the app is downloaded. Plain static files (HTML, CSS, one small script), no build
+AlloWorld's website: AlloWorld's own home page, with what it makes and its guilds, and
+the page for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up), where the app
+is downloaded. Plain static files (HTML, CSS, one small script), no build
 step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
 
 © 2026 AlloWorld (ABN 74 158 953 936), all rights reserved.
@@ -10,7 +11,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The landing page: features, free and full, privacy, downloads |
+| `index.html` | AlloWorld's home page: Number Go Up, the six games coming soon (in locked frames), the guilds (Night Watch, Explorers', Artists'), about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `number-go-up/` | Number Go Up's page: features, phone and computer, free and full, privacy, downloads |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |

@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Number Go Up: level up your real life | AlloWorld</title>
-<meta name="description" content="Number Go Up turns your day into a role-playing game. Finish real tasks to earn XP, train six stats and level up. Free for Windows, Linux and Android. Private and offline: no account, no tracking.">
+<title>AlloWorld: games and apps worth coming back to</title>
+<meta name="description" content="AlloWorld makes games and apps from Victoria, Australia: Number Go Up, an RPG-style task tracker, and six games on the way. Private and offline: no accounts, no ads, no tracking.">
 <meta name="theme-color" content="#05070D">
-<meta property="og:title" content="Number Go Up: level up your real life">
-<meta property="og:description" content="An RPG-style task tracker, journal and note taker. Free, private and offline.">
+<meta property="og:title" content="AlloWorld: games and apps worth coming back to">
+<meta property="og:description" content="Number Go Up, an RPG-style task tracker, and six games on the way. Private and offline.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Number Go Up's sections were on this page once: send old links to its own page.
+  if (["#features", "#phone", "#editions", "#privacy", "#download"].includes(location.hash)) {
+    location.replace("number-go-up/" + location.hash);
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Number Go Up, home">
-      <img src="images/icon.png" alt="" width="32" height="32">
-      Number Go Up
+    <a class="brand wordmark" href="./" aria-label="AlloWorld, home">
+      <span class="mark" aria-hidden="true">◆</span>
+      AlloWorld
     </a>
     <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#editions">Free and full</a>
-      <a class="wide" href="#night-watch">Night Watch</a>
-      <a class="wide" href="#explorers-guild">Explorers</a>
-      <a class="wide" href="#artists-guild">Artists</a>
-      <a class="wide" href="#privacy">Privacy</a>
+      <a href="#made">What we make</a>
+      <a class="wide" href="#guilds">Guilds</a>
+      <a class="wide" href="#about">About</a>
       <a href="support/">Support</a>
-      <a class="keep" href="#download">Download</a>
+      <a class="keep" href="number-go-up/">Number Go Up</a>
     </nav>
   </div>
 </header>
@@ -38,153 +41,126 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Number Go Up</p>
-        <h1>Level up your real life.</h1>
-        <p class="lead">An RPG-style task tracker, journal and note taker. Every real task you finish,
-          from a workout to the washing up, earns XP, trains your stats and levels up your character.</p>
+        <p class="kicker">AlloWorld</p>
+        <h1>Games and apps worth coming back to.</h1>
+        <p class="lead">AlloWorld is a small studio in Victoria, Australia. We make things to play
+          and to live with: an app that turns your day into a role-playing game, and the games
+          that grew out of it.</p>
         <div class="buttons">
-          <a class="button primary" href="#download">Download free</a>
-          <a class="button secondary" href="#features">See what's inside</a>
+          <a class="button primary" href="number-go-up/">Meet Number Go Up</a>
+          <a class="button secondary" href="#games">See what's coming</a>
         </div>
         <ul class="points">
-          <li>Free for Windows, Linux and Android</li>
-          <li>No account, no ads, no tracking: it collects nothing</li>
-          <li>Phone and computer sync over your own Wi-Fi</li>
+          <li>Private and offline: no accounts, no ads, no tracking</li>
+          <li>For Windows, Linux and Android</li>
+          <li>Made in the open, with testers and artists from the guilds</li>
         </ul>
       </div>
       <figure class="panel" style="margin:0">
-        <div class="banner"><h2>The Town Square</h2><span class="muted small">Windows and Linux</span></div>
-        <img class="shot" src="images/town-square.webp" width="1440" height="866"
-             alt="The Town Square: your character with six stats, the Bounty Board of today's tasks, the journal, the Quest Board, notes and Side Quests, in dark blue and gold.">
+        <div class="banner"><h2>Out now: Number Go Up</h2><span class="muted small">Free</span></div>
+        <a href="number-go-up/"><img class="shot" src="images/town-square.webp" width="1440" height="866"
+             alt="Number Go Up's Town Square: your character with six stats, the Bounty Board of today's tasks, the journal, the Quest Board, notes and Side Quests, in dark blue and gold."></a>
       </figure>
     </div>
   </section>
 
-  <section id="features">
+  <section id="made">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">What's inside</p>
-        <h2>Your day, as a quest log</h2>
-        <p>Everything sits on one home page, the Town Square: your character, today's tasks, your
-          journal and notes, with more panels in the full version.</p>
+        <p class="kicker">What we make</p>
+        <h2>Number Go Up</h2>
+        <p>Our first app, free for Windows, Linux and Android.</p>
+      </div>
+      <article class="panel product">
+        <div class="banner">
+          <h3>Number Go Up</h3>
+          <span class="badge">Available now</span>
+        </div>
+        <div class="panel-body product-body">
+          <img src="images/icon.png" alt="" width="96" height="96">
+          <div>
+            <p>An RPG-style task tracker, journal and note taker. Every real task you finish, from
+              a workout to the washing up, earns XP, trains your stats and levels up your
+              character. Your phone and computer sync over your own Wi-Fi, and it collects
+              nothing.</p>
+            <div class="buttons">
+              <a class="button primary" href="number-go-up/#download">Download free</a>
+              <a class="button secondary" href="number-go-up/">Find out more</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Coming soon</p>
+        <h2>Six games on the way</h2>
+        <p>Each began as a Side Quest in Number Go Up, and each is becoming a game of its own.
+          Until they're released, you can play them in Number Go Up's full version.</p>
       </div>
       <div class="cards">
-        <article class="card">
-          <div class="icon" aria-hidden="true">🛡️</div>
-          <h3>Your character</h3>
-          <p>Six stats for six sides of life, each levelling up as you train it, with a level,
-            a streak and Records of everything you've done.</p>
-          <div class="stats" aria-label="The six stats">
-            <span class="stat" style="color:var(--str)">STR</span>
-            <span class="stat" style="color:var(--dex)">DEX</span>
-            <span class="stat" style="color:var(--con)">CON</span>
-            <span class="stat" style="color:var(--int)">INT</span>
-            <span class="stat" style="color:var(--wis)">WIS</span>
-            <span class="stat" style="color:var(--cha)">CHA</span>
-          </div>
+        <article class="card locked" aria-label="The Forge, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">⚒️</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>The Forge</h3>
+          <p>Temper blades in a brick-breaking forge: break the pure ore to raise each blade's
+            quality, and keep off the slag, cracks and rust.</p>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">📜</div>
-          <h3>The Bounty Board</h3>
-          <p>Dailies, weekly duties and challenges, each with a rarity from Common to Legendary.
-            Press and hold a card to complete it. A short survey suggests a routine to start with.</p>
+        <article class="card locked" aria-label="Greenhouse, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">🪴</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>Greenhouse</h3>
+          <p>Grow crops in pots over real time: plant, water, weed and harvest. It grows while
+            you're away, and nothing dies.</p>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">✒️</div>
-          <h3>Journal and notes</h3>
-          <p>A line or two for each day, and colour-coded notes for everything else, right beside
-            your tasks.</p>
+        <article class="card locked" aria-label="Magical Locks, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">🗝️</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>Magical Locks</h3>
+          <p>Dissipate a lock's arcane energies, stone by stone, without setting off the traps
+            hidden among its runes.</p>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🗺️</div>
-          <h3>The Quest Board <span class="badge">Full</span></h3>
-          <p>Big goals as quests of steps and milestones: start from a built-in quest, craft your
-            own, or import a guide.</p>
+        <article class="card locked" aria-label="Expeditions, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">🧭</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>Expeditions</h3>
+          <p>Lead a party of adventurers in single file into the wilderness. How far from camp
+            can you get?</p>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">💰</div>
-          <h3>Coffers and Calendar <span class="badge">Full</span></h3>
-          <p>Savings goals, income and spending, plus events and day notes, kept with the rest of
-            your day.</p>
+        <article class="card locked" aria-label="Dungeon Delve, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">🕯️</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>Dungeon Delve</h3>
+          <p>Take a party down a dungeon, floor by floor, on a pinball table of monsters, runes
+            and spiked walls.</p>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🎲</div>
-          <h3>Side Quests <span class="badge">Full</span></h3>
-          <p>Six games for a break between tasks, played with your character's level: The Forge,
-            Greenhouse, Magical Locks, Expeditions, Dungeon Delve and Arcane Supplies.</p>
+        <article class="card locked" aria-label="Arcane Supplies, coming soon">
+          <div class="lock-row"><span class="icon" aria-hidden="true">🔮</span><span class="badge">🔒 Coming soon</span></div>
+          <h3>Arcane Supplies</h3>
+          <p>Keep a magic shop for a week: sell, haggle and restock as the mage guild and the
+            townsfolk queue at your counter.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="phone">
-    <div class="wrap pair">
-      <div>
-        <div class="section-head">
-          <p class="kicker">Phone and computer</p>
-          <h2>One profile, on every device you own</h2>
-          <p>Link your Android phone to your computer by scanning a code. From then on they keep each
-            other up to date directly, over your own Wi-Fi, with no cloud in between.</p>
-          <p>Start on either one: a profile can move from the phone to the computer, or the other
-            way round. And on the computer, Mini view keeps the same Town Square in a small window,
-            always on top.</p>
-        </div>
-      </div>
-      <figure class="panel" style="margin:0">
-        <div class="banner"><h3>Mini view</h3></div>
-        <img class="shot" src="images/mini-view.webp" width="380" height="720"
-             alt="Mini view: level 1 with six stat chips, today's duties and the tasks done today, with pages for Tasks, Notes, Journal, Calendar, Quests and Coffers along the foot.">
-      </figure>
-    </div>
-  </section>
-
-  <section id="editions">
+  <section id="guilds">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Free and full</p>
-        <h2>Free to play. Unlock the rest once.</h2>
-        <p>The core is free, for good. A licence key, bought once, unlocks the full version on
-          every device you link. It's checked on the device itself, so nothing is sent anywhere.</p>
-      </div>
-      <div class="editions">
-        <div class="panel">
-          <div class="banner"><h3>Free</h3></div>
-          <div class="panel-body">
-            <p class="price">Free</p>
-            <ul>
-              <li>Your character, stats, level and Records</li>
-              <li>The Bounty Board: dailies, weeklies and challenges</li>
-              <li>Journal and notes</li>
-              <li>Phone and computer sync</li>
-            </ul>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="banner"><h3>Full version</h3><span class="badge">One-off key</span></div>
-          <div class="panel-body">
-            <p class="price">Coming soon</p>
-            <ul>
-              <li>Everything in Free</li>
-              <li>The Quest Board</li>
-              <li>The Coffers and the Calendar</li>
-              <li>Side Quests: all six games</li>
-            </ul>
-            <p class="muted small" style="margin-bottom:0">Until then, the full version's panels show
-              what's in them, view only. Removing a key never deletes anything.</p>
-          </div>
-        </div>
+        <p class="kicker">The guilds</p>
+        <h2>Help build the town</h2>
+        <p>Three guilds help make what AlloWorld makes. Anyone can join.</p>
       </div>
     </div>
   </section>
 
-  <section id="night-watch">
+  <section id="night-watch" class="guild">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The Night Watch</p>
         <h2>The Night Watch is recruiting</h2>
         <p>The Watch keeps the town safe while it sleeps. Its recruits try the newest builds
           before anyone else, hunt down what's broken and report it, so it's fixed before
-          release. In return, members of the Watch get early access to the full version.</p>
+          release. In return, members of the Watch get early access to Number Go Up's full
+          version.</p>
       </div>
       <div class="points-grid">
         <div><strong>Early access</strong><span>The full version, before it's released.</span></div>
@@ -198,7 +174,7 @@
     </div>
   </section>
 
-  <section id="explorers-guild">
+  <section id="explorers-guild" class="guild">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The Explorers' Guild</p>
@@ -213,7 +189,7 @@
     </div>
   </section>
 
-  <section id="artists-guild">
+  <section id="artists-guild" class="guild">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The Artists' Guild</p>
@@ -229,57 +205,16 @@
     </div>
   </section>
 
-  <section id="privacy">
+  <section id="about">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Private by design</p>
-        <h2>Your data stays yours</h2>
-        <p>Number Go Up collects nothing. Read the full <a href="privacy/number-go-up/">privacy
-          policy</a>.</p>
+        <p class="kicker">About</p>
+        <h2>Who we are</h2>
+        <p>AlloWorld is a registered sole trader in Victoria, Australia (ABN 74 158 953 936).
+          What we make keeps your data on your own devices: nothing we make has accounts, ads or
+          tracking. Write to us at
+          <a href="mailto:hello@alloworld.com.au">hello@alloworld.com.au</a>.</p>
       </div>
-      <div class="privacy">
-        <div><strong>No account</strong><span>No sign-up, no email, no password sent anywhere.</span></div>
-        <div><strong>Encrypted</strong><span>Each profile is locked with your password, and a recovery code you keep.</span></div>
-        <div><strong>Offline</strong><span>The app never connects to the internet. No ads, analytics or tracking.</span></div>
-        <div><strong>Local sync</strong><span>Phone and computer talk directly over your own Wi-Fi, encrypted.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="download">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Download</p>
-        <h2>Get Number Go Up</h2>
-        <p>Free, with no Python or anything else to install first.</p>
-      </div>
-      <div class="downloads">
-        <div class="panel download">
-          <div class="banner"><h3>Windows</h3><span class="muted small">Windows 10 and 11, 64-bit</span></div>
-          <div class="panel-body download">
-            <a class="button primary" data-asset="-setup.exe" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">Download the installer</a>
-            <a class="alt" data-asset="-windows-x64.zip" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">Or the portable .zip</a>
-          </div>
-        </div>
-        <div class="panel download">
-          <div class="banner"><h3>Linux</h3><span class="muted small">x86-64</span></div>
-          <div class="panel-body download">
-            <a class="button primary" data-asset="-linux-x86_64.AppImage" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">Download the AppImage</a>
-            <a class="alt" data-asset="-linux-x86_64.tar.gz" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">Or the .tar.gz</a>
-          </div>
-        </div>
-        <div class="panel download">
-          <div class="banner"><h3>Android</h3><span class="muted small">Signed APK</span></div>
-          <div class="panel-body download">
-            <a class="button primary" data-asset="-android.apk" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">Download the APK</a>
-            <a class="alt" href="install/android/">How to install an APK</a>
-          </div>
-        </div>
-      </div>
-      <p class="release-note"><span id="release">The latest release</span>, from
-        <a href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">GitHub Releases</a>.
-        Check a download against its <a data-asset="SHA256SUMS.txt" href="https://github.com/MrJimmmySmitts/number-go-up/releases/latest">SHA-256 sums</a>.
-        Installing on Windows or Linux: <a href="install/windows-linux/">the desktop guide</a>.</p>
     </div>
   </section>
 </main>
@@ -288,13 +223,12 @@
   <div class="wrap">
     <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
+      <a href="number-go-up/">Number Go Up</a>
       <a href="privacy/number-go-up/">Privacy policy</a>
       <a href="licence/number-go-up/">Licence</a>
       <a href="support/">Support</a>
     </nav>
   </div>
 </footer>
-
-<script src="downloads.js" defer></script>
 </body>
 </html>

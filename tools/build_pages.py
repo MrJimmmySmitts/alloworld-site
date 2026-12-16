@@ -203,7 +203,7 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}" aria-label="Number Go Up, home">
+    <a class="brand" href="{up}number-go-up/" aria-label="Number Go Up">
       <img src="{up}images/icon.png" alt="" width="32" height="32">
       Number Go Up
     </a>
@@ -211,7 +211,7 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
       <a href="{up}install/windows-linux/">Windows and Linux</a>
       <a href="{up}install/android/">Android</a>
       <a href="{up}support/">Support</a>
-      <a class="keep" href="{up}#download">Download</a>
+      <a class="keep" href="{up}number-go-up/#download">Download</a>
     </nav>
   </div>
 </header>
@@ -226,7 +226,7 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 
 <footer>
   <div class="wrap">
-    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <span>© 2026 <a href="{up}">AlloWorld</a> (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
       <a href="{up}privacy/number-go-up/">Privacy policy</a>
       <a href="{up}licence/number-go-up/">Licence</a>
