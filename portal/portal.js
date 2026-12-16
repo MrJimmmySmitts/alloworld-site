@@ -1,4 +1,4 @@
-/* The artists' portal: the code typed opens portal.bin, the brief encrypted with it.
+/* The Artists' Guild (the artists' portal): the code typed opens portal.bin, the brief encrypted with it.
 
    portal.bin is made by alloworld-portal's tools/portal.py (a private repository, where
    the readable brief lives): AES-256-GCM under a key made from the code with
@@ -47,7 +47,7 @@ function show(content) {
   nav.hidden = false;
   document.getElementById("portal-toolbar").outerHTML = content.toolbar;
   document.getElementById("main").innerHTML = content.main;
-  document.title = "Art and audio brief: Number Go Up | AlloWorld";
+  document.title = "Commission: Number Go Up | The Artists' Guild";
   window.PORTAL_ANSWERS = content.answers;
   const script = document.createElement("script");
   script.textContent = content.script;
@@ -67,7 +67,7 @@ async function attempt(code, said) {
     sessionStorage.removeItem(KEPT);
     button.disabled = false;
     state.textContent = !said ? "" : error.message === "wrong"
-      ? "That code doesn't open the portal. Check it, or email for one."
+      ? "That code doesn't open the Guild. Check it, or email to ask for one."
       : "The portal couldn't be loaded. Try again in a moment.";
   }
 }
