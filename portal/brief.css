@@ -1,4 +1,4 @@
-/* The art and audio brief: fields that are text to read, or inputs while filling in. */
+/* The artists' portal: its code panel, and the brief once it's open (fields to read, or inputs while filling in). */
 
 [hidden] { display: none !important; }
 
@@ -97,3 +97,10 @@ button.button { font-family: var(--sans); }
   .toolbar, .top nav, .skip, .add, .remove { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* The code panel, before the portal opens */
+.lock { max-width: 44em; }
+.lock-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-l); }
+.lock-form .field { flex: 1 1 280px; }
+.lock-form .field input { font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace; letter-spacing: .08em; }
+#lock-state { min-height: 1.5em; margin: var(--space-m) 0 0; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artists' portal | AlloWorld</title>
+<meta name="description" content="Where AlloWorld's artists find the briefs for the art and audio its games need.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="brief.css">
+<script src="portal.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Number Go Up, home">
+      <img src="../images/icon.png" alt="" width="32" height="32">
+      Number Go Up
+    </a>
+    <nav aria-label="Brief" id="portal-nav" hidden></nav>
+  </div>
+</header>
+
+<div id="portal-toolbar"></div>
+
+<main id="main" class="wrap brief">
+  <section class="intro">
+    <p class="kicker">Artists' portal</p>
+    <h1>AlloWorld's artists</h1>
+    <p class="lead">The briefs for the icons, pictures, sounds and music AlloWorld's games
+      need. They open with the code AlloWorld gives you.</p>
+  </section>
+
+  <section class="panel lock" aria-labelledby="h-code">
+    <div class="banner"><h2 id="h-code">Your code</h2></div>
+    <div class="panel-body">
+      <form id="unlock" class="lock-form">
+        <label class="field">
+          <span>Code</span>
+          <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters"
+            spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+        </label>
+        <button type="submit" class="button primary" id="open">Open the portal</button>
+      </form>
+      <p id="lock-state" class="small" aria-live="polite"></p>
+      <p class="small muted">No code? Email
+        <a href="mailto:hello@alloworld.com.au?subject=A%20code%20for%20the%20artists%27%20portal">hello@alloworld.com.au</a>
+        to ask for one, with a little about your work.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="../privacy/number-go-up/">Privacy policy</a>
+      <a href="../licence/number-go-up/">Licence</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

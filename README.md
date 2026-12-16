@@ -15,7 +15,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
 | `privacy/number-go-up/` | The app's privacy policy, at an address that never changes (stores link to it) |
-| `brief/number-go-up/` | The art and audio brief for the app's artist (not linked from the site). Its panels are fixed text; each item's description, status and notes and each panel's comments are filled in with its **Fill in** button; **Save answers file** downloads `brief.json`, and replacing `brief/number-go-up/brief.json` with it publishes the answers |
+| `portal/` | The artists' portal (not linked from the site): the art and audio brief, encrypted with a shared code. `portal.bin` is made by the private `alloworld-portal` repository's `tools/portal.py`, never edited here; `portal.js` decrypts it in the visitor's browser. Artists ask hello@alloworld.com.au for the code |
+| `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of the app's latest GitHub release |
