@@ -265,8 +265,13 @@ for (const set of form.querySelectorAll(".rating")) {
   set.append(row, ends);
 }
 
-const oneLine = (text) => text.replace(/\s+/g, " ").trim();
-const block = (text) => text.replace(/\r\n?/g, "\n").trim().split("\n")
+/* Takes out invisible control and formatting characters, as night-watch's clean() does:
+   right-to-left overrides that disguise text, zero-width spaces, stray control codes. Line
+   breaks, tabs and the zero-width joiner (which emoji such as families use) stay. */
+const HIDDEN = /(?![\n\t\u200D])[\p{Cc}\p{Cf}]/gu;
+const tidy = (text) => text.normalize("NFC").replace(/\r\n?|[\u2028\u2029]/g, "\n").replace(HIDDEN, "");
+const oneLine = (text) => tidy(text).replace(/\s+/g, " ").trim();
+const block = (text) => tidy(text).trim().split("\n")
   .map((line) => (line.startsWith("#") ? "\\" + line : line)).join("\n");
 const chosen = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
 
