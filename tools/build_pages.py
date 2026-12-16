@@ -226,7 +226,7 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 
 <footer>
   <div class="wrap">
-    <span>© 2026 AlloWorld. All rights reserved.</span>
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
       <a href="{up}privacy/number-go-up/">Privacy policy</a>
       <a href="{up}licence/number-go-up/">Licence</a>

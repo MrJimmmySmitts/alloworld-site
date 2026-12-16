@@ -4,7 +4,7 @@ AlloWorld's website: the landing page for [Number Go Up](https://github.com/MrJi
 where the app is downloaded. Plain static files (HTML, CSS, one small script), no build
 step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
 
-© 2026 AlloWorld, all rights reserved.
+© 2026 AlloWorld (ABN 74 158 953 936), all rights reserved.
 
 ## Layout
 
