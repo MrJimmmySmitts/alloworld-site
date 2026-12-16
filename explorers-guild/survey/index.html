@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Explorers' survey | AlloWorld</title>
+<meta name="description" content="The Explorers' Guild's survey: a few quick questions about how Number Go Up feels to use and look at.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070D">
+<!-- One file on purpose: the page also offers itself as a download, to fill in offline.
+     So everything is inline, and links to the site are full addresses. Nothing is sent
+     anywhere: Save survey downloads a .survey.md file, which the tester emails. -->
+<style>
+  :root {
+    /* Midnight and Gold: the app's tokens, as in the site's styles.css. */
+    --bg: #05070D; --surface: #0B101B; --raised: #111827; --field: #080C14;
+    --banner: #282621; --border: #34322C; --text: #EEE8DD; --muted: #B3AC9F;
+    --accent: #E9B949; --accent-rgb: 233, 185, 73; --on-accent: #05070D; --accent-soft: #2F2B22;
+    --success: #34D399; --danger: #F87171;
+    --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --space-xl: 24px; --space-xxl: 32px;
+    --corner-s: 6px; --corner-m: 10px; --corner-l: 14px;
+    --serif: "DM Serif Display", Georgia, "DejaVu Serif", serif;
+    --sans: "DM Sans", "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--corner-s); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  h1 { font-size: 44px; line-height: 1.1; margin-top: var(--space-m); }
+  h2 { font-size: 18px; color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--space-xl); }
+  .top { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-l); }
+  .brand { color: var(--text); text-decoration: none; font: 22px/1 var(--serif); }
+  .kicker { margin: 0; color: var(--accent); font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .lead { color: var(--muted); font-size: 18px; margin: var(--space-l) 0 0; }
+  .intro { padding: 48px 0 var(--space-xxl); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--corner-l); overflow: hidden; margin-bottom: var(--space-xl); }
+  .banner { background: var(--banner); border-bottom: 1px solid var(--border); padding: var(--space-m) var(--space-xl); }
+  .panel-body { padding: var(--space-xl); }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-l); }
+  .field { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  .field > span { font: 600 12px var(--sans); color: var(--muted); letter-spacing: .04em; }
+  .field > span b { color: var(--accent); font-weight: 600; }
+  .field .hint { font: 400 12px var(--sans); color: var(--muted); }
+  .field input, .field textarea, .field select {
+    font: 400 15px var(--sans); color: var(--text); background: var(--field);
+    border: 1px solid var(--border); border-radius: var(--corner-s); padding: var(--space-s) var(--space-m);
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); outline: none; }
+  .field[hidden] { display: none; }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: center; }
+  .button {
+    display: inline-flex; align-items: center; gap: var(--space-s); cursor: pointer;
+    font: 600 15px var(--sans); border-radius: var(--corner-m); border: 1px solid transparent;
+    padding: var(--space-m) var(--space-xl); text-decoration: none;
+  }
+  .button.primary { background: var(--accent); color: var(--on-accent); }
+  .button.primary:hover { background: #EEC76D; box-shadow: 0 0 16px rgba(var(--accent-rgb), .45); }
+  .button.secondary { background: var(--accent-soft); color: var(--accent); border-color: rgba(var(--accent-rgb), .3); }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  #state { margin: var(--space-l) 0 0; min-height: 1.5em; }
+  #state.bad { color: var(--danger); }
+  .sent { border-left: 2px solid var(--success); padding-left: var(--space-l); margin-top: var(--space-l); }
+  .sent[hidden] { display: none; }
+  footer { border-top: 1px solid var(--border); padding: var(--space-xl) 0; color: var(--muted); font-size: 14px; margin-top: 48px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-l); }
+  footer nav { display: flex; gap: var(--space-l); }
+  @media (max-width: 599px) { h1 { font-size: 34px; } .panel-body { padding: var(--space-l); } }
+  /* The survey's questions: star ratings and pills */
+  .questions { display: grid; gap: var(--space-xl); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: var(--space-s); font-weight: 600; }
+  .stars, .pills { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  .stars label, .pills label { position: relative; cursor: pointer; }
+  .stars input, .pills input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .stars span, .pills span {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    border: 1px solid var(--border); border-radius: var(--corner-m); background: var(--field);
+    color: var(--muted); font-weight: 600; padding: 0 var(--space-l);
+  }
+  .stars span { width: 52px; padding: 0; }
+  .stars label:hover span, .pills label:hover span { border-color: rgba(var(--accent-rgb), .6); color: var(--text); }
+  .stars input:checked + span, .pills input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .stars input:focus-visible + span, .pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ends { display: flex; justify-content: space-between; max-width: calc(5 * 52px + 4 * var(--space-s)); margin-top: var(--space-xs); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://alloworld.com.au/">Number Go Up</a>
+    <a class="small" href="https://alloworld.com.au/#explorers-guild">The Explorers' Guild</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">The Explorers' Guild</p>
+    <h1>The Explorers' survey</h1>
+    <p class="lead">A few quick questions about how the town feels after your travels. Answer
+      what you like, save it, and email the file to AlloWorld. It takes about five minutes.</p>
+  </section>
+
+  <form id="survey" novalidate>
+    <section class="panel" aria-labelledby="h-feel">
+      <div class="banner"><h2 id="h-feel">How it feels</h2></div>
+      <div class="panel-body questions">
+        <fieldset class="rating" data-name="overall">
+          <legend>Overall, how do you like Number Go Up?</legend>
+        </fieldset>
+        <fieldset class="rating" data-name="easy">
+          <legend>How easy is it to find your way around?</legend>
+        </fieldset>
+        <fieldset class="rating" data-name="look">
+          <legend>How do you like the way it looks?</legend>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>How often do you use it?</legend>
+          <div class="pills">
+            <label><input type="radio" name="often" value="Every day"><span>Every day</span></label>
+            <label><input type="radio" name="often" value="A few times a week"><span>A few times a week</span></label>
+            <label><input type="radio" name="often" value="Now and then"><span>Now and then</span></label>
+            <label><input type="radio" name="often" value="Just trying it out"><span>Just trying it out</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-say">
+      <div class="banner"><h2 id="h-say">In your own words</h2></div>
+      <div class="panel-body fields">
+        <label class="field wide">
+          <span>What do you like most?</span>
+          <textarea name="best" maxlength="2000"></textarea>
+        </label>
+        <label class="field wide">
+          <span>What's hard to use, slow or annoying?</span>
+          <textarea name="hardest" maxlength="2000"></textarea>
+        </label>
+        <label class="field wide">
+          <span>Does anything look off, or hard to read?</span>
+          <textarea name="looks" maxlength="2000"></textarea>
+        </label>
+        <label class="field wide">
+          <span>If you could add or change one thing, what would it be?</span>
+          <textarea name="wish" maxlength="2000"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-you">
+      <div class="banner"><h2 id="h-you">About you</h2></div>
+      <div class="panel-body fields">
+        <label class="field">
+          <span>Explorer name <b>*</b></span>
+          <input name="name" maxlength="40" required placeholder="Your callsign">
+        </label>
+        <label class="field">
+          <span>Platform</span>
+          <select name="platform">
+            <option value="">Choose…</option>
+            <option>Windows</option>
+            <option>Linux</option>
+            <option>Android</option>
+            <option>More than one</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>App version</span>
+          <input name="version" maxlength="40" placeholder="0.9.3">
+          <span class="hint">In the app's About box.</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="buttons">
+      <button type="submit" class="button primary">Save survey</button>
+      <a class="button secondary" href="https://alloworld.com.au/night-watch/report/">Found a bug? Tell the Night Watch</a>
+    </div>
+    <p id="state" class="small" aria-live="polite"></p>
+    <div class="sent small" id="sent" hidden>
+      <p><strong>Saved. Thank you, explorer.</strong> Now email the file (it's in your downloads)
+        to <a id="mail" href="mailto:hello@alloworld.com.au">hello@alloworld.com.au</a>.</p>
+    </div>
+  </form>
+
+  <p class="small muted" id="offline">Want to fill it in offline?
+    <a href="index.html" download="explorers-survey.html">Download this survey</a> as one file
+    and open it in your browser.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="https://alloworld.com.au/privacy/number-go-up/">Privacy policy</a>
+      <a href="https://alloworld.com.au/support/">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* Builds the survey as a .survey.md file and downloads it: nothing is sent anywhere.
+
+   The file (read back by night-watch's tools/night_watch.py, beside the Watch's reports):
+
+     # Explorers' Guild survey
+
+     - Survey: EG-XXXXXXXX
+     - Date: 2026-12-16
+     - Explorer name: …
+     - Platform: …
+     - App version: …
+     - How often: Every day
+     - Overall: 4
+     - Easy to use: 3
+     - The look: 5
+
+     ## What they like most
+     …
+     ## Hard to use, slow or annoying
+     …
+     ## Looks off or hard to read
+     …
+     ## One thing to add or change
+     …
+
+   A rating is 1 to 5, or empty if skipped. In the answers, a line starting with "#" gets
+   a "\" in front, so it can't be read as a heading. */
+"use strict";
+
+const REMEMBER = "night-watch-tester";
+const form = document.getElementById("survey");
+const field = (name) => form.elements[name];
+const SCALE = ["Not at all", "Not much", "It's fine", "Quite a lot", "Love it"];
+const RATINGS = [["overall", "Overall"], ["easy", "Easy to use"], ["look", "The look"]];
+const ANSWERS = [
+  ["What they like most", "best"], ["Hard to use, slow or annoying", "hardest"],
+  ["Looks off or hard to read", "looks"], ["One thing to add or change", "wish"],
+];
+
+/* Five stars for each rating, labelled at both ends. */
+for (const set of form.querySelectorAll(".rating")) {
+  const row = document.createElement("div");
+  row.className = "stars";
+  SCALE.forEach((words, at) => {
+    const label = document.createElement("label");
+    label.title = words;
+    const input = Object.assign(document.createElement("input"),
+      { type: "radio", name: set.dataset.name, value: String(at + 1) });
+    input.setAttribute("aria-label", `${at + 1} of 5: ${words}`);
+    const star = document.createElement("span");
+    star.textContent = String(at + 1);
+    label.append(input, star);
+    row.append(label);
+  });
+  const ends = document.createElement("div");
+  ends.className = "ends small muted";
+  ends.innerHTML = `<span>${SCALE[0]}</span><span>${SCALE[4]}</span>`;
+  set.append(row, ends);
+}
+
+const oneLine = (text) => text.replace(/\s+/g, " ").trim();
+const block = (text) => text.replace(/\r\n?/g, "\n").trim().split("\n")
+  .map((line) => (line.startsWith("#") ? "\\" + line : line)).join("\n");
+const chosen = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+
+function surveyId() {
+  const letters = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  return "EG-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => letters[n % 32]).join("");
+}
+
+function today() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function markdown(id, date) {
+  const lines = [
+    "# Explorers' Guild survey", "",
+    `- Survey: ${id}`,
+    `- Date: ${date}`,
+    `- Explorer name: ${oneLine(field("name").value)}`,
+    `- Platform: ${field("platform").value}`,
+    `- App version: ${oneLine(field("version").value)}`,
+    `- How often: ${chosen("often")}`,
+    ...RATINGS.map(([name, label]) => `- ${label}: ${chosen(name)}`),
+  ];
+  for (const [heading, name] of ANSWERS) lines.push("", `## ${heading}`, "", block(field(name).value));
+  return lines.map((line) => line.trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+
+function answered() {
+  return RATINGS.some(([name]) => chosen(name)) || chosen("often")
+    || ANSWERS.some(([, name]) => field(name).value.trim());
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* The Night Watch's report form remembers the same name, platform and version: share them. */
+function recall() {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(REMEMBER)); } catch { kept = null; }
+  if (!kept || typeof kept !== "object") return;
+  for (const name of ["name", "version"]) if (typeof kept[name] === "string") field(name).value = kept[name];
+  if (["Windows", "Linux", "Android"].includes(kept.platform)) field("platform").value = kept.platform;
+}
+
+function remember() {
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem(REMEMBER)) || {}; } catch { kept = {}; }
+  kept.name = field("name").value;
+  kept.version = field("version").value;
+  if (field("platform").value !== "More than one") kept.platform = field("platform").value;
+  try { localStorage.setItem(REMEMBER, JSON.stringify(kept)); } catch { /* Not kept: fine. */ }
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const state = document.getElementById("state");
+  if (!oneLine(field("name").value)) {
+    state.className = "small bad";
+    state.textContent = "Add your explorer name first.";
+    field("name").focus();
+    return;
+  }
+  if (!answered()) {
+    state.className = "small bad";
+    state.textContent = "Answer at least one question first.";
+    return;
+  }
+  const id = surveyId();
+  const date = today();
+  download(`explorers-survey-${date}-${id.slice(3).toLowerCase()}.survey.md`, markdown(id, date));
+  remember();
+  state.className = "small muted";
+  state.textContent = `Survey ${id} saved.`;
+  document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject="
+    + encodeURIComponent(`Explorers' Guild survey ${id}`);
+  document.getElementById("sent").hidden = false;
+});
+
+// The downloaded copy is already offline: its "Download this survey" link would lead nowhere.
+if (location.protocol === "file:") document.getElementById("offline").hidden = true;
+recall();
+</script>
+</body>
+</html>
