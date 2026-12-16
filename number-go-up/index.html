@@ -66,10 +66,24 @@
         <p class="kicker">What's inside</p>
         <h2>Your day, as a quest log</h2>
         <p>Everything sits on one home page, the Town Square: your character, today's tasks, your
-          journal and notes, with more panels in the full version.</p>
+          journal and notes, with more panels in the full version. Open a card for a closer look.</p>
       </div>
+      <article class="panel demo-panel" style="margin-bottom:var(--space-xl)">
+        <div class="banner">
+          <h3>Try the Bounty Board</h3>
+          <span class="muted small">Press and hold</span>
+        </div>
+        <div class="panel-body">
+          <p class="demo-hint">Finishing a task pays out: XP, coin, a combo, a critical now and then,
+            and a level-up when the bar fills. Press and hold a task (or hold Space on it) until its
+            ring fills.</p>
+          <div class="fanfare-demo" data-fanfare>
+            <noscript><p class="muted">This little Bounty Board needs JavaScript to play.</p></noscript>
+          </div>
+        </div>
+      </article>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-pop="pop-character">
           <div class="icon" aria-hidden="true">🛡️</div>
           <h3>Your character</h3>
           <p>Six stats for six sides of life, each levelling up as you train it, with a level,
@@ -83,31 +97,31 @@
             <span class="stat" style="color:var(--cha)">CHA</span>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-pop="pop-board">
           <div class="icon" aria-hidden="true">📜</div>
           <h3>The Bounty Board</h3>
           <p>Dailies, weekly duties and challenges, each with a rarity from Common to Legendary.
             Press and hold a card to complete it. A short survey suggests a routine to start with.</p>
         </article>
-        <article class="card">
+        <article class="card" data-pop="pop-journal">
           <div class="icon" aria-hidden="true">✒️</div>
           <h3>Journal and notes</h3>
           <p>A line or two for each day, and colour-coded notes for everything else, right beside
             your tasks.</p>
         </article>
-        <article class="card">
+        <article class="card" data-pop="pop-quests">
           <div class="icon" aria-hidden="true">🗺️</div>
           <h3>The Quest Board <span class="badge">Full</span></h3>
           <p>Big goals as quests of steps and milestones: start from a built-in quest, craft your
             own, or import a guide.</p>
         </article>
-        <article class="card">
+        <article class="card" data-pop="pop-coffers">
           <div class="icon" aria-hidden="true">💰</div>
           <h3>Coffers and Calendar <span class="badge">Full</span></h3>
           <p>Savings goals, income and spending, plus events and day notes, kept with the rest of
             your day.</p>
         </article>
-        <article class="card">
+        <article class="card" data-pop="pop-side-quests">
           <div class="icon" aria-hidden="true">🎲</div>
           <h3>Side Quests <span class="badge">Full</span></h3>
           <p>Six games for a break between tasks, played with your character's level: The Forge,
@@ -258,6 +272,87 @@
   </div>
 </footer>
 
+<dialog id="pop-character" class="pop" aria-labelledby="pop-character-title">
+  <div class="banner"><h3 id="pop-character-title">Your character</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/character.webp" width="992" height="245" alt="The character strip: a level badge, the rank Novice, a streak chip, an XP bar and the six stats with their levels." loading="lazy">
+  <img src="../images/inside/records.webp" width="1100" height="574" alt="The Records window: today's tasks with their XP, the streaks, the top streaks and personal bests." loading="lazy">
+  <div class="panel-body">
+    <p>Everything you do trains your character. Each task belongs to one or more of the six stats, from Strength to Charisma, and each stat levels up on its own as you train it. Your character's level and rank climb with all of it together.</p>
+    <ul>
+      <li>Ranks from Novice to Legend as your level climbs</li>
+      <li>Streaks for days in a row: the longer the streak, the bigger the bonus, with no cap</li>
+      <li>Records keeps every best: your longest streaks, your busiest day, your favourite word in the journal</li>
+      <li>Secrets to find, each paying a one-off reward</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="pop-board" class="pop" aria-labelledby="pop-board-title">
+  <div class="banner"><h3 id="pop-board-title">The Bounty Board</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/board.webp" width="992" height="504" alt="The Bounty Board: Dailies, Weeklies, Monthlies and Yearlies tabs, task cards with rarities, XP and coin, and tools to find and add tasks." loading="lazy">
+  <div class="panel-body">
+    <p>Your tasks, as bounties. Each has a rarity, from Common to Legendary, that sets the XP and coin it pays. Press and hold a card until its ring fills to finish it: try it above.</p>
+    <ul>
+      <li>Dailies, weekly duties on the days you choose, and monthly and yearly tasks on their dates</li>
+      <li>Today's picks: a few challenges picked from your own tasks</li>
+      <li>Criticals, combos and the first task of the day, each celebrated</li>
+      <li>A five-question routine survey suggests a set of tasks to start with</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="pop-journal" class="pop" aria-labelledby="pop-journal-title">
+  <div class="banner"><h3 id="pop-journal-title">Journal and notes</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/journal.webp" width="992" height="244" alt="The journal: today's date and three bullets about the day." loading="lazy">
+  <img src="../images/inside/notes.webp" width="992" height="504" alt="Notes: a note being written on the left, saved notes in blue, pink and green on the right." loading="lazy">
+  <div class="panel-body">
+    <p>A line or two for each day, written as bullets, earns XP of its own, and the more you write, the rarer the day's entry. Notes keep everything else, colour-coded, beside your tasks.</p>
+    <ul>
+      <li>Move through the days, or jump to a date from the calendar</li>
+      <li>Notes in colours, with a list of saved notes to pick up again</li>
+      <li>Words written count towards records: the longest real word, the most vowels</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="pop-quests" class="pop" aria-labelledby="pop-quests-title">
+  <div class="banner"><h3 id="pop-quests-title">The Quest Board</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/quest-board.webp" width="992" height="154" alt="The Quest Board: the quest Launch the coffee cart, two of six steps done, with the next step shown." loading="lazy">
+  <div class="panel-body">
+    <p>For the big jobs: a quest is a goal broken into milestones and steps. Tick off steps as you go; each pays XP, a milestone pays a bonus, and a finished quest earns a trophy and a prize box.</p>
+    <ul>
+      <li>Start from a quest in the Quest Tome, craft your own, or import a quest file or an HTML guide</li>
+      <li>Milestones on tracks, with critical steps that unlock what comes after</li>
+      <li>A quest's next step shows on the Bounty Board as the Main Quest</li>
+      <li>Part of the full version</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="pop-coffers" class="pop" aria-labelledby="pop-coffers-title">
+  <div class="banner"><h3 id="pop-coffers-title">Coffers and Calendar</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/coffers.webp" width="992" height="504" alt="The Coffers: a holiday savings goal 41% of the way, a new laptop goal, and the month's money free to grow." loading="lazy">
+  <img src="../images/inside/calendar.webp" width="992" height="350" alt="Coming up: today's market day and dentist, tomorrow's note, and events later in the week." loading="lazy">
+  <div class="panel-body">
+    <p>Savings goals and the month's money, in the same place as the rest of your day, and a calendar of what's coming up.</p>
+    <ul>
+      <li>Goals with a target and a date, and how much a month reaches it</li>
+      <li>Income and spending against a monthly plan</li>
+      <li>Events and day notes, the next two weeks at a glance, and a full calendar</li>
+      <li>Part of the full version</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="pop-side-quests" class="pop" aria-labelledby="pop-side-quests-title">
+  <div class="banner"><h3 id="pop-side-quests-title">Side Quests</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>
+  <img src="../images/inside/side-quests.webp" width="992" height="294" alt="Side Quests: six game cards for Expeditions, Magical Locks, The Forge, Dungeon Delve, Greenhouse and Arcane Supplies." loading="lazy">
+  <div class="panel-body">
+    <p>Six games for a break between tasks, each played with your character's level and what they wear. Finishing quests wins prize boxes to open in them.</p>
+    <ul>
+      <li>The Forge, Greenhouse, Magical Locks, Expeditions, Dungeon Delve and Arcane Supplies</li>
+      <li>Each is also becoming a game of its own</li>
+      <li>Part of the full version</li>
+    </ul>
+  </div>
+</dialog>
 <script src="../downloads.js" defer></script>
+<script src="../fanfare.js" defer></script>
+<script src="../popouts.js" defer></script>
 </body>
 </html>

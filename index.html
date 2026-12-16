@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AlloWorld: games and apps worth coming back to</title>
-<meta name="description" content="AlloWorld makes games and apps from Victoria, Australia: Number Go Up, an RPG-style task tracker, and six games on the way. Private and offline: no accounts, no ads, no tracking.">
+<meta name="description" content="AlloWorld makes games and apps from Victoria, Australia: Number Go Up, an RPG-style task tracker, and more games on the way. Private and offline: no accounts, no ads, no tracking.">
 <meta name="theme-color" content="#05070D">
 <meta property="og:title" content="AlloWorld: games and apps worth coming back to">
-<meta property="og:description" content="Number Go Up, an RPG-style task tracker, and six games on the way. Private and offline.">
+<meta property="og:description" content="Number Go Up, an RPG-style task tracker, and more games on the way. Private and offline.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="styles.css">
@@ -90,6 +90,19 @@
           </div>
         </div>
       </article>
+      <article class="panel demo-panel" style="margin-top:var(--space-xl)">
+        <div class="banner">
+          <h3>Try it: finish a task</h3>
+          <span class="muted small">Press and hold</span>
+        </div>
+        <div class="panel-body">
+          <p class="demo-hint">In Number Go Up, finishing a real task pays out. Press and hold a task
+            (or hold Space on it) until its ring fills, and see what it earns.</p>
+          <div class="fanfare-demo" data-fanfare>
+            <noscript><p class="muted">This little Bounty Board needs JavaScript to play.</p></noscript>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -97,9 +110,10 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Coming soon</p>
-        <h2>Six games on the way</h2>
-        <p>Each began as a Side Quest in Number Go Up, and each is becoming a game of its own.
-          Until they're released, you can play them in Number Go Up's full version.</p>
+        <h2>Games on the way</h2>
+        <p>Six began as Side Quests in Number Go Up, and each is becoming a game of its own.
+          Until they're released, you can play them in Number Go Up's full version. Two more
+          are brewing below.</p>
       </div>
       <div class="cards">
         <article class="card locked" aria-label="The Forge, coming soon">
@@ -139,6 +153,44 @@
             townsfolk queue at your counter.</p>
         </article>
       </div>
+
+      <article class="panel feature-game slime" aria-label="Slime Game, coming soon">
+        <div class="banner">
+          <h3>Slime Game</h3>
+          <span class="badge">🔒 Coming soon</span>
+          <div class="ooze" aria-hidden="true">
+            <i style="--x:6%;--h:34px;--t:6s"></i><i style="--x:14%;--w:12px;--h:22px;--t:4.5s;--d:-1s"></i>
+            <i style="--x:27%;--w:22px;--h:42px;--t:7s;--d:-3s"></i><i style="--x:41%;--w:10px;--h:18px;--t:5s"></i>
+            <i style="--x:56%;--h:30px;--t:5.5s;--d:-2s"></i><i style="--x:68%;--w:26px;--h:46px;--t:8s;--d:-4s"></i>
+            <i style="--x:81%;--w:12px;--h:24px;--t:4s;--d:-1.5s"></i><i style="--x:91%;--h:36px;--t:6.5s;--d:-2.5s"></i>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="blob" aria-hidden="true">🫧</div>
+          <div>
+            <p>In the deepest depth of the darkest dungeon, something is oozing to the surface,
+              and in the quiet dark you hear a whisper.</p>
+            <p class="whisper">"...All is slime.... Slime is all..."</p>
+            <p>A dungeon crawler where your health and your ammo are one and the same. Fling
+              yourself at your enemies and really goop up the place.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel feature-game sorcerer" aria-label="Softlock Sorcerer, coming soon">
+        <div class="banner">
+          <h3>Softlock Sorcerer</h3>
+          <span class="badge">🔒 Coming soon</span>
+        </div>
+        <div class="panel-body">
+          <p class="whisper">"His evil machinations will one day bear fruit..."</p>
+          <p>A "game" that does not like you.</p>
+          <div class="sorcerer-row">
+            <button class="button secondary" type="button" data-sorcerer aria-controls="sorcerer-said">Let me play</button>
+            <span id="sorcerer-said" class="sorcerer-said" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -230,5 +282,7 @@
     </nav>
   </div>
 </footer>
+<script src="fanfare.js" defer></script>
+<script src="sorcerer.js" defer></script>
 </body>
 </html>

@@ -11,8 +11,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: Number Go Up, the six games coming soon (in locked frames), the guilds (Night Watch, Explorers', Artists'), about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
-| `number-go-up/` | Number Go Up's page: features, phone and computer, free and full, privacy, downloads |
+| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, the six games coming soon (in locked frames), the Slime Game and Softlock Sorcerer in larger locked panels, the guilds (Night Watch, Explorers', Artists'), about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
@@ -24,7 +24,10 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of the app's latest GitHub release |
-| `images/` | The app's icon and screenshots of the Town Square and Mini view |
+| `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
+| `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
+| `sorcerer.js` | Softlock Sorcerer's button, which answers back |
+| `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs |
 
 ## How it follows the app
 
@@ -43,7 +46,10 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
   sections for people installing, not building; the support page's words are in the
   script.
 - **Screenshots** come from the app's `task shots` (on a real screen,
-  `QT_QPA_PLATFORM=windows`), saved as WebP.
+  `QT_QPA_PLATFORM=windows`), saved as WebP. The pop-outs' panel shots are each panel
+  alone in a two-column window, from a throwaway profile with sample data.
+- **The fanfare demo** uses the app's numbers and words (rarity XP and hold times, coin,
+  the combo from three, the pop-ups' headings); change them together.
 
 ## Trying it
 
