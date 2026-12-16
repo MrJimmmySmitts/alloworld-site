@@ -180,10 +180,11 @@ section { padding: 56px 0; }
 .price { font: 36px/1 var(--serif); margin: 0 0 var(--space-l); }
 
 /* Privacy */
-.privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-l); }
-.privacy div { border-left: 2px solid var(--accent); padding-left: var(--space-l); }
-.privacy strong { display: block; font: 18px var(--serif); font-weight: 400; color: var(--text); }
-.privacy span { color: var(--muted); font-size: 15px; }
+/* Short points beside a gold rule: privacy, and the Night Watch */
+.privacy, .points-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-l); }
+.privacy div, .points-grid div { border-left: 2px solid var(--accent); padding-left: var(--space-l); }
+.privacy strong, .points-grid strong { display: block; font: 18px var(--serif); font-weight: 400; color: var(--text); }
+.privacy span, .points-grid span { color: var(--muted); font-size: 15px; }
 
 /* Downloads */
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-l); }
