@@ -15,6 +15,7 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
 | `privacy/number-go-up/` | The app's privacy policy, at an address that never changes (stores link to it) |
+| `night-watch/report/` | The Night Watch's report form: one self-contained page (it offers itself as a download, to use offline). **Save report** downloads a `.report.md` file for the tester to email; nothing is sent anywhere. The private `night-watch` repository imports those files into a workbook, so keep its format in step with `tools/night_watch.py` there |
 | `portal/` | The artists' portal (not linked from the site): the art and audio brief, encrypted with a shared code. `portal.bin` is made by the private `alloworld-portal` repository's `tools/portal.py`, never edited here; `portal.js` decrypts it in the visitor's browser. Artists ask hello@alloworld.com.au for the code |
 | `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
