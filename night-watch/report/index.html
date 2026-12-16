@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Watch report | AlloWorld</title>
+<meta name="description" content="The Night Watch's report form: tell AlloWorld what broke, what confused you, or what you'd like in Number Go Up.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070D">
+<!-- One file on purpose: the page also offers itself as a download, to fill in offline.
+     So everything is inline, and links to the site are full addresses. Nothing is sent
+     anywhere: Save report downloads a .report.md file, which the tester emails. -->
+<style>
+  :root {
+    /* Midnight and Gold: the app's tokens, as in the site's styles.css. */
+    --bg: #05070D; --surface: #0B101B; --raised: #111827; --field: #080C14;
+    --banner: #282621; --border: #34322C; --text: #EEE8DD; --muted: #B3AC9F;
+    --accent: #E9B949; --accent-rgb: 233, 185, 73; --on-accent: #05070D; --accent-soft: #2F2B22;
+    --success: #34D399; --danger: #F87171;
+    --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --space-xl: 24px; --space-xxl: 32px;
+    --corner-s: 6px; --corner-m: 10px; --corner-l: 14px;
+    --serif: "DM Serif Display", Georgia, "DejaVu Serif", serif;
+    --sans: "DM Sans", "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--corner-s); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  h1 { font-size: 44px; line-height: 1.1; margin-top: var(--space-m); }
+  h2 { font-size: 18px; color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--space-xl); }
+  .top { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-l); }
+  .brand { color: var(--text); text-decoration: none; font: 22px/1 var(--serif); }
+  .kicker { margin: 0; color: var(--accent); font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .lead { color: var(--muted); font-size: 18px; margin: var(--space-l) 0 0; }
+  .intro { padding: 48px 0 var(--space-xxl); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--corner-l); overflow: hidden; margin-bottom: var(--space-xl); }
+  .banner { background: var(--banner); border-bottom: 1px solid var(--border); padding: var(--space-m) var(--space-xl); }
+  .panel-body { padding: var(--space-xl); }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-l); }
+  .field { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  .field > span { font: 600 12px var(--sans); color: var(--muted); letter-spacing: .04em; }
+  .field > span b { color: var(--accent); font-weight: 600; }
+  .field .hint { font: 400 12px var(--sans); color: var(--muted); }
+  .field input, .field textarea, .field select {
+    font: 400 15px var(--sans); color: var(--text); background: var(--field);
+    border: 1px solid var(--border); border-radius: var(--corner-s); padding: var(--space-s) var(--space-m);
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); outline: none; }
+  .field[hidden] { display: none; }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: center; }
+  .button {
+    display: inline-flex; align-items: center; gap: var(--space-s); cursor: pointer;
+    font: 600 15px var(--sans); border-radius: var(--corner-m); border: 1px solid transparent;
+    padding: var(--space-m) var(--space-xl); text-decoration: none;
+  }
+  .button.primary { background: var(--accent); color: var(--on-accent); }
+  .button.primary:hover { background: #EEC76D; box-shadow: 0 0 16px rgba(var(--accent-rgb), .45); }
+  .button.secondary { background: var(--accent-soft); color: var(--accent); border-color: rgba(var(--accent-rgb), .3); }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  #state { margin: var(--space-l) 0 0; min-height: 1.5em; }
+  #state.bad { color: var(--danger); }
+  .sent { border-left: 2px solid var(--success); padding-left: var(--space-l); margin-top: var(--space-l); }
+  .sent[hidden] { display: none; }
+  footer { border-top: 1px solid var(--border); padding: var(--space-xl) 0; color: var(--muted); font-size: 14px; margin-top: 48px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-l); }
+  footer nav { display: flex; gap: var(--space-l); }
+  @media (max-width: 599px) { h1 { font-size: 34px; } .panel-body { padding: var(--space-l); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://alloworld.com.au/">Number Go Up</a>
+    <a class="small" href="https://alloworld.com.au/#night-watch">The Night Watch</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">The Night Watch</p>
+    <h1>File a report</h1>
+    <p class="lead">Found something broken, confusing or missing? Fill this in, save the report,
+      and email the file to AlloWorld. One report for each thing you found.</p>
+  </section>
+
+  <form id="report" novalidate>
+    <section class="panel" aria-labelledby="h-what">
+      <div class="banner"><h2 id="h-what">What you found</h2></div>
+      <div class="panel-body fields">
+        <label class="field">
+          <span>Kind <b>*</b></span>
+          <select name="kind" required>
+            <option value="">Choose…</option>
+            <option>Bug</option>
+            <option>Confusing</option>
+            <option>Idea</option>
+            <option>Praise</option>
+          </select>
+        </label>
+        <label class="field" id="severity-field" hidden>
+          <span>Severity <b>*</b></span>
+          <select name="severity">
+            <option value="">Choose…</option>
+            <option value="Blocker">Blocker: can't go on, or something was lost</option>
+            <option value="Major">Major: a feature doesn't work</option>
+            <option value="Minor">Minor: works, but wrongly</option>
+            <option value="Cosmetic">Cosmetic: looks wrong</option>
+          </select>
+        </label>
+        <label class="field wide">
+          <span>In a few words <b>*</b></span>
+          <input name="title" maxlength="120" required placeholder="The Quest Board forgets a step's notes">
+        </label>
+        <label class="field wide">
+          <span>Where in the app</span>
+          <input name="where" maxlength="80" list="places" placeholder="Quest Board">
+          <datalist id="places">
+            <option>Town Square</option><option>Bounty Board</option><option>Quest Board</option>
+            <option>Journal</option><option>Notes</option><option>Records</option>
+            <option>Coffers</option><option>Calendar</option><option>Side Quests</option>
+            <option>Mini view</option><option>Phone and computer sync</option>
+            <option>Settings</option><option>Installing or updating</option>
+          </datalist>
+        </label>
+        <label class="field wide">
+          <span>What happened <b>*</b></span>
+          <textarea name="happened" maxlength="4000" required></textarea>
+        </label>
+        <label class="field wide">
+          <span>Steps to make it happen again</span>
+          <textarea name="steps" maxlength="4000" placeholder="1. Open the Quest Board&#10;2. …"></textarea>
+        </label>
+        <label class="field wide">
+          <span>What you expected</span>
+          <textarea name="expected" maxlength="2000"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-where">
+      <div class="banner"><h2 id="h-where">Your device and you</h2></div>
+      <div class="panel-body fields">
+        <label class="field">
+          <span>Platform <b>*</b></span>
+          <select name="platform" required>
+            <option value="">Choose…</option>
+            <option>Windows</option>
+            <option>Linux</option>
+            <option>Android</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>App version</span>
+          <input name="version" maxlength="40" placeholder="0.9.3">
+          <span class="hint">In the app's About box.</span>
+        </label>
+        <label class="field">
+          <span>Device or system</span>
+          <input name="device" maxlength="80" placeholder="Pixel 7, Android 15">
+        </label>
+        <label class="field">
+          <span>Watch name <b>*</b></span>
+          <input name="name" maxlength="40" required placeholder="Your callsign">
+          <span class="hint">Remembered on this device for your next report.</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="buttons">
+      <button type="submit" class="button primary">Save report</button>
+      <button type="button" class="button secondary" id="again">Start a new report</button>
+    </div>
+    <p id="state" class="small" aria-live="polite"></p>
+    <div class="sent small" id="sent" hidden>
+      <p><strong>Saved.</strong> Now email the file (it's in your downloads) to
+        <a id="mail" href="mailto:hello@alloworld.com.au">hello@alloworld.com.au</a>, with any
+        screenshots or recordings attached.</p>
+    </div>
+  </form>
+
+  <p class="small muted" id="offline">Want to fill reports in offline?
+    <a href="index.html" download="night-watch-report-form.html">Download this form</a> as one file and
+    open it in your browser.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="https://alloworld.com.au/privacy/number-go-up/">Privacy policy</a>
+      <a href="https://alloworld.com.au/support/">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* Builds the report as a .report.md file and downloads it: nothing is sent anywhere.
+
+   The file (read back by night-watch's tools/night_watch.py):
+
+     # Night Watch report: <in a few words>
+
+     - Report: NW-XXXXXXXX
+     - Date: 2026-12-16
+     - Watch name: …
+     - Kind: Bug
+     - Severity: Major
+     - Platform: Android
+     - App version: …
+     - Device: …
+     - Where: …
+
+     ## What happened
+     …
+     ## Steps to reproduce
+     …
+     ## What I expected
+     …
+
+   One-line fields lose their line breaks. In the long answers, a line starting with "#"
+   gets a "\" in front, so it can't be read as a heading. */
+"use strict";
+
+const REMEMBER = "night-watch-tester";
+const KEPT = ["name", "platform", "version", "device"];
+const form = document.getElementById("report");
+const field = (name) => form.elements[name];
+
+function oneLine(text) {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+function block(text) {
+  const lines = text.replace(/\r\n?/g, "\n").trim().split("\n");
+  return lines.map((line) => (line.startsWith("#") ? "\\" + line : line)).join("\n");
+}
+
+function reportId() {
+  const letters = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  const random = crypto.getRandomValues(new Uint8Array(8));
+  return "NW-" + Array.from(random, (n) => letters[n % 32]).join("");
+}
+
+function today() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function slug(text) {
+  return oneLine(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "report";
+}
+
+function markdown(id, date) {
+  const value = (name) => oneLine(field(name).value);
+  const kind = value("kind");
+  const lines = [
+    `# Night Watch report: ${value("title")}`,
+    "",
+    `- Report: ${id}`,
+    `- Date: ${date}`,
+    `- Watch name: ${value("name")}`,
+    `- Kind: ${kind}`,
+    `- Severity: ${kind === "Bug" ? value("severity") : ""}`,
+    `- Platform: ${value("platform")}`,
+    `- App version: ${value("version")}`,
+    `- Device: ${value("device")}`,
+    `- Where: ${value("where")}`,
+  ];
+  for (const [heading, name] of [["What happened", "happened"], ["Steps to reproduce", "steps"], ["What I expected", "expected"]]) {
+    lines.push("", `## ${heading}`, "", block(field(name).value));
+  }
+  return lines.map((line) => line.trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+
+function missing() {
+  const needed = ["kind", "title", "happened", "platform", "name"];
+  if (field("kind").value === "Bug") needed.push("severity");
+  return needed.filter((name) => !oneLine(field(name).value));
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function remember() {
+  const kept = Object.fromEntries(KEPT.map((name) => [name, field(name).value]));
+  try { localStorage.setItem(REMEMBER, JSON.stringify(kept)); } catch { /* Not kept: fine. */ }
+}
+
+function recall() {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(REMEMBER)); } catch { kept = null; }
+  if (!kept || typeof kept !== "object") return;
+  for (const name of KEPT) if (typeof kept[name] === "string") field(name).value = kept[name];
+}
+
+function showSeverity() {
+  document.getElementById("severity-field").hidden = field("kind").value !== "Bug";
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const state = document.getElementById("state");
+  const gaps = missing();
+  if (gaps.length) {
+    state.className = "small bad";
+    state.textContent = "Fill in the fields marked * first.";
+    field(gaps[0]).focus();
+    return;
+  }
+  const id = reportId();
+  const date = today();
+  download(`night-watch-${date}-${slug(field("title").value)}.report.md`, markdown(id, date));
+  remember();
+  state.className = "small muted";
+  state.textContent = `Report ${id} saved.`;
+  const subject = `Night Watch report ${id}: ${oneLine(field("title").value)}`;
+  document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject=" + encodeURIComponent(subject);
+  document.getElementById("sent").hidden = false;
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  form.reset();
+  recall();
+  showSeverity();
+  document.getElementById("state").textContent = "";
+  document.getElementById("sent").hidden = true;
+  field("kind").focus();
+});
+
+field("kind").addEventListener("change", showSeverity);
+// The downloaded copy is already offline: its "Download this form" link would lead nowhere.
+if (location.protocol === "file:") document.getElementById("offline").hidden = true;
+recall();
+showSeverity();
+</script>
+</body>
+</html>
