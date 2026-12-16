@@ -259,8 +259,9 @@ function today() {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-function slug(text) {
-  return oneLine(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "report";
+// The report's title as words fit for a file name: letters, digits and spaces.
+function nameWords(text) {
+  return oneLine(text).replace(/[^A-Za-z0-9 ]+/g, " ").replace(/\s+/g, " ").slice(0, 40).trim() || "report";
 }
 
 function markdown(id, date) {
@@ -328,10 +329,11 @@ form.addEventListener("submit", (event) => {
   }
   const id = reportId();
   const date = today();
-  download(`night-watch-${date}-${slug(field("title").value)}.report.md`, markdown(id, date));
+  const name = `AlloWorld Night Watch report ${date} ${nameWords(field("title").value)}.report.md`;
+  download(name, markdown(id, date));
   remember();
   state.className = "small muted";
-  state.textContent = `Report ${id} saved.`;
+  state.textContent = `Report ${id} saved as “${name}”, usually in your Downloads folder.`;
   const subject = `Night Watch report ${id}: ${oneLine(field("title").value)}`;
   document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject=" + encodeURIComponent(subject);
   document.getElementById("sent").hidden = false;

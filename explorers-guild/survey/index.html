@@ -349,10 +349,11 @@ form.addEventListener("submit", (event) => {
   }
   const id = surveyId();
   const date = today();
-  download(`explorers-survey-${date}-${id.slice(3).toLowerCase()}.survey.md`, markdown(id, date));
+  const name = `AlloWorld Explorers survey ${date} ${id}.survey.md`;
+  download(name, markdown(id, date));
   remember();
   state.className = "small muted";
-  state.textContent = `Survey ${id} saved.`;
+  state.textContent = `Survey ${id} saved as “${name}”, usually in your Downloads folder.`;
   document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject="
     + encodeURIComponent(`Explorers' Guild survey ${id}`);
   document.getElementById("sent").hidden = false;
