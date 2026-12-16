@@ -50,8 +50,12 @@ then open <http://localhost:8000>.
 
 ## The domain
 
-The site is served at the repository's github.io address until the domain is ready. To
-move it to the domain: add a `CNAME` file holding the domain (for example
-`alloworld.com.au`), set the custom domain in the repository's Pages settings, and point
-the domain's DNS at GitHub Pages (`A` records for the bare domain, a `CNAME` for `www`),
-then turn on "Enforce HTTPS".
+The site is served at <https://alloworld.com.au>: the `CNAME` file holds the domain, and
+the repository's Pages settings use it, with HTTPS enforced. The domain's DNS (at
+VentraIP) points at GitHub Pages: four `A` records for the bare domain (185.199.108.153,
+185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record sending `www` to
+`mrjimmmysmitts.github.io`. The domain is verified in the GitHub account's Pages
+settings, so no one else's Pages site can claim it.
+
+`alloworld.au` and `alloworld.online` are AlloWorld's too: VentraIP forwards both to
+`https://alloworld.com.au`.
