@@ -239,8 +239,14 @@ section { padding: 56px 0; }
 .download .button { justify-content: center; width: 100%; }
 .download .alt { font-size: 14px; color: var(--muted); }
 .release-note { margin-top: var(--space-xl); color: var(--muted); font-size: 14px; }
-.whats-new { margin-top: var(--space-xl); }
-.whats-new ul { margin: 0; padding-left: var(--space-xl); display: grid; gap: var(--space-s); color: var(--muted); }
+.updates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
+.updates li { background: var(--raised); border: 1px solid var(--border); border-radius: var(--corner-m); padding: var(--space-l) var(--space-xl); }
+.updates li:first-child { border-color: rgba(var(--accent-rgb), .55); }
+.update-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-s) var(--space-m); }
+.update-version { color: var(--accent); font: 600 22px var(--serif); min-width: 2.5em; }
+.update-head strong { color: var(--text); font-size: 17px; }
+.update-head .muted { margin-left: auto; }
+.updates p { margin: var(--space-s) 0 0; color: var(--muted); }
 
 /* Long reading pages (the privacy policy) */
 .prose { max-width: 46em; padding: 56px 0; }
@@ -418,21 +424,14 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .stones i.n:nth-child(3n+2) { color: var(--wis); }
 .stones i.seal { color: var(--accent); background: var(--accent-soft); border-color: rgba(var(--accent-rgb), .5); }
 .stones i.lit { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .35), 0 0 16px rgba(var(--accent-rgb), .6); }
-.feature-game .panel-body p.rune-caption { margin: 0; font-size: 13px; color: var(--muted); max-width: 16em; text-align: center; }
-.locks-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ladder { border-top: 1px solid var(--border); padding-top: var(--space-l); }
-.feature-game .panel-body p.ladder-head { margin: 0 0 var(--space-m); color: var(--text); font: 18px var(--serif); }
-.sizes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-s); }
-.sizes li {
-  display: grid; gap: var(--space-xs); padding: var(--space-s) var(--space-m); border-radius: var(--corner-s);
-  background: var(--raised); border: 1px solid var(--border); color: var(--muted); font-size: 14px;
-}
-.sizes b { color: var(--text); font-weight: 600; font-size: 15px; }
-.sizes em { font-style: normal; color: var(--accent); font-size: 13px; }
-.sizes em::before { content: "Clear "; color: var(--muted); }
-.sizes em.last::before { content: none; }
-.sizes li.shut b::after { content: " 🔒"; font-size: 12px; }
-.feature-game .panel-body p.ladder-note { margin: var(--space-m) 0 0; font-size: 14px; }
+.locks-points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vault-block { border-top: 1px solid var(--border); padding-top: var(--space-l); display: grid; gap: var(--space-m); }
+.feature-game .panel-body p.vault-head { margin: 0; color: var(--accent); font: 22px var(--serif); }
+.feature-game .panel-body .vault-block p { margin: 0; }
+.vault-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-s); }
+.vault-facts li { display: grid; gap: var(--space-xs); padding: var(--space-s) var(--space-m); border: 1px solid var(--border); border-radius: var(--corner-s); background: var(--surface); color: var(--muted); font-size: 13px; }
+.vault-facts b { color: var(--accent); font: 600 18px var(--serif); }
+.feature-game .panel-body p.vault-note { font-size: 14px; }
 
 /* The Slime Game: oozing out of its frame */
 .slime {
@@ -491,7 +490,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .cards.five > *, .cards.five > :nth-child(n+4) { grid-column: span 3; }
   .cards.five > :last-child { grid-column: 1 / -1; }
   .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 979px) {
   /* The top bar keeps to one line: the guilds' and Privacy links go (their sections stay). */
@@ -502,7 +501,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .pair .panel:last-child { max-width: 340px; }
   .product-body { grid-template-columns: 1fr; }
   .locks-intro { grid-template-columns: 1fr; justify-items: start; }
-  .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-body img { width: 64px; height: 64px; }
   h1 { font-size: 40px; }
   h2 { font-size: 30px; }
@@ -514,7 +512,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .cards.five { grid-template-columns: 1fr; }
   .cards.five > *, .cards.five > :nth-child(n+4), .cards.five > :last-child { grid-column: auto; }
   .locks-points { grid-template-columns: 1fr; }
-  .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vault-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stones { grid-template-columns: repeat(6, 28px); }
   .stones i { width: 28px; height: 28px; }
   .demo-tasks { grid-template-columns: 1fr; }

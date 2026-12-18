@@ -11,8 +11,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, Magical Locks in a large panel of its own (its features, a rune-stone face in a gold rim, its twelve sizes), the other five games coming soon (in locked frames), the Slime Game in a larger locked panel, Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
-| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads and what's new in the latest version |
+| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, Magical Locks in a large panel of its own (its features, a rune-stone face in a gold rim, and the Vault of the Ancients), the other five games coming soon (in locked frames), the Slime Game in a larger locked panel, Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its updates (`#updates`), each release newest first |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
