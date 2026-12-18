@@ -235,16 +235,20 @@
         </div>
         <div class="panel-body">
           <p class="whisper">"His evil machinations have borne fruit..."</p>
-          <p>A "game" that does not like you. It's free, for Windows and Linux: unpack it
-            anywhere and run SoftlockSorcerer.</p>
+          <p>A "game" that does not like you. Free, for Windows and Linux, if he lets you have it.</p>
           <div class="sorcerer-row">
-            <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-windows.zip" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Windows</a>
-            <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-linux.tar.gz" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Linux</a>
-            <span class="sorcerer-said">The Sorcerer would rather you didn't.</span>
+            <button class="button secondary" type="button" data-sorcerer aria-controls="sorcerer-said sorcerer-downloads">Let me play</button>
+            <span id="sorcerer-said" class="sorcerer-said" aria-live="polite"></span>
           </div>
-          <p class="release-note"><span data-release-of="softlock-sorcerer">The latest release</span>, from
-            <a href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">GitHub Releases</a>. Check a download against its
-            <a data-repo="softlock-sorcerer" data-asset="SHA256SUMS.txt" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">SHA-256 sums</a>.</p>
+          <div id="sorcerer-downloads" class="sorcerer-downloads" hidden>
+            <div class="sorcerer-row">
+              <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-windows.zip" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Windows</a>
+              <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-linux.tar.gz" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Linux</a>
+            </div>
+            <p class="release-note"><span data-release-of="softlock-sorcerer">The latest release</span>, from
+              <a href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">GitHub Releases</a>. Unpack it anywhere and run SoftlockSorcerer. Check a
+              download against its <a data-repo="softlock-sorcerer" data-asset="SHA256SUMS.txt" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">SHA-256 sums</a>.</p>
+          </div>
         </div>
       </article>
     </div>
@@ -340,5 +344,6 @@
 </footer>
 <script src="fanfare.js" defer></script>
 <script src="downloads.js" defer></script>
+<script src="sorcerer.js" defer></script>
 </body>
 </html>
