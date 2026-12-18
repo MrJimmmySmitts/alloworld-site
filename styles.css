@@ -467,14 +467,15 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .slime .panel-body { display: flex; gap: var(--space-xl); align-items: center; padding-top: 44px; }
 
 /* Softlock Sorcerer: a panel that would rather you left */
-.sorcerer { background: var(--field); border: 1px dashed rgba(var(--accent-rgb), .3); }
+.sorcerer { background: var(--field); border: 1px solid rgba(184, 102, 245, .45); }
 .sorcerer .banner { background: #1A1424; border-bottom-color: rgba(184, 102, 245, .45); }
 .sorcerer .banner h3 { color: var(--epic); font-size: 24px; }
 .sorcerer .badge { color: var(--epic); background: #1A1424; border-color: rgba(184, 102, 245, .45); }
 .sorcerer .panel-body .whisper { color: var(--epic); }
 .sorcerer-row { display: flex; flex-wrap: wrap; gap: var(--space-l); align-items: center; margin-top: var(--space-xl); }
 .sorcerer-row .button { background: #1A1424; color: var(--epic); border-color: rgba(184, 102, 245, .45); }
-.sorcerer-row .button:disabled { opacity: .55; cursor: not-allowed; }
+.sorcerer-row .button:hover { box-shadow: inset 0 0 12px rgba(184, 102, 245, .3); }
+.sorcerer .release-note { margin-top: var(--space-l); }
 .sorcerer-said { color: var(--text); font-weight: 600; min-height: 1.5em; }
 .shake { animation: shake 360ms ease-in-out; }
 @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }

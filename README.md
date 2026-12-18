@@ -11,7 +11,7 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, Magical Locks in a large panel of its own (its features, a rune-stone face in a gold rim, its twelve sizes), the other five games coming soon (in locked frames), the Slime Game and Softlock Sorcerer in larger locked panels, the guilds (Night Watch, Explorers', Artists'), about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, Magical Locks in a large panel of its own (its features, a rune-stone face in a gold rim, its twelve sizes), the other five games coming soon (in locked frames), the Slime Game in a larger locked panel, Softlock Sorcerer's panel with its free downloads, the guilds (Night Watch, Explorers', Artists'), about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
 | `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads and what's new in the latest version |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
@@ -23,10 +23,9 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
-| `downloads.js` | Points the download links at the files of the app's latest GitHub release |
+| `downloads.js` | Points the download links at the files of their game's latest GitHub release (`data-repo` on a link names the repository; Number Go Up's by default) |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
 | `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
-| `sorcerer.js` | Softlock Sorcerer's button, which answers back |
 | `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs |
 
 ## How it follows the app

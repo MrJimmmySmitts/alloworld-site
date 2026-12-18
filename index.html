@@ -228,18 +228,23 @@
         </div>
       </article>
 
-      <article class="panel feature-game sorcerer" aria-label="Softlock Sorcerer, coming soon">
+      <article class="panel feature-game sorcerer" aria-label="Softlock Sorcerer, free to download">
         <div class="banner">
           <h3>Softlock Sorcerer</h3>
-          <span class="badge">🔒 Coming soon</span>
+          <span class="badge">Free · Out now</span>
         </div>
         <div class="panel-body">
-          <p class="whisper">"His evil machinations will one day bear fruit..."</p>
-          <p>A "game" that does not like you.</p>
+          <p class="whisper">"His evil machinations have borne fruit..."</p>
+          <p>A "game" that does not like you. It's free, for Windows and Linux: unpack it
+            anywhere and run SoftlockSorcerer.</p>
           <div class="sorcerer-row">
-            <button class="button secondary" type="button" data-sorcerer aria-controls="sorcerer-said">Let me play</button>
-            <span id="sorcerer-said" class="sorcerer-said" aria-live="polite"></span>
+            <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-windows.zip" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Windows</a>
+            <a class="button secondary" data-repo="softlock-sorcerer" data-asset="-linux.tar.gz" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">Download for Linux</a>
+            <span class="sorcerer-said">The Sorcerer would rather you didn't.</span>
           </div>
+          <p class="release-note"><span data-release-of="softlock-sorcerer">The latest release</span>, from
+            <a href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">GitHub Releases</a>. Check a download against its
+            <a data-repo="softlock-sorcerer" data-asset="SHA256SUMS.txt" href="https://github.com/MrJimmmySmitts/softlock-sorcerer/releases/latest">SHA-256 sums</a>.</p>
         </div>
       </article>
     </div>
@@ -334,6 +339,6 @@
   </div>
 </footer>
 <script src="fanfare.js" defer></script>
-<script src="sorcerer.js" defer></script>
+<script src="downloads.js" defer></script>
 </body>
 </html>
