@@ -93,6 +93,15 @@ a { color: var(--accent); text-underline-offset: 3px; }
   color: var(--text); text-decoration: none; font: 22px/1 var(--serif); white-space: nowrap;
 }
 .brand img { width: 32px; height: 32px; }
+/* The way home, before a product's own name: AlloWorld / Number Go Up */
+.crumbs { display: flex; align-items: center; gap: var(--space-s); min-width: 0; }
+.crumbs .home {
+  display: flex; align-items: center; gap: var(--space-s); min-height: 48px;
+  color: var(--muted); text-decoration: none; font: 600 14px var(--sans); white-space: nowrap;
+}
+.crumbs .home:hover { color: var(--text); }
+.crumbs .home .mark { color: var(--accent); font-size: 18px; }
+.crumbs .sep { color: var(--muted); font-size: 18px; }
 .top nav { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
 .top nav a {
   color: var(--muted); text-decoration: none; font: 600 14px var(--sans);
@@ -228,6 +237,8 @@ section { padding: 56px 0; }
 .download .button { justify-content: center; width: 100%; }
 .download .alt { font-size: 14px; color: var(--muted); }
 .release-note { margin-top: var(--space-xl); color: var(--muted); font-size: 14px; }
+.whats-new { margin-top: var(--space-xl); }
+.whats-new ul { margin: 0; padding-left: var(--space-xl); display: grid; gap: var(--space-s); color: var(--muted); }
 
 /* Long reading pages (the privacy policy) */
 .prose { max-width: 46em; padding: 56px 0; }
@@ -378,6 +389,49 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .panel-body .whisper { font: italic 20px/1.5 var(--serif); color: var(--text); }
 .feature-game .lock-row { justify-content: flex-start; }
 
+/* Five cards: three to the first row, two wider ones to the second, so both rows fill */
+.cards.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cards.five > * { grid-column: span 2; }
+.cards.five > :nth-child(n+4) { grid-column: span 3; }
+
+/* Magical Locks: a lock face of rune stones inside a gold rim */
+.locks { margin: 0 0 var(--space-xl); border-color: rgba(var(--accent-rgb), .55); box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .08); }
+.locks .banner h3 { color: var(--accent); font-size: 26px; }
+.locks-body { display: grid; gap: var(--space-xl); }
+.locks-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); align-items: center; }
+.feature-game .panel-body p.locks-lead { color: var(--text); font-size: 18px; margin: 0; }
+.rune-face { display: grid; justify-items: center; gap: var(--space-s); }
+.stones {
+  display: grid; grid-template-columns: repeat(6, 32px); gap: var(--space-xs); padding: var(--space-s);
+  border: 2px solid var(--accent); border-radius: var(--corner-m); background: var(--field);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), .25);
+}
+.stones i {
+  display: grid; place-content: center; width: 32px; height: 32px; border-radius: var(--corner-s);
+  background: var(--raised); border: 1px solid var(--border); font: 600 15px var(--sans); font-style: normal; color: var(--muted);
+}
+.stones i.open { background: var(--surface); border-color: transparent; }
+.stones i.n:nth-child(3n) { color: var(--int); }
+.stones i.n:nth-child(3n+1) { color: var(--cha); }
+.stones i.n:nth-child(3n+2) { color: var(--wis); }
+.stones i.seal { color: var(--accent); background: var(--accent-soft); border-color: rgba(var(--accent-rgb), .5); }
+.stones i.lit { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .35), 0 0 16px rgba(var(--accent-rgb), .6); }
+.feature-game .panel-body p.rune-caption { margin: 0; font-size: 13px; color: var(--muted); max-width: 16em; text-align: center; }
+.locks-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ladder { border-top: 1px solid var(--border); padding-top: var(--space-l); }
+.feature-game .panel-body p.ladder-head { margin: 0 0 var(--space-m); color: var(--text); font: 18px var(--serif); }
+.sizes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-s); }
+.sizes li {
+  display: grid; gap: var(--space-xs); padding: var(--space-s) var(--space-m); border-radius: var(--corner-s);
+  background: var(--raised); border: 1px solid var(--border); color: var(--muted); font-size: 14px;
+}
+.sizes b { color: var(--text); font-weight: 600; font-size: 15px; }
+.sizes em { font-style: normal; color: var(--accent); font-size: 13px; }
+.sizes em::before { content: "Clear "; color: var(--muted); }
+.sizes em.last::before { content: none; }
+.sizes li.shut b::after { content: " 🔒"; font-size: 12px; }
+.feature-game .panel-body p.ladder-note { margin: var(--space-m) 0 0; font-size: 14px; }
+
 /* The Slime Game: oozing out of its frame */
 .slime {
   position: relative; overflow: visible; background: var(--slime-deep);
@@ -429,6 +483,10 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 @media (max-width: 1199px) {
   h1 { font-size: 44px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards.five > *, .cards.five > :nth-child(n+4) { grid-column: span 3; }
+  .cards.five > :last-child { grid-column: 1 / -1; }
+  .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 979px) {
   /* The top bar keeps to one line: the guilds' and Privacy links go (their sections stay). */
@@ -438,6 +496,8 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .hero-grid, .pair { grid-template-columns: 1fr; }
   .pair .panel:last-child { max-width: 340px; }
   .product-body { grid-template-columns: 1fr; }
+  .locks-intro { grid-template-columns: 1fr; justify-items: start; }
+  .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-body img { width: 64px; height: 64px; }
   h1 { font-size: 40px; }
   h2 { font-size: 30px; }
@@ -446,10 +506,17 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 @media (max-width: 599px) {
   .cards { grid-template-columns: 1fr; }
+  .cards.five { grid-template-columns: 1fr; }
+  .cards.five > *, .cards.five > :nth-child(n+4), .cards.five > :last-child { grid-column: auto; }
+  .locks-points { grid-template-columns: 1fr; }
+  .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stones { grid-template-columns: repeat(6, 28px); }
+  .stones i { width: 28px; height: 28px; }
   .demo-tasks { grid-template-columns: 1fr; }
   .slime .panel-body { flex-direction: column; align-items: flex-start; }
   .wrap { padding: 0 var(--space-l); }
   .top nav a:not(.keep) { display: none; }
+  .crumbs .home .word { display: none; }
   h1 { font-size: 34px; }
   .panel-body { padding: var(--space-l); }
 }

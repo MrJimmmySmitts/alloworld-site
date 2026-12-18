@@ -203,10 +203,14 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}number-go-up/" aria-label="Number Go Up">
+    <div class="crumbs">
+      <a class="home" href="{up}" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span><span class="word">AlloWorld</span></a>
+      <span class="sep" aria-hidden="true">/</span
+    ><a class="brand" href="{up}number-go-up/" aria-label="Number Go Up">
       <img src="{up}images/icon.png" alt="" width="32" height="32">
       Number Go Up
     </a>
+    </div>
     <nav aria-label="Main">
       <a href="{up}install/windows-linux/">Windows and Linux</a>
       <a href="{up}install/android/">Android</a>
