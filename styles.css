@@ -230,6 +230,8 @@ section { padding: 56px 0; }
 .privacy div, .points-grid div { border-left: 2px solid var(--accent); padding-left: var(--space-l); }
 .privacy strong, .points-grid strong { display: block; font: 18px var(--serif); font-weight: 400; color: var(--text); }
 .privacy span, .points-grid span { color: var(--muted); font-size: 15px; }
+.ai-points { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ai-points strong { margin-bottom: var(--space-s); }
 
 /* Downloads */
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-l); }
