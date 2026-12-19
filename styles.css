@@ -32,7 +32,7 @@
   --epic: #B866F5;
   --amber: #F5B83D;
 
-  /* The Slime Game's ooze. */
+  /* Plop's ooze. */
   --slime: #8BE04E;
   --slime-rgb: 139, 224, 78;
   --slime-deep: #142310;
@@ -425,15 +425,22 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .stones i.seal { color: var(--accent); background: var(--accent-soft); border-color: rgba(var(--accent-rgb), .5); }
 .stones i.lit { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .35), 0 0 16px rgba(var(--accent-rgb), .6); }
 .locks-points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.vault-block { border-top: 1px solid var(--border); padding-top: var(--space-l); display: grid; gap: var(--space-m); }
 .feature-game .panel-body p.vault-head { margin: 0; color: var(--accent); font: 22px var(--serif); }
-.feature-game .panel-body .vault-block p { margin: 0; }
 .vault-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-s); }
 .vault-facts li { display: grid; gap: var(--space-xs); padding: var(--space-s) var(--space-m); border: 1px solid var(--border); border-radius: var(--corner-s); background: var(--surface); color: var(--muted); font-size: 13px; }
 .vault-facts b { color: var(--accent); font: 600 18px var(--serif); }
 .feature-game .panel-body p.vault-note { font-size: 14px; }
+.vault-lead { display: grid; gap: var(--space-m); }
+.vault-lead .kicker { margin: 0; }
+.feature-game .panel-body .vault-lead p { margin: 0; }
+.feature-game .vault-hero p.vault-head { font-size: 32px; text-shadow: 0 0 14px rgba(var(--accent-rgb), .35); }
+.vault-cta { display: flex; flex-wrap: wrap; gap: var(--space-l); align-items: center; justify-content: space-between; padding: var(--space-l); border: 1px solid rgba(var(--accent-rgb), .45); border-radius: var(--corner-m); background: var(--accent-soft); }
+.feature-game .panel-body .vault-cta p { margin: 0; color: var(--text); }
+.locks-more { border-top: 1px solid var(--border); padding-top: var(--space-l); display: grid; gap: var(--space-m); }
+.feature-game .panel-body .locks-more p { margin: 0; }
+.feature-game .panel-body p.vault-sub { color: var(--text); font: 20px var(--serif); }
 
-/* The Slime Game: oozing out of its frame */
+/* Plop: oozing out of its frame */
 .slime {
   position: relative; overflow: visible; background: var(--slime-deep);
   border: 1px dashed rgba(var(--slime-rgb), .55); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 34px rgba(var(--slime-rgb), .14);
@@ -465,7 +472,10 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   display: grid; place-content: center; width: 96px; height: 96px; flex: none; font-size: 40px;
   background: #1B2E14; border: 2px solid rgba(var(--slime-rgb), .55); animation: wobble 6s ease-in-out infinite;
 }
-.slime .panel-body { display: flex; gap: var(--space-xl); align-items: center; padding-top: 44px; }
+.slime .panel-body { display: grid; gap: var(--space-xl); padding-top: 44px; }
+.slime-intro { display: flex; gap: var(--space-xl); align-items: center; }
+.slime-points div { border-left-color: var(--slime); }
+.feature-game .panel-body p.slime-note { margin: 0; font-size: 14px; }
 
 /* Softlock Sorcerer: a panel that would rather you left */
 .sorcerer { background: var(--field); border: 1px solid rgba(184, 102, 245, .45); }
@@ -516,7 +526,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .stones { grid-template-columns: repeat(6, 28px); }
   .stones i { width: 28px; height: 28px; }
   .demo-tasks { grid-template-columns: 1fr; }
-  .slime .panel-body { flex-direction: column; align-items: flex-start; }
+  .slime-intro { flex-direction: column; align-items: flex-start; }
   .wrap { padding: 0 var(--space-l); }
   .top nav a:not(.keep) { display: none; }
   .crumbs .home .word { display: none; }
