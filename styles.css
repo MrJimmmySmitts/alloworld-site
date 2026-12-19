@@ -32,11 +32,11 @@
   --epic: #B866F5;
   --amber: #F5B83D;
 
-  /* Plop's ooze. */
-  --slime: #8BE04E;
-  --slime-rgb: 139, 224, 78;
-  --slime-deep: #142310;
-  --ooze: #2F5520;
+  /* Plop's ooze: Jimothy's blue, as the game draws it. */
+  --slime: #6FA2FF;
+  --slime-rgb: 63, 127, 245;
+  --slime-deep: #0A1430;
+  --ooze: #17336F;
 
   /* Spacing, type and shape tokens. */
   --space-xs: 4px;
@@ -440,14 +440,38 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .panel-body .locks-more p { margin: 0; }
 .feature-game .panel-body p.vault-sub { color: var(--text); font: 20px var(--serif); }
 
-/* Plop: oozing out of its frame */
+/* Plop: oozing out of its frame, a blob of Jimothy's blue goo as the game's menus are */
 .slime {
   position: relative; overflow: visible; background: var(--slime-deep);
-  border: 1px dashed rgba(var(--slime-rgb), .55); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 34px rgba(var(--slime-rgb), .14);
+  border: 2px solid rgba(var(--slime-rgb), .5); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 34px rgba(var(--slime-rgb), .18);
+  border-radius: 22px 28px 20px 26px / 26px 20px 28px 22px; animation: goo-panel 10s ease-in-out infinite alternate;
 }
-.slime .banner { background: var(--ooze); border-bottom: 0; position: relative; border-radius: var(--corner-l) var(--corner-l) 0 0; }
+.slime::before {
+  content: ""; position: absolute; left: 28px; top: 5px; width: 64px; height: 5px; border-radius: 5px; z-index: 2;
+  background: rgba(255, 255, 255, .16); box-shadow: 74px 0 0 0 rgba(255, 255, 255, .16); pointer-events: none;
+}
+@keyframes goo-panel {
+  0% { border-radius: 22px 28px 20px 26px / 26px 20px 28px 22px; }
+  50% { border-radius: 30px 20px 28px 22px / 20px 30px 22px 28px; }
+  100% { border-radius: 24px 30px 22px 20px / 30px 24px 20px 28px; }
+}
+.slime-bubbles { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.slime-bubbles i {
+  position: absolute; bottom: -24px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+  background: rgba(var(--slime-rgb), .14); border: 1px solid rgba(var(--slime-rgb), .28);
+  animation: slime-rise var(--t) linear var(--d) infinite;
+}
+@keyframes slime-rise {
+  from { transform: translate(0, 0); }
+  25% { transform: translate(6px, -180px); }
+  50% { transform: translate(-5px, -360px); }
+  75% { transform: translate(6px, -540px); }
+  to { transform: translate(0, -760px); }
+}
+.slime > .banner, .slime > .panel-body { position: relative; }
+.slime .banner { background: var(--ooze); border-bottom: 0; position: relative; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .slime .banner h3 { color: var(--slime); font-size: 26px; text-shadow: 0 0 14px rgba(var(--slime-rgb), .45); }
-.slime .badge { color: var(--slime); background: var(--slime-deep); border-color: rgba(var(--slime-rgb), .45); }
+.slime .badge { color: var(--slime); background: var(--slime-deep); border-color: rgba(var(--slime-rgb), .45); border-radius: 9px 12px 8px 11px; }
 .slime .kicker { color: var(--slime); }
 .ooze { position: absolute; left: 0; right: 0; top: 100%; height: 0; pointer-events: none; z-index: 1; }
 .ooze i {
@@ -462,7 +486,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 .ooze i:nth-child(odd)::after { opacity: 0; }
 .slime .lead-whisper { animation: wobble 6s ease-in-out infinite; }
-.slime .button.secondary { color: var(--slime); background: #1B2E14; border-color: rgba(var(--slime-rgb), .4); }
+.slime .button.secondary { color: var(--slime); background: #12224D; border-color: rgba(var(--slime-rgb), .4); }
 @keyframes drip { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1.15); } }
 @keyframes wobble {
   0%, 100% { border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; }
@@ -470,11 +494,18 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 .slime .blob {
   display: grid; place-content: center; width: 96px; height: 96px; flex: none; font-size: 40px;
-  background: #1B2E14; border: 2px solid rgba(var(--slime-rgb), .55); animation: wobble 6s ease-in-out infinite;
+  background: #12224D; border: 2px solid rgba(var(--slime-rgb), .55); animation: wobble 6s ease-in-out infinite;
+  box-shadow: inset 10px 8px 0 -6px rgba(255, 255, 255, .22), 0 0 24px rgba(var(--slime-rgb), .25);
 }
 .slime .panel-body { display: grid; gap: var(--space-xl); padding-top: 44px; }
 .slime-intro { display: flex; gap: var(--space-xl); align-items: center; }
-.slime-points div { border-left-color: var(--slime); }
+.slime-points div {
+  border: 2px solid rgba(var(--slime-rgb), .3); background: rgba(var(--slime-rgb), .07); padding: var(--space-m) var(--space-l);
+  border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px; animation: goo-panel 9s ease-in-out infinite alternate;
+}
+.slime-points div:nth-child(2n) { animation-duration: 11s; animation-delay: -4s; }
+.slime-points div:nth-child(3n) { animation-duration: 13s; animation-delay: -7s; }
+.slime-points strong { color: var(--slime); }
 .feature-game .panel-body p.slime-note { margin: 0; font-size: 14px; }
 
 /* Softlock Sorcerer: a panel that would rather you left */
