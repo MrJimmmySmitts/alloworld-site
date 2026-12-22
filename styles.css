@@ -436,6 +436,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .vault-hero p.vault-head { font-size: 32px; text-shadow: 0 0 14px rgba(var(--accent-rgb), .35); }
 .vault-cta { display: flex; flex-wrap: wrap; gap: var(--space-l); align-items: center; justify-content: space-between; padding: var(--space-l); border: 1px solid rgba(var(--accent-rgb), .45); border-radius: var(--corner-m); background: var(--accent-soft); }
 .feature-game .panel-body .vault-cta p { margin: 0; color: var(--text); }
+.feature-game .hourglass p.vault-head { font-size: 28px; }
 .locks-more { border-top: 1px solid var(--border); padding-top: var(--space-l); display: grid; gap: var(--space-m); }
 .feature-game .panel-body .locks-more p { margin: 0; }
 .feature-game .panel-body p.vault-sub { color: var(--text); font: 20px var(--serif); }
