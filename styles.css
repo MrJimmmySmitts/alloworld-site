@@ -439,7 +439,20 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .hourglass p.vault-head { font-size: 28px; }
 .locks-more { border-top: 1px solid var(--border); padding-top: var(--space-l); display: grid; gap: var(--space-m); }
 .feature-game .panel-body .locks-more p { margin: 0; }
+.locks .panel-body p.kicker { color: var(--accent); }
 .feature-game .panel-body p.vault-sub { color: var(--text); font: 20px var(--serif); }
+.points-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* A tutorial's practice lock: a number ringed, the stone it proves glowing, and the card */
+.lesson { width: 200px; }
+.lesson .stones { grid-template-columns: repeat(5, 32px); }
+.lesson .stones i.one { color: var(--int); }
+.lesson .stones i.two { color: var(--success); }
+.lesson .stones i.ringed { border: 2px solid var(--text); border-radius: 50%; }
+.feature-game .panel-body .lesson p.lesson-card {
+  margin: 0; padding: var(--space-m); border: 1px solid var(--border); border-radius: var(--corner-s);
+  background: var(--raised); color: var(--text); font-size: 14px;
+}
 
 /* Plop: oozing out of its frame, a blob of Jimothy's blue goo as the game's menus are */
 .slime {
@@ -507,6 +520,23 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .slime-points div:nth-child(2n) { animation-duration: 11s; animation-delay: -4s; }
 .slime-points div:nth-child(3n) { animation-duration: 13s; animation-delay: -7s; }
 .slime-points strong { color: var(--slime); }
+.feature-game .panel-body p.slime-lead { margin: 0; color: var(--text); font-size: 18px; }
+.slime-part { display: grid; gap: var(--space-l); }
+.feature-game .panel-body .slime-part p { margin: 0; }
+.feature-game .panel-body .slime-part p.kicker { color: var(--slime); }
+.slime-points.three .droplet {
+  display: block; width: 32px; height: 32px; margin-bottom: var(--space-s); background: var(--goo);
+  box-shadow: inset 5px 4px 0 -2px rgba(255, 255, 255, .35); animation: wobble 6s ease-in-out infinite;
+}
+.droplet.gastro { --goo: #3F7FF5; }
+.droplet.ecto { --goo: #46B86B; }
+.droplet.secret { --goo: #A893F2; }
+.jellies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s); }
+.jellies li {
+  padding: var(--space-s) var(--space-m); border: 1px solid rgba(var(--slime-rgb), .3); border-radius: var(--corner-m);
+  background: rgba(var(--slime-rgb), .07); color: var(--muted); font-size: 14px;
+}
+.jellies b { display: block; color: var(--slime); font: 17px var(--serif); }
 .feature-game .panel-body p.slime-note { margin: 0; font-size: 14px; }
 
 /* Softlock Sorcerer: a panel that would rather you left */
@@ -533,6 +563,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .cards.five > :last-child { grid-column: 1 / -1; }
   .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jellies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 979px) {
   /* The top bar keeps to one line: the guilds' and Privacy links go (their sections stay). */
@@ -543,6 +574,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .pair .panel:last-child { max-width: 340px; }
   .product-body { grid-template-columns: 1fr; }
   .locks-intro { grid-template-columns: 1fr; justify-items: start; }
+  .points-grid.three { grid-template-columns: 1fr; }
   .product-body img { width: 64px; height: 64px; }
   h1 { font-size: 40px; }
   h2 { font-size: 30px; }
@@ -557,6 +589,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .vault-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stones { grid-template-columns: repeat(6, 28px); }
   .stones i { width: 28px; height: 28px; }
+  .lesson .stones { grid-template-columns: repeat(5, 28px); }
   .demo-tasks { grid-template-columns: 1fr; }
   .slime-intro { flex-direction: column; align-items: flex-start; }
   .wrap { padding: 0 var(--space-l); }
