@@ -1,4 +1,4 @@
-/* The artists' portal: its code panel, and the brief once it's open (fields to read, or inputs while filling in). */
+/* The artists' portal: its code panel, and its pages once it's open (fields to read, or inputs while filling in). */
 
 [hidden] { display: none !important; }
 
@@ -82,13 +82,46 @@ button.button { font-family: var(--sans); }
 }
 .tag.now { color: var(--success); border-color: rgba(52, 211, 153, .4); }
 .tag.idea { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
+.tag.claude { color: #FF8A5B; border-color: rgba(255, 138, 91, .5); }
+.tag.stock { color: #8EC5FF; border-color: rgba(142, 197, 255, .4); }
 .tag.p1 { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .tag.p2 { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
 .tag.p3 { color: var(--muted); }
 .tag.mine { color: #8EC5FF; border-color: rgba(142, 197, 255, .4); }
 .add { margin-top: var(--space-l); }
 
+/* The portal's pages: a tab each in the top bar, and each one's jumps to its parts */
+.page-tab {
+  font: 600 15px var(--sans); color: var(--muted); background: none; cursor: pointer;
+  min-height: 40px; padding: 0 var(--space-l); border: 1px solid transparent; border-radius: var(--corner-s);
+}
+.page-tab:hover { color: var(--text); background: var(--accent-soft); }
+.page-tab[aria-current] { color: var(--accent); border-color: var(--accent); }
+.brief [data-brief] > section { padding: 0; margin-top: var(--space-xxl); scroll-margin-top: 72px; }
+.brief [data-brief] > .intro { padding-top: 48px; margin-top: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-l); }
+
+/* Pictures: whole screens, what a card's item looks like today, and Plop's tile sheet */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-l); margin: var(--space-l) 0 var(--space-xl); }
+.shots figure, .sheet { margin: 0; }
+.shots img, .sheet img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--corner-s); }
+.sheet { margin-top: var(--space-xl); max-width: 640px; }
+.sheet img { image-rendering: pixelated; }
+figcaption { margin-top: var(--space-s); font-size: 14px; color: var(--muted); }
+.item { scroll-margin-top: 72px; }
+.item .today {
+  display: block; width: 100%; height: 160px; object-fit: contain;
+  background: var(--field); border: 1px solid var(--border); border-radius: var(--corner-s);
+}
+
+/* What Claude made, to be replaced: a group, then a link to each of its cards */
+.replace { margin: 0; display: grid; gap: var(--space-m); }
+.replace > div { display: grid; grid-template-columns: 180px 1fr; gap: var(--space-m); }
+.replace dt { font: 600 14px/1.6 var(--sans); color: var(--muted); }
+.replace dd { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); }
+
 @media (max-width: 599px) {
+  .replace > div { grid-template-columns: 1fr; gap: var(--space-xs); }
   .items .grid { grid-template-columns: 1fr; }
   .item .fields { grid-template-columns: 1fr; }
 }

@@ -1,4 +1,4 @@
-/* The Artists' Guild (the artists' portal): the code typed opens portal.bin, the brief encrypted with it.
+/* The Artists' Guild (the artists' portal): the code typed opens portal.bin, its pages encrypted with it.
 
    portal.bin is made by alloworld-portal's tools/portal.py (a private repository, where
    the readable brief lives): AES-256-GCM under a key made from the code with
@@ -40,14 +40,13 @@ async function open(code) {
   return JSON.parse(new TextDecoder().decode(plain));
 }
 
-/* Put the brief in the page, then run its script with its answers. */
+/* Put the portal's pages in this one, then run their script with its answers (it sets the title). */
 function show(content) {
   const nav = document.getElementById("portal-nav");
   nav.innerHTML = content.nav;
   nav.hidden = false;
   document.getElementById("portal-toolbar").outerHTML = content.toolbar;
   document.getElementById("main").innerHTML = content.main;
-  document.title = "Commission: Number Go Up | The Artists' Guild";
   window.PORTAL_ANSWERS = content.answers;
   const script = document.createElement("script");
   script.textContent = content.script;
