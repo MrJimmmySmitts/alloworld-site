@@ -530,7 +530,7 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 .droplet.gastro { --goo: #3F7FF5; }
 .droplet.ecto { --goo: #46B86B; }
-.droplet.secret { --goo: #A893F2; }
+.droplet.meso { --goo: #A893F2; }
 .jellies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s); }
 .jellies li {
   padding: var(--space-s) var(--space-m); border: 1px solid rgba(var(--slime-rgb), .3); border-radius: var(--corner-m);
