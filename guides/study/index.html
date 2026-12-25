@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Course</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b6b5d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Course">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#0f1413);--ink:light-dark(#14211f,#e8efec);--mut:light-dark(#53625f,#a3b3af);--line:light-dark(#8a9a96,#5b6b67);--acc:light-dark(#0b6b5d,#5fd0bb);--accink:light-dark(#fff,#06231e)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--ink);font:17px/1.55 Verdana,system-ui,sans-serif}
+main{width:100%;max-width:420px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}p{margin:.6em 0}.mut{color:var(--mut);font-size:15px}
+label{display:block;font-weight:700;margin:20px 0 6px}input,button{width:100%;min-height:50px;font:inherit;border-radius:10px;padding:10px 14px}
+input{border:1px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.06em}button{margin-top:10px;border:0;background:var(--acc);color:var(--accink);font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#state{min-height:1.6em;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Study Course</h1>
+<p id="ios" hidden><b>On an iPhone or iPad, do this first:</b> tap Share, then Add to Home Screen. Open it from there and enter the code. Progress made in Safari doesn't carry over.</p>
+<form id="unlock">
+<label for="code">Your code</label>
+<input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required aria-describedby="state">
+<button type="submit" id="open">Open</button>
+</form>
+<p id="state" aria-live="polite"></p>
+<p class="mut">You only need the code once on each device. After that it also works offline.</p>
+<noscript><p>This page needs JavaScript to open.</p></noscript>
+</main>
+<script src="lock.js"></script>
+</body>
+</html>
