@@ -6,13 +6,27 @@
   const KEPT = "guide-study";
   const $ = (id) => document.getElementById(id);
   const normalise = (code) => code.replace(/\s+/g, "").replace(/-/g, "").toUpperCase();
-  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  /* The guide is tens of megabytes, and is opened again for every page, so this has to be quick. */
+  const bytes = (text) => {
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(text);
+    const raw = atob(text), out = new Uint8Array(raw.length);
+    for (let at = 0; at < raw.length; at++) out[at] = raw.charCodeAt(at);
+    return out;
+  };
   const text64 = (raw) => btoa(String.fromCharCode(...new Uint8Array(raw)));
   const read = () => { try { return JSON.parse(localStorage.getItem(KEPT)); } catch { return null; } };
   const keep = (value) => { try { localStorage.setItem(KEPT, JSON.stringify(value)); } catch { /* asks again next time */ } };
   const forget = () => { try { localStorage.removeItem(KEPT); } catch { /* nothing kept */ } };
 
+  /* The first visit waits a moment for sw.js, so the guide is downloaded once and kept. */
+  const ready = () => {
+    const worker = navigator.serviceWorker;
+    if (!worker || worker.controller) return Promise.resolve();
+    return new Promise((done) => { worker.addEventListener("controllerchange", done, { once: true }); setTimeout(done, 3000); });
+  };
+
   async function open(kept) {
+    await settled;
     const response = await fetch("guide.bin").catch(() => null);
     if (!response || !response.ok) throw new Error("missing");
     const sealed = await response.json();
@@ -64,9 +78,11 @@
 
   if (!window.crypto?.subtle) { $("state").textContent = "This browser can't open it. Use an up-to-date browser and the https address."; return; }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const settled = ready();
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   $("ios").hidden = !apple || navigator.standalone === true;
   $("unlock").addEventListener("submit", (event) => { event.preventDefault(); attempt({ code: $("code").value }, true); });
   const kept = read();
   if (kept?.code) attempt(kept, false);
+  else settled.then(() => navigator.serviceWorker?.controller && fetch("guide.bin").catch(() => {})); // downloads while the code is typed
 })();
