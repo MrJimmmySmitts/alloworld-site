@@ -397,10 +397,10 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .panel-body .whisper { font: italic 20px/1.5 var(--serif); color: var(--text); }
 .feature-game .lock-row { justify-content: flex-start; }
 
-/* Five cards: three to the first row, two wider ones to the second, so both rows fill */
-.cards.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.cards.five > * { grid-column: span 2; }
-.cards.five > :nth-child(n+4) { grid-column: span 3; }
+/* Seven cards: three to the first row, four narrower ones to the second, so both rows fill */
+.cards.seven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.cards.seven > * { grid-column: span 4; }
+.cards.seven > :nth-child(n+4) { grid-column: span 3; }
 
 /* Magical Locks: a lock face of rune stones inside a gold rim */
 .locks { margin: 0 0 var(--space-xl); border-color: rgba(var(--accent-rgb), .55); box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .08); }
@@ -531,6 +531,9 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .droplet.gastro { --goo: #3F7FF5; }
 .droplet.ecto { --goo: #46B86B; }
 .droplet.meso { --goo: #A893F2; }
+.droplet.poly { --goo: #FB923C; }
+.droplet.velo { --goo: #FDE047; }
+.droplet.nema { --goo: #B9835A; }
 .jellies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s); }
 .jellies li {
   padding: var(--space-s) var(--space-m); border: 1px solid rgba(var(--slime-rgb), .3); border-radius: var(--corner-m);
@@ -555,12 +558,40 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .shake { animation: shake 360ms ease-in-out; }
 @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
 
+/* A game's own page: its pictures, and its panels' headings */
+.feature-game .banner h2 { font-size: 26px; }
+.slime .banner h2 { color: var(--slime); text-shadow: 0 0 14px rgba(var(--slime-rgb), .45); }
+.game-shot { margin: 0; }
+.game-shot img { width: 100%; border: 1px solid var(--border); border-radius: var(--corner-m); }
+.slime .game-shot img { border: 2px solid rgba(var(--slime-rgb), .4); }
+.game-shot figcaption { margin-top: var(--space-s); color: var(--muted); font-size: 14px; }
+.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l); }
+.patterns img { width: 360px; border: 1px solid var(--border); border-radius: var(--corner-m); }
+.locks-more.plain { border-top: 0; padding-top: 0; }
+.slime-facts li { border-color: rgba(var(--slime-rgb), .3); background: rgba(var(--slime-rgb), .07); }
+.slime-facts b { color: var(--slime); }
+.jellies .wide-jelly { grid-column: span 2; }
+
+/* News: who it's about and when, then what happened */
+.news-title { margin-bottom: var(--space-l); }
+.tight { padding-top: 0; }
+.news-list { display: grid; gap: var(--space-l); }
+.news-item { display: flex; flex-direction: column; align-items: flex-start; }
+.news-item .lock-row { align-self: stretch; }
+.news-item p { max-width: 46em; }
+.news-item .button { margin-top: auto; }
+.news-item > p:last-of-type { margin-bottom: var(--space-l); }
+.news-item > p:last-child { margin-bottom: 0; }
+.card .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); margin: 0; font-size: 14px; }
+.news-meta .badge { margin-left: 0; }
+
 /* Window sizes */
 @media (max-width: 1199px) {
   h1 { font-size: 44px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards.five > *, .cards.five > :nth-child(n+4) { grid-column: span 3; }
-  .cards.five > :last-child { grid-column: 1 / -1; }
+  .cards.seven > *, .cards.seven > :nth-child(n+4) { grid-column: span 6; }
+  .cards.seven > :last-child { grid-column: 1 / -1; }
+  .cards.latest > :last-child { grid-column: 1 / -1; }
   .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .jellies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -583,8 +614,9 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 @media (max-width: 599px) {
   .cards { grid-template-columns: 1fr; }
-  .cards.five { grid-template-columns: 1fr; }
-  .cards.five > *, .cards.five > :nth-child(n+4), .cards.five > :last-child { grid-column: auto; }
+  .cards.seven { grid-template-columns: 1fr; }
+  .cards.seven > *, .cards.seven > :nth-child(n+4), .cards.seven > :last-child { grid-column: auto; }
+  .shot-pair { grid-template-columns: 1fr; }
   .locks-points { grid-template-columns: 1fr; }
   .vault-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stones { grid-template-columns: repeat(6, 28px); }

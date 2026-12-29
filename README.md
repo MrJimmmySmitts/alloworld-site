@@ -1,8 +1,8 @@
 # alloworld-site
 
-AlloWorld's website: AlloWorld's own home page, with what it makes and its guilds, and
-the page for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up), where the app
-is downloaded. Plain static files (HTML, CSS, one small script), no build
+AlloWorld's website: AlloWorld's own home page, with what it makes and its guilds, the news,
+and the pages for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up), where the app
+is downloaded, Magical Locks and Plop. Plain static files (HTML, CSS, one small script), no build
 step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
 
 © 2026 AlloWorld (ABN 74 158 953 936), all rights reserved.
@@ -11,7 +11,10 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: Number Go Up with a fanfare demo to try, Magical Locks in a large panel of its own (the Vault of the Ancients: what it is, its numbers and charms, and a way to the full version; then The Hourglass, the run against the clock; then the tutorials, with a practice lock's card shown; then Classic in a line or two), with a rune-stone face in a gold rim, the other five games coming soon (in locked frames), Plop in a larger locked panel (a wobbling blob of blue goo, as the game's menus are, oozing out of its frame with bubbles rising in it: its design rather than what's built, so its story, its three bodies, how it plays and its jellyfish; the story's turns and how Meso, the third body, is unlocked are kept secret), Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `index.html` | AlloWorld's home page: the three latest pieces of news, Number Go Up with a fanfare demo to try, Magical Locks and Plop in a panel each (a rune-stone face in a gold rim; a wobbling blob of blue goo oozing out of its frame) with a way to their pages, the other seven games coming soon (in locked frames), Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `news/` | The news (`#latest`), newest first, and where each game has got to (`#games`). The newest three are on the home page too: change both together |
+| `magical-locks/` | Magical Locks' page: the Vault of the Ancients, The Hourglass, the tutorials and the Compendium, Classic, where to play it (`#where`), and its updates (`#updates`). It isn't a free download: never link its releases here |
+| `plop/` | Plop's page: the story, how it plays, the six bodies, the jellyfish and bosses, and its updates (`#updates`). It says what's built, not what's planned. The story's turns and how Meso is unlocked are kept secret, and there are no downloads: its repository is private |
 | `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its updates (`#updates`), each release newest first |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
@@ -27,7 +30,7 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
 | `sorcerer.js` | Softlock Sorcerer's button, which answers back six times and shows the downloads on the seventh |
 | `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
-| `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs |
+| `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs, and `images/magical-locks/` and `images/plop/` those games' |
 
 ## How it follows the app
 
@@ -48,6 +51,10 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 - **Screenshots** come from the app's `task shots` (on a real screen,
   `QT_QPA_PLATFORM=windows`), saved as WebP. The pop-outs' panel shots are each panel
   alone in a two-column window, from a throwaway profile with sample data.
+- **The two games' screenshots** are drawn by the games themselves: Plop's from its test
+  profiles, played by `tools/traveller.py` there (1440 by 810), and Magical Locks' from its window
+  with a throwaway save, played by `tools/players.py` (1120 by 820, cut to 716 tall).
+- **A release of a game** gets a piece of news and a line in its page's updates.
 - **The fanfare demo** uses the app's numbers and words (rarity XP and hold times, coin,
   the combo from three, the pop-ups' headings); change them together.
 
