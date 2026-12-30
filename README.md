@@ -26,7 +26,7 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
-| `downloads.js` | Points the download links at the files of their game's latest GitHub release (`data-repo` on a link names the repository; Number Go Up's by default) |
+| `downloads.js` | Points the download links at the files of their product's newest release in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
 | `sorcerer.js` | Softlock Sorcerer's button, which answers back six times and shows the downloads on the seventh |
 | `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
@@ -37,10 +37,11 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 - **Colours, sizes and fonts** are the app's tokens (`numbergoup/design.py` and
   `numbergoup/palette.py`, the default theme), listed at the top of `styles.css`. Change
   them there, never as a number in a rule.
-- **Downloads** need no edit for a new release: `downloads.js` asks GitHub for the latest
-  published release and links its files by their endings (`-setup.exe`,
-  `-android.apk`, ...). Without the script every link opens the latest release's page.
-  A draft release isn't "latest" until it's published.
+- **Downloads** need no edit for a new release: every product's releases are in
+  [AlloWorld-Releases](https://github.com/MrJimmmySmitts/AlloWorld-Releases), tagged
+  `<product>-v<version>`, and `downloads.js` finds the newest published one of each and links
+  its files by their endings (`-setup.exe`, `-android.apk`, ...). Without the script every
+  link opens that product's releases. A draft isn't found until it's published.
 - **The document pages** (install guides, licence, privacy policy) are made from the
   app's own files (`docs/install-desktop.md`, `docs/install-android.md`, `LICENSE`,
   `docs/privacy.md`) by `tools/build_pages.py`, so the words live in one place. Change
