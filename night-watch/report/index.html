@@ -179,7 +179,7 @@
     <p id="state" class="small" aria-live="polite"></p>
     <div class="sent small" id="sent" hidden>
       <p><strong>Saved.</strong> Now email the file (it's in your downloads) to
-        <a id="mail" href="mailto:hello@alloworld.com.au">hello@alloworld.com.au</a>, with any
+        <a id="mail" href="mailto:studio@alloworld.com.au">studio@alloworld.com.au</a>, with any
         screenshots or recordings attached.</p>
     </div>
   </form>
@@ -335,7 +335,7 @@ form.addEventListener("submit", (event) => {
   state.className = "small muted";
   state.textContent = `Report ${id} saved as “${name}”, usually in your Downloads folder.`;
   const subject = `Night Watch report ${id}: ${oneLine(field("title").value)}`;
-  document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject=" + encodeURIComponent(subject);
+  document.getElementById("mail").href = "mailto:studio@alloworld.com.au?subject=" + encodeURIComponent(subject);
   document.getElementById("sent").hidden = false;
 });
 

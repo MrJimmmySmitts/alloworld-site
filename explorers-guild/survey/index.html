@@ -185,7 +185,7 @@
     <p id="state" class="small" aria-live="polite"></p>
     <div class="sent small" id="sent" hidden>
       <p><strong>Saved. Thank you, explorer.</strong> Now email the file (it's in your downloads)
-        to <a id="mail" href="mailto:hello@alloworld.com.au">hello@alloworld.com.au</a>.</p>
+        to <a id="mail" href="mailto:studio@alloworld.com.au">studio@alloworld.com.au</a>.</p>
     </div>
   </form>
 
@@ -354,7 +354,7 @@ form.addEventListener("submit", (event) => {
   remember();
   state.className = "small muted";
   state.textContent = `Survey ${id} saved as “${name}”, usually in your Downloads folder.`;
-  document.getElementById("mail").href = "mailto:hello@alloworld.com.au?subject="
+  document.getElementById("mail").href = "mailto:studio@alloworld.com.au?subject="
     + encodeURIComponent(`Explorers' Guild survey ${id}`);
   document.getElementById("sent").hidden = false;
 });
