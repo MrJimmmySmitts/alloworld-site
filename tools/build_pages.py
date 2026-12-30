@@ -42,7 +42,6 @@ SUPPORT = """
 did, what you expected and what happened instead, and which device and version you have: the
 version is in the app's <strong>About</strong>. Never send a password, a recovery code, a
 licence key or anything from your journal or notes.</p>
-<p>Replies may take a while at the moment.</p>
 <h2>Installing and linking</h2>
 <ul>
   <li><a href="../install/windows-linux/">Installing on Windows and Linux</a>, including the
