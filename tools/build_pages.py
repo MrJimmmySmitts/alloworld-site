@@ -38,11 +38,11 @@ DROP = ("From the source, `task linux` builds it and installs it for you, with a
 
 SUPPORT = """
 <h2>Something not working?</h2>
-<p>Ask on <a href="https://github.com/MrJimmmySmitts/number-go-up/issues">the app's GitHub
-Issues</a> (it needs a free GitHub account). Say what you did, what you expected and what
-happened instead, and which device and version you have: the version is in the app's
-<strong>About</strong>. Issues are public, so never post a password, a recovery code, a
+<p>Email <a href="mailto:support@alloworld.com.au">support@alloworld.com.au</a>. Say what you
+did, what you expected and what happened instead, and which device and version you have: the
+version is in the app's <strong>About</strong>. Never send a password, a recovery code, a
 licence key or anything from your journal or notes.</p>
+<p>Replies may take a while at the moment.</p>
 <h2>Installing and linking</h2>
 <ul>
   <li><a href="../install/windows-linux/">Installing on Windows and Linux</a>, including the
@@ -80,7 +80,7 @@ def inline(text: str, folder: str) -> str:
 
 def target(link: str, folder: str) -> str:
     """Return where a link in the app's docs should lead from the site."""
-    if re.match(r"https?://", link):
+    if re.match(r"https?://|mailto:", link):
         return link
     if link.startswith("#"):
         return "#"  # a section of the full guide, which the site's page may leave out
