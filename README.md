@@ -35,6 +35,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `menu.css`, `menu.js` | How the menu looks, and how it opens: groups by a press, by pointing or from the keyboard, and one Menu button on a narrow window. Without the script every link still shows |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of their product's newest release in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
+| `goo.js` | The button that stops Plop's goo moving, and lets it go again. Anything that moves for more than five seconds needs one |
+| `tools/standards.js` | Measures every page against what a script can check of WCAG 2.2 AA: run it as its first lines say after changing how a page looks, and add new pages to its list |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
 | `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
 | `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs, and `images/magical-locks/` and `images/plop/` those games' |

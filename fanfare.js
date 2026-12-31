@@ -141,7 +141,9 @@
       item.addEventListener("pointerup", stop);
       item.addEventListener("pointercancel", stop);
       item.addEventListener("keydown", start);
-      item.addEventListener("keyup", (event) => { if (event.key === " " || event.key === "Enter") stop(); });
+      item.addEventListener("keyup", (event) => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); stop(); } });
+      // A screen reader or a voice presses without holding: that counts as done.
+      item.addEventListener("click", (event) => { if (!event.detail && !timer && !item.classList.contains("done")) complete(item, task); });
       item.addEventListener("contextmenu", (event) => event.preventDefault());
       return item;
     }

@@ -9,6 +9,7 @@
   --field: #080C14;
   --banner: #282621;
   --border: #34322C;
+  --edge: #7A7468; /* a field's outline: 3:1 against what's behind it */
   --text: #EEE8DD;
   --muted: #B3AC9F;
   --accent: #E9B949;
@@ -67,6 +68,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--accent); text-underline-offset: 3px; }
+
+::placeholder { color: var(--muted); opacity: 1; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--corner-s); }
 
@@ -189,7 +192,7 @@ section { padding: 56px 0; }
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-l); }
 .download { display: flex; flex-direction: column; gap: var(--space-m); }
 .download .button { justify-content: center; width: 100%; }
-.download .alt { font-size: 14px; color: var(--muted); }
+.download .alt { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; color: var(--muted); }
 .release-note { margin-top: var(--space-xl); color: var(--muted); font-size: 14px; }
 .updates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
 .updates li { background: var(--raised); border: 1px solid var(--border); border-radius: var(--corner-m); padding: var(--space-l) var(--space-xl); }
@@ -207,6 +210,9 @@ section { padding: 56px 0; }
 .prose p, .prose li { color: var(--text); }
 .prose li + li { margin-top: var(--space-s); }
 .prose code { font-size: 14px; background: var(--raised); padding: 1px var(--space-xs); border-radius: var(--corner-s); }
+.prose code { overflow-wrap: anywhere; }
+.prose pre { max-width: 100%; overflow-x: auto; }
+.prose pre code { overflow-wrap: normal; }
 .prose .lead, .prose .kicker { color: var(--muted); }
 
 /* The foot */
@@ -216,7 +222,7 @@ footer .wrap {
   padding-top: var(--space-xl); padding-bottom: var(--space-xl); color: var(--muted); font-size: 14px;
 }
 footer nav { display: flex; flex-wrap: wrap; gap: var(--space-l); }
-footer a { color: var(--muted); }
+footer a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); }
 footer a:hover { color: var(--accent); }
 
 /* ----- The fanfare demo: a small Bounty Board to press and hold ----- */
@@ -226,7 +232,7 @@ footer a:hover { color: var(--accent); }
 .demo-level {
   width: 56px; height: 56px; border-radius: 50%; display: grid; place-content: center; text-align: center;
   background: var(--accent); color: var(--on-accent); border: 3px solid var(--banner);
-  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .45); font: 700 10px var(--sans); line-height: 1.1;
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .45); font: 700 11px var(--sans); line-height: 1.1;
 }
 .demo-level strong { font: 22px/1 var(--serif); }
 .demo-level.up { animation: level-up 900ms ease-out; }
@@ -614,7 +620,14 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 /* Motion can be turned down */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
+/* The goo never stops by itself, so goo.js has a button for it, and without the script it's still */
+.goo-still .slime, .goo-still .slime * { animation-play-state: paused !important; }
+html:not(.js) .slime, html:not(.js) .slime * { animation: none; }
+.goo-button {
+  min-height: 32px; margin-left: auto; padding: 0 var(--space-m); border: 1px solid var(--slime); border-radius: var(--corner-s);
+  background: var(--slime-deep); color: var(--slime); font: 600 14px var(--sans); cursor: pointer;
 }
 
 /* The Sorcerer's page: a very long report, its table, its chart and a great many notes */
