@@ -75,7 +75,10 @@ PAGES: dict[str, Page] = {
         ("Making sounds", "#making"), ("Changing sounds", "#changing"), ("Music", "#music"))),
     "modallo/": Page(),
     "games/": Page(),
-    "softlock-sorcerer/": Page(), "allosecure/": Page(), "ai/": Page(),
+    "softlock-sorcerer/": Page("Softlock Sorcerer", "🧙", (
+        ("Theories", "#theories"), ("The tower", "#tower"), ("Figures", "#figures"), ("Witnesses", "#witnesses"),
+        ("The game", "#game"), ("What to do", "#advice"), ("Notes", "#notes"))),
+    "allosecure/": Page(), "ai/": Page(),
     "number-go-up/": Page("Number Go Up", _APP_ICON, (
         ("Features", "#features"), ("Side Quests", "#side-quests"), ("Free and full", "#editions"),
         ("Guilds", "#guilds"), ("Privacy", "#privacy"), ("Progress", "#updates"), ("Download", "#download"))),
