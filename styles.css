@@ -531,6 +531,22 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .slime-facts b { color: var(--slime); }
 .jellies .wide-jelly { grid-column: span 2; }
 
+/* AlloEngine and its tools: whole pictures of their windows, the modules, and the way a game is made */
+.tool-shot { margin-top: var(--space-xl); }
+.tool-points { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl) var(--space-l); }
+.modules-title { margin: var(--space-xxl) 0 var(--space-m); color: var(--accent); }
+.section-head + .modules-title { margin-top: 0; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 var(--space-xxl); margin: 0; }
+.modules > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-l); padding: var(--space-m) 0; border-top: 1px solid var(--border); }
+.modules dt { font: 18px/1.35 var(--serif); }
+.modules dd { margin: 0; color: var(--muted); }
+.modules dd span { display: block; color: var(--accent); font-size: 14px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; max-width: 52em; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 var(--space-l); padding: var(--space-l) 0; border-top: 1px solid var(--border); }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; color: var(--accent); font: 36px/1 var(--serif); }
+.steps strong { font: 20px/1.3 var(--serif); }
+.steps span { grid-column: 2; color: var(--muted); }
+
 /* News: who it's about and when, then what happened */
 .news-title { margin-bottom: var(--space-l); }
 .tight { padding-top: 0; }

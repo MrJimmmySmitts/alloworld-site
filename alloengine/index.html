@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AlloEngine | AlloWorld</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="AlloEngine is the engine AlloWorld makes its games with: working parts, such as a menu, a shop or a tower defence, put together into a game.">
 <meta name="theme-color" content="#05070D">
+<meta property="og:title" content="AlloEngine | AlloWorld">
+<meta property="og:description" content="AlloEngine is the engine AlloWorld makes its games with: working parts, such as a menu, a shop or a tower defence, put together into a game.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alloworld.com.au/images/alloengine/playing.webp">
+<link rel="canonical" href="https://alloworld.com.au/alloengine/">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../menu.css">
@@ -49,14 +54,156 @@
       </ul>
     </nav>
   </div>
+  <div class="second"><nav aria-label="AlloEngine">
+    <span class="name">AlloEngine</span>
+    <ul>
+      <li><a href="#window">The window</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#making">How a game is made</a></li>
+      <li><a href="#vision">Where it&#x27;s going</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#contact">Get in touch</a></li>
+    </ul>
+  </nav></div>
 </header>
 <!-- /menu -->
 
-<main id="main" class="wrap" data-stub>
-<article class="prose">
-<h1>AlloEngine</h1>
-<p class="lead">Still to be written, in stage 2 of the plan.</p>
-</article>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">AlloEngine</p>
+        <h1>Every game starts with parts that already work.</h1>
+        <p class="lead">AlloEngine is AlloWorld's own game engine. It holds working parts, called modules: a menu, a shop, a dungeon, a tower defence. A new game begins with the ones it needs, already built and tested, and the time goes on what makes it different.</p>
+      </div>
+      <figure class="game-shot tool-shot">
+        <img src="../images/alloengine/playing.webp" width="1440" height="860"
+             alt="AlloEngine's window. On the left, the game's parts: main menu, invasion, the end, sounds and settings. In the middle, the game being played: rows of jellyfish over a blue slime. On the right, the settings of the part in hand, such as the player's speed, size and hits.">
+        <figcaption>A game open in AlloEngine, being played as it's made. Its slime, jellyfish and scenery are stand-ins made in code.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="window">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The window</p>
+        <h2>Change it, and see it</h2>
+        <p>A game's parts are on the left, the game itself is in the middle, and everything that can be changed about a part is on the right.</p>
+      </div>
+      <div class="points-grid tool-points">
+        <div><strong>Every setting explains itself</strong><span>Each one says what it does, in plain words, right beside it.</span></div>
+        <div><strong>The game is always there</strong><span>Change a number or a colour and the game in the middle changes with it.</span></div>
+        <div><strong>Room for code of its own</strong><span>Every part has places where a game's own Python can take over, so no two games have to feel the same.</span></div>
+        <div><strong>Drawn where it's used</strong><span>A place for a picture opens in Pixallo. Save it there and it's in the game.</span></div>
+        <div><strong>Ready to give away</strong><span>A finished game is packed so that anyone can play it, with nothing else to install.</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="modules">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The modules</p>
+        <h2>What's in it</h2>
+        <p>Each module is one kind of thing a game can have. Most were made for a game of AlloWorld's first, and then made general enough for the next one.</p>
+      </div>
+      <h3 class="modules-title">In AlloEngine's window now</h3>
+      <dl class="modules">
+        <div><dt>Screens</dt><dd>Title menus, pages and settings.</dd></div>
+        <div><dt>Shooter</dt><dd>A player who slides and shoots, against waves of enemies.</dd></div>
+        <div><dt>Platformer</dt><dd>Running, jumping, climbing, swimming and dashing through levels of tiles.</dd></div>
+        <div><dt>Sound</dt><dd>Effects, and music that loops.</dd></div>
+      </dl>
+      <h3 class="modules-title">In the engine, and joining the window later</h3>
+      <dl class="modules">
+        <div><dt>Traps</dt><dd>Hidden traps, and the numbers that give them away. <span>In Magical Locks</span></dd></div>
+        <div><dt>Dungeon</dt><dd>Heroes, creatures, bosses and floors that are different every time. <span>In Plop</span></dd></div>
+        <div><dt>Towers</dt><dd>A road, the foes that walk it, and what's built beside it. <span>In The Princess' Tower</span></dd></div>
+        <div><dt>Shop</dt><dd>Customers, suppliers, stock and prices that move. <span>In Arcane Supplies</span></dd></div>
+        <div><dt>Garden</dt><dd>Things that grow in real time, even while the game is closed. <span>In Greenhouse</span></dd></div>
+        <div><dt>Ball</dt><dd>Brick breaking, and pinball. <span>In The Forge and Dungeon Delve</span></dd></div>
+        <div><dt>Trail</dt><dd>A party in single file that grows as it goes. <span>In Expeditions</span></dd></div>
+        <div><dt>Cards</dt><dd>Decks, piles, and whole games of solitaire. <span>In The Fortune Teller</span></dd></div>
+        <div><dt>Story</dt><dd>Branching stories that remember what was chosen.</dd></div>
+        <div><dt>Items</dt><dd>What a player carries, uses and combines.</dd></div>
+      </dl>
+      <h3 class="modules-title">Planned</h3>
+      <dl class="modules">
+        <div><dt>3D and first person</dt><dd>Places to walk around inside, seen through someone's eyes or from behind them.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="making">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How a game is made</p>
+        <h2>From an idea to a game</h2>
+        <p>This is how it works today.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Decide</strong><span>AlloWorld decides what the game is: its rules, its story, its look and how it should
+          feel. The decisions are written down as a plan, and nothing is built until the plan is approved.</span></li>
+        <li><strong>Assemble</strong><span>The game is put together from AlloEngine's modules. If it needs something new, that's
+          made as a module, so the next game can have it too. While AlloEngine's window is being built, this is
+          mostly done in code, written by an AI model, Anthropic's Claude.</span></li>
+        <li><strong>Draw and record</strong><span>People make the final pictures, sounds and music, and Pixallo and Echallo are
+          AlloEngine's tools for it. Until those are ready, simple stand-ins made in code hold their places.</span></li>
+        <li><strong>Play</strong><span>Each stage is played before the next one starts, and what isn't right is changed.</span></li>
+        <li><strong>Check</strong><span>Automatic tests run on every change. The engine can replay a game exactly, step by
+          step, to prove that a change to the code didn't change how it plays.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section id="vision">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Where it's going</p>
+        <h2>Games made with the engine alone</h2>
+        <p>Today, generative AI writes the code of the engine and of the games. The aim is that once AlloEngine is complete, it won't be needed: AlloWorld will make its games with the engine alone. That's a goal, and it isn't finished. The window already opens, runs and changes a game, and most of the modules have still to join it.</p>
+      </div>
+      <figure class="game-shot tool-shot">
+        <img src="../images/alloengine/menu.webp" width="1440" height="860" loading="lazy"
+             alt="AlloEngine's window with a game's main menu in hand: its title and subtitle on the right, and the menu itself, with Play, Settings and Quit, in the middle.">
+        <figcaption>A main menu, made with settings alone. The scenery behind it is a stand-in made in code.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The tools</p>
+        <h2>Made to go with it</h2>
+        <p>AlloEngine has tools of its own for what goes in a game.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Pixallo</h3>
+          <p>Pixel art, frame by frame, with a course that teaches it.</p>
+          <div class="buttons"><a class="button secondary" href="../pixallo/">See Pixallo</a></div>
+        </article>
+        <article class="card">
+          <h3>Echallo</h3>
+          <p>Sounds and music: record them, make them, change them, and lay them along tracks.</p>
+          <div class="buttons"><a class="button secondary" href="../echallo/">See Echallo</a></div>
+        </article>
+        <article class="card">
+          <h3>Modallo <span class="badge">Planned</span></h3>
+          <p>3D models, for the games you'll walk around inside.</p>
+          <div class="buttons"><a class="button secondary" href="../modallo/">About Modallo</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Get in touch</p>
+        <h2>Backing AlloWorld, or showing people its games</h2>
+        <p>If you'd like to know more about AlloEngine, or about supporting or promoting the games and apps made with it, write to <a href="mailto:studio@alloworld.com.au?subject=AlloEngine">studio@alloworld.com.au</a>.</p>
+      </div>
+      <div class="buttons"><a class="button primary" href="mailto:studio@alloworld.com.au?subject=AlloEngine">Email AlloWorld</a>
+        <a class="button secondary" href="../games/">See the games</a></div>
+    </div>
+  </section>
 </main>
 
 <!-- foot: made by tools/menu.py -->

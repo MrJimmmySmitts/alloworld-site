@@ -66,7 +66,14 @@ _APP = Page("Number Go Up", _APP_ICON, _APP_PAGES, within="number-go-up/")
 
 PAGES: dict[str, Page] = {
     "": Page(),
-    "alloengine/": Page(), "pixallo/": Page(), "echallo/": Page(), "modallo/": Page(),
+    "alloengine/": Page("AlloEngine", "", (
+        ("The window", "#window"), ("Modules", "#modules"), ("How a game is made", "#making"),
+        ("Where it's going", "#vision"), ("Tools", "#tools"), ("Get in touch", "#contact"))),
+    "pixallo/": Page("Pixallo", "", (
+        ("Drawing", "#drawing"), ("Animating", "#moving"), ("The course", "#course"))),
+    "echallo/": Page("Echallo", "", (
+        ("Making sounds", "#making"), ("Changing sounds", "#changing"), ("Music", "#music"))),
+    "modallo/": Page(),
     "games/": Page(), "softlock-sorcerer/": Page(), "allosecure/": Page(), "ai/": Page(),
     "number-go-up/": Page("Number Go Up", _APP_ICON, (
         ("Features", "#features"), ("Free and full", "#editions"), ("Guilds", "#guilds"),
