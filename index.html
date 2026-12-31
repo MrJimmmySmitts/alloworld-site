@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allo World</title>
-<meta name="description" content="AlloWorld makes games and apps from Victoria, Australia: Number Go Up, an RPG-style task tracker, and more games on the way. Private and offline: no accounts, no ads, no tracking.">
+<meta name="description" content="AlloWorld makes games and apps in Victoria, Australia, with its own game engine, AlloEngine: Number Go Up, Magical Locks, Plop and more on the way. Private and offline: no accounts, no ads, no tracking.">
 <meta name="theme-color" content="#05070D">
 <meta property="og:title" content="Allo World">
-<meta property="og:description" content="Number Go Up, an RPG-style task tracker, and more games on the way. Private and offline.">
+<meta property="og:description" content="Games and apps, and AlloEngine, the engine they're made with. Private and offline.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="menu.css">
+<script src="menu.js" defer></script>
+<script src="goo.js" defer></script>
 <script>
   // Number Go Up's sections were on this page once: send old links to its own page.
   if (["#features", "#phone", "#editions", "#privacy", "#download"].includes(location.hash)) {
@@ -19,25 +22,45 @@
 </script>
 </head>
 <body>
+<!-- menu: made by tools/menu.py -->
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to the content</a>
-
 <header class="top">
-  <div class="wrap">
-    <a class="brand wordmark" href="./" aria-label="AlloWorld, home">
-      <span class="mark" aria-hidden="true">◆</span>
-      AlloWorld
-    </a>
-    <nav aria-label="Main">
-      <a href="#made">What we make</a>
-      <a href="#games">Games</a>
-      <a href="news/">News</a>
-      <a class="wide" href="#guilds">Guilds</a>
-      <a class="wide" href="#about">About</a>
-      <a href="support/">Support</a>
-      <a class="keep" href="number-go-up/">Number Go Up</a>
+  <div class="bar">
+    <a class="brand" href="./" aria-label="AlloWorld, home" aria-current="page"><span class="mark" aria-hidden="true">◆</span> AlloWorld</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+    <nav class="main-menu" id="main-menu" aria-label="Main">
+      <ul class="menu">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-alloengine">AlloEngine</button>
+          <ul id="menu-alloengine">
+            <li><a href="alloengine/">AlloEngine</a></li>
+            <li><a href="pixallo/">Pixallo</a></li>
+            <li><a href="echallo/">Echallo</a></li>
+            <li><a href="modallo/">Modallo</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-games">Games</button>
+          <ul id="menu-games">
+            <li><a href="games/">All games</a></li>
+            <li><a href="number-go-up/">Number Go Up</a></li>
+            <li><a href="magical-locks/">Magical Locks</a></li>
+            <li><a href="plop/">Plop</a></li>
+            <li><a href="softlock-sorcerer/">Softlock Sorcerer</a></li>
+          </ul>
+        </li>
+        <li><a href="allosecure/">AlloSecure</a></li>
+        <li><a href="news/">News</a></li>
+        <li><a href="#guilds">Guilds</a></li>
+        <li><a href="ai/">How we use AI</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="support/">Support</a></li>
+      </ul>
     </nav>
   </div>
 </header>
+<!-- /menu -->
 
 <main id="main">
   <section class="hero">
@@ -46,66 +69,85 @@
         <h1>Allo World</h1>
         <p class="lead">Welcome to our world. Here we make stuff, some of it you may like.</p>
         <div class="buttons">
-          <a class="button primary" href="number-go-up/">Meet Number Go Up</a>
-          <a class="button secondary" href="#games">Peek at what's brewing</a>
+          <a class="button primary" href="alloengine/">See AlloEngine</a>
+          <a class="button secondary" href="games/">See the games</a>
         </div>
         <ul class="points">
           <li>Private and offline: no accounts, no ads, no tracking. Frankly, we're not that curious</li>
           <li>For Windows, Linux and Android, whichever you happen to have about</li>
-          <li>Made in the open, with a motley guild of testers and artists</li>
         </ul>
       </div>
-      <figure class="panel" style="margin:0">
-        <div class="banner"><h2>Out now: Number Go Up</h2><span class="muted small">Free</span></div>
-        <a href="number-go-up/"><img class="shot" src="images/town-square.webp" width="1440" height="866"
-             alt="Number Go Up's Town Square: your character with six stats, the Bounty Board of today's tasks, the journal, the Quest Board, notes and Side Quests, in dark blue and gold."></a>
-      </figure>
+      <section class="panel ai-short" id="ai" aria-labelledby="ai-title">
+        <div class="banner"><h2 id="ai-title">How we use AI</h2></div>
+        <div class="panel-body">
+          <p>Art, music and sound in everything we sell is made by people.</p>
+          <p>The code is written with AI, Anthropic's Claude. We design the games and apps, decide what gets built, and review and test everything.</p>
+          <p>The aim is to need no generative AI at all, once AlloEngine is complete.</p>
+          <div class="buttons"><a class="button secondary" href="ai/">Read all of it</a></div>
+        </div>
+      </section>
     </div>
   </section>
 
-  <section id="news">
+  <section id="alloengine">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">News</p>
-        <h2>Lately, in the town</h2>
+        <p class="kicker">AlloEngine</p>
+        <h2>Every game starts with parts that already work</h2>
+        <p>AlloEngine is AlloWorld's own game engine. A new game begins with the parts it needs, already built and tested, and the time goes on what makes it different.</p>
       </div>
-      <div class="cards latest">
-        <article class="card news-item">
-          <p class="news-meta"><span class="badge">Plop</span><time datetime="2026-12-29">29 December 2026</time></p>
-          <h3>Plop's first chapter is complete</h3>
-          <p>A third zone holds every kind of jellyfish at its toughest, and at the end of it waits the Conductor, who keeps strict time and would like you to do the same. Beating it now wins the run. The game isn't out yet, but for the first time it has an ending.</p>
-          <a class="button secondary" href="plop/#updates">About Plop</a>
+      <figure class="game-shot">
+        <a href="alloengine/"><img src="images/alloengine/playing.webp" width="1440" height="860"
+             alt="AlloEngine's window: a game's parts on the left, the game being played in the middle, and the settings of the part in hand on the right."></a>
+        <figcaption>A game open in AlloEngine, being played as it's made. Its slime, jellyfish and scenery are stand-ins made in code.</figcaption>
+      </figure>
+      <h3 class="modules-title">How a game is made</h3>
+      <ol class="flow">
+        <li><strong>Decide</strong><span>What the game is, written down as a plan.</span></li>
+        <li><strong>Assemble</strong><span>Put it together from the engine's modules.</span></li>
+        <li><strong>Draw and record</strong><span>People make the pictures, sounds and music.</span></li>
+        <li><strong>Play</strong><span>Every stage, before the next one starts.</span></li>
+        <li><strong>Check</strong><span>Automatic tests, on every change.</span></li>
+      </ol>
+      <div class="buttons"><a class="button primary" href="alloengine/">Meet AlloEngine</a>
+        <a class="button secondary" href="alloengine/#making">More on how a game is made</a></div>
+      <h3 class="modules-title" id="tools">The tools that go with it</h3>
+      <div class="game-panels">
+        <article class="panel game-panel">
+          <div class="banner"><h4>Pixallo</h4></div>
+          <img class="shot" src="images/pixallo/walk.webp" width="1440" height="900" loading="lazy" alt="Pixallo's window: a walking figure in a red shirt, large, on a grid, with six frames of the walk along the bottom.">
+          <div class="panel-body"><p>Pixel art, frame by frame, with a course that teaches it.</p>
+            <div class="buttons"><a class="button secondary" href="pixallo/">See Pixallo</a></div></div>
         </article>
-        <article class="card news-item">
-          <p class="news-meta"><span class="badge">Number Go Up</span><time datetime="2026-12-28">28 December 2026</time></p>
-          <h3>0.17: the phone shows you round</h3>
-          <p>A profile made on the phone now begins as one on the computer does: a short survey to suggest a routine, then a tour of the screens with a pretend task to finish. The phone has a proper Settings page, and a phone finds its computer again after a restart.</p>
-          <a class="button secondary" href="number-go-up/#updates">Number Go Up's updates</a>
-        </article>
-        <article class="card news-item">
-          <p class="news-meta"><span class="badge">Magical Locks</span><time datetime="2026-12-28">28 December 2026</time></p>
-          <h3>0.17.1: locks that wait for you</h3>
-          <p>Leave a lock or a run part way and it's there when you come back. The Compendium has a picture for every word, and a page of the patterns that always prove a trap. It's smoother on the phone, and the game has a page of its own now.</p>
-          <a class="button secondary" href="magical-locks/">Meet Magical Locks</a>
+        <article class="panel game-panel">
+          <div class="banner"><h4>Echallo</h4></div>
+          <img class="shot" src="images/echallo/tracks.webp" width="1440" height="800" loading="lazy" alt="Echallo's window: three named tracks, Calm, Bells and Doors, each with its loudness, and blocks of sound laid along eight bars. Sounds are listed on the left, and ways to change them on the right.">
+          <div class="panel-body"><p>Sounds and music: record them, make them, change them, and lay them along tracks.</p>
+            <div class="buttons"><a class="button secondary" href="echallo/">See Echallo</a></div></div>
         </article>
       </div>
-      <div class="buttons"><a class="button secondary" href="news/">All the news</a></div>
+      <article class="card planned">
+        <div><h4>Modallo <span class="badge">Planned</span></h4>
+          <p>3D models, for the games you'll walk around inside.</p></div>
+        <a class="button secondary" href="modallo/">About Modallo</a>
+      </article>
     </div>
   </section>
 
   <section id="made">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">What we've made, so far</p>
-        <h2>Number Go Up</h2>
-        <p>Our first app. Free for Windows, Linux and Android, because charging for it seemed
-          like a lot of bother.</p>
+        <p class="kicker">What we're making</p>
+        <h2>An app and two games</h2>
+        <p>These are the three furthest along. Seven more are on the way, and they're all on <a href="games/">the Games page</a>.</p>
       </div>
       <article class="panel product">
         <div class="banner">
           <h3>Number Go Up</h3>
-          <span class="badge">Available now</span>
+          <span class="badge">Free version out now</span>
         </div>
+        <a href="number-go-up/"><img class="shot" src="images/town-square.webp" width="1440" height="866" loading="lazy"
+             alt="Number Go Up's Town Square: your character with six stats, the Bounty Board of today's tasks, the journal, the Quest Board, notes and Side Quests, in dark blue and gold."></a>
         <div class="panel-body product-body">
           <img src="images/icon.png" alt="" width="96" height="96">
           <div>
@@ -120,37 +162,11 @@
           </div>
         </div>
       </article>
-      <article class="panel demo-panel" style="margin-top:var(--space-xl)">
-        <div class="banner">
-          <h3>Go on, finish a task</h3>
-          <span class="muted small">Press and hold</span>
-        </div>
-        <div class="panel-body">
-          <p class="demo-hint">In Number Go Up, finishing a real task pays out. Press and hold a task
-            (or hold Space on it) until its ring fills, then bask in what it earns. The washing up
-            was never this rewarding.</p>
-          <div class="fanfare-demo" data-fanfare>
-            <noscript><p class="muted">This little Bounty Board needs JavaScript to play.</p></noscript>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="games">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">The games</p>
-        <h2>Games, simmering</h2>
-        <p>Eight of them are Side Quests in Number Go Up's full version, and each is wandering off to
-          become a game of its own. We let them; it seemed rude not to. When they arrive, each
-          will be a one-off payment, not a subscription. Magical Locks is furthest along.
-          Further down, Plop has a great deal of goo, and Softlock Sorcerer is out now, though it would rather you didn't notice.</p>
-      </div>
-      <article class="panel feature-game locks" aria-label="Magical Locks, coming soon">
+      <div id="games" class="games-two">
+      <article class="panel feature-game locks">
         <div class="banner">
           <h3>Magical Locks</h3>
-          <span class="badge">🔒 Coming soon</span>
+          <span class="badge">Building</span>
         </div>
         <div class="panel-body locks-body">
           <div class="locks-intro vault-hero">
@@ -177,57 +193,11 @@
           </div>
         </div>
       </article>
-
-      <div class="cards seven">
-        <article class="card locked" aria-label="The Forge, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">⚒️</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>The Forge</h3>
-          <p>Temper blades in a brick-breaking forge: break the pure ore to raise each blade's
-            quality, and keep off the slag, cracks and rust. Mind your eyebrows.</p>
-        </article>
-        <article class="card locked" aria-label="Greenhouse, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🪴</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>Greenhouse</h3>
-          <p>Grow crops in pots over real time: plant, water, weed and harvest. It grows while
-            you're away, and nothing dies. We're not monsters.</p>
-        </article>
-        <article class="card locked" aria-label="Expeditions, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🧭</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>Expeditions</h3>
-          <p>Lead a party of adventurers in single file into the wilderness. How far from camp
-            can you get? Further than you'd think, not as far as you'd like.</p>
-        </article>
-        <article class="card locked" aria-label="Dungeon Delve, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🕯️</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>Dungeon Delve</h3>
-          <p>Take a party down a dungeon, floor by floor, on a pinball table of monsters, runes
-            and spiked walls. Tilting is frowned upon.</p>
-        </article>
-        <article class="card locked" aria-label="Arcane Supplies, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🔮</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>Arcane Supplies</h3>
-          <p>Keep a magic shop for as long as you like, with no clock running: choosy customers,
-            suppliers with deals, and rumours. The customer is usually wrong.</p>
-        </article>
-        <article class="card locked" aria-label="The Princess' Tower, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🐉</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>The Princess' Tower</h3>
-          <p>The knights have come to rescue you. You'd rather they didn't, and your baby dragons
-            agree. Hold the road for thirty waves and they'll give up.</p>
-        </article>
-        <article class="card locked" aria-label="The Fortune Teller, coming soon">
-          <div class="lock-row"><span class="icon" aria-hidden="true">🃏</span><span class="badge">🔒 Coming soon</span></div>
-          <h3>The Fortune Teller</h3>
-          <p>Solitaire at a fortune teller's table: Klondike, FreeCell and Yukon. Every deal can be
-            won, and she already knows whether you will.</p>
-        </article>
-      </div>
-
-      <article class="panel feature-game slime" aria-label="Plop, coming soon">
+      <article class="panel feature-game slime">
         <div class="slime-bubbles" aria-hidden="true"><i style="--x:60%;--s:20px;--t:19s;--d:-14s"></i><i style="--x:68%;--s:20px;--t:15s;--d:-5s"></i><i style="--x:68%;--s:16px;--t:22s;--d:-19s"></i><i style="--x:26%;--s:8px;--t:19s;--d:-9s"></i><i style="--x:21%;--s:8px;--t:20s;--d:-22s"></i><i style="--x:84%;--s:8px;--t:21s;--d:-12s"></i><i style="--x:60%;--s:20px;--t:22s;--d:-5s"></i><i style="--x:82%;--s:8px;--t:20s;--d:-2s"></i><i style="--x:10%;--s:8px;--t:15s;--d:-7s"></i><i style="--x:79%;--s:8px;--t:19s;--d:-10s"></i><i style="--x:59%;--s:20px;--t:15s;--d:-16s"></i><i style="--x:32%;--s:12px;--t:19s;--d:-0s"></i></div>
         <div class="banner">
           <h3>Plop</h3>
-          <span class="badge">🔒 Coming soon</span>
+          <span class="badge">Building</span>
           <div class="ooze" aria-hidden="true">
             <i style="--x:6%;--h:34px;--t:6s"></i><i style="--x:14%;--w:12px;--h:22px;--t:4.5s;--d:-1s"></i>
             <i style="--x:27%;--w:22px;--h:42px;--t:7s;--d:-3s"></i><i style="--x:41%;--w:10px;--h:18px;--t:5s"></i>
@@ -250,30 +220,49 @@
           </div>
         </div>
       </article>
+      </div>
+    </div>
+  </section>
 
-      <article class="panel feature-game sorcerer" aria-label="Softlock Sorcerer, early access available">
-        <div class="banner">
-          <h3>Softlock Sorcerer</h3>
-          <span class="badge">Free · Out now</span>
-        </div>
-        <div class="panel-body">
-          <p class="whisper">"His evil machinations will soon bear fruit..."</p>
-          <p>A game that does not like you. "Early Access" available NOW!</p>
-          <div class="sorcerer-row">
-            <button class="button secondary" type="button" data-sorcerer aria-controls="sorcerer-said sorcerer-downloads">Let me play</button>
-            <span id="sorcerer-said" class="sorcerer-said" aria-live="polite"></span>
-          </div>
-          <div id="sorcerer-downloads" class="sorcerer-downloads" hidden>
-            <div class="sorcerer-row">
-              <a class="button secondary" data-product="softlock-sorcerer" data-asset="-windows.zip" href="https://github.com/MrJimmmySmitts/AlloWorld-Releases/releases?q=softlock-sorcerer">Download for Windows</a>
-              <a class="button secondary" data-product="softlock-sorcerer" data-asset="-linux.tar.gz" href="https://github.com/MrJimmmySmitts/AlloWorld-Releases/releases?q=softlock-sorcerer">Download for Linux</a>
-            </div>
-            <p class="release-note"><span data-release-of="softlock-sorcerer">The latest release</span>, from
-              <a href="https://github.com/MrJimmmySmitts/AlloWorld-Releases/releases?q=softlock-sorcerer">GitHub Releases</a>. Unpack it anywhere and run SoftlockSorcerer. Check a
-              download against its <a data-product="softlock-sorcerer" data-asset="SHA256SUMS.txt" href="https://github.com/MrJimmmySmitts/AlloWorld-Releases/releases?q=softlock-sorcerer">SHA-256 sums</a>.</p>
-          </div>
-        </div>
-      </article>
+  <section id="allosecure">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">AlloSecure</p>
+        <h2>One locked file, on your own computer</h2>
+        <p>AlloSecure is AlloWorld's own password manager, for Windows, with no account and no server. AlloWorld keeps its own
+          passwords and keys in it.</p>
+      </div>
+      <div class="buttons"><a class="button secondary" href="allosecure/">About AlloSecure</a></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">News</p>
+        <h2>Lately, in the town</h2>
+      </div>
+      <div class="cards latest">
+        <article class="card news-item">
+          <p class="news-meta"><span class="badge">Number Go Up</span><time datetime="2026-12-29">29 December 2026</time></p>
+          <h3>0.18: a vault you can read</h3>
+          <p>Magical Locks' special sectors have colours and corner signs of their own now, instead of words written over the very stones you were trying to look at. Three kinds are new, most have a short tutorial, and Veiled has been told to stop being so unfair.</p>
+          <a class="button secondary" href="magical-locks/#updates">Magical Locks' progress</a>
+        </article>
+        <article class="card news-item">
+          <p class="news-meta"><span class="badge">Plop</span><time datetime="2026-12-29">29 December 2026</time></p>
+          <h3>Plop's first chapter is complete</h3>
+          <p>A third zone holds every kind of jellyfish at its toughest, and at the end of it waits the Conductor, who keeps strict time and would like you to do the same. Beating it now wins the run. The game isn't out yet, but for the first time it has an ending.</p>
+          <a class="button secondary" href="plop/#updates">About Plop</a>
+        </article>
+        <article class="card news-item">
+          <p class="news-meta"><span class="badge">Number Go Up</span><time datetime="2026-12-28">28 December 2026</time></p>
+          <h3>0.17: the phone shows you round</h3>
+          <p>A profile made on the phone now begins as one on the computer does: a short survey to suggest a routine, then a tour of the screens with a pretend task to finish. The phone has a proper Settings page, and a phone finds its computer again after a restart.</p>
+          <a class="button secondary" href="number-go-up/#updates">Number Go Up's updates</a>
+        </article>
+      </div>
+      <div class="buttons"><a class="button secondary" href="news/">All the news</a></div>
     </div>
   </section>
 
@@ -354,34 +343,9 @@
       </div>
     </div>
   </section>
-  <section id="ai">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">AI disclosure</p>
-        <h2>How AlloWorld uses AI</h2>
-        <p>AlloWorld will always be upfront about its use of AI, specifically large language
-          models and generative AI.</p>
-      </div>
-      <div class="points-grid ai-points">
-        <div><strong>Art, music and sound in everything we sell is made by people</strong><span>While
-          a game is being built, placeholders made in code with an AI assistant’s help stand in for
-          them.</span></div>
-        <div><strong>The code is written with AI</strong><span>We design the games and apps,
-          decide what gets built, and review and test everything, but the code is written by
-          Anthropic's Claude Code (in the Claude desktop app, with the Claude Opus 5.5/5.6 models).
-          AI also helps write documentation and some in-game and website text. The games and
-          apps are written in Python, and every change is automatically checked for style
-          (PEP 8), type errors, security problems and broken tests before it ships.</span></div>
-        <div><strong>Why, and what's next</strong><span>We have real concerns about the ethics of
-          the companies that build and run these models, but AlloWorld wouldn't exist without
-          them. Wherever we can, AlloWorld will advocate for ethical, environmentally sound
-          practices in AI research and in the data centres behind it, and as soon as a model we
-          can run ourselves can do this work well enough, AlloWorld will make that move.</span></div>
-      </div>
-    </div>
-  </section>
 </main>
 
+<!-- foot: made by tools/menu.py -->
 <footer>
   <div class="wrap">
     <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
@@ -393,12 +357,10 @@
       <a href="privacy/number-go-up/">Privacy policy</a>
       <a href="licence/number-go-up/">Licence</a>
       <a href="support/">Support</a>
-      <a href="#ai">How we use AI</a>
+      <a href="ai/">How we use AI</a>
     </nav>
   </div>
 </footer>
-<script src="fanfare.js" defer></script>
-<script src="downloads.js" defer></script>
-<script src="sorcerer.js" defer></script>
+<!-- /foot -->
 </body>
 </html>

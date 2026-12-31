@@ -13,26 +13,59 @@
 <link rel="canonical" href="https://alloworld.com.au/magical-locks/">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../menu.css">
+<script src="../menu.js" defer></script>
 </head>
 <body>
+<!-- menu: made by tools/menu.py -->
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to the content</a>
-
 <header class="top">
-  <div class="wrap">
-    <div class="crumbs">
-      <a class="home" href="../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span><span class="word">AlloWorld</span></a>
-      <span class="sep" aria-hidden="true">/</span
-    ><a class="brand" href="./"><span aria-hidden="true">🔐</span> Magical Locks</a>
-    </div>
-    <nav aria-label="Main">
-      <a href="#vault">The Vault</a>
-      <a class="wide" href="#hourglass">The Hourglass</a>
-      <a class="wide" href="#learn">Tutorials</a>
-      <a href="#updates">Updates</a>
-      <a class="keep" href="#where">Where to play</a>
+  <div class="bar">
+    <a class="brand" href="../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span> AlloWorld</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+    <nav class="main-menu" id="main-menu" aria-label="Main">
+      <ul class="menu">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-alloengine">AlloEngine</button>
+          <ul id="menu-alloengine">
+            <li><a href="../alloengine/">AlloEngine</a></li>
+            <li><a href="../pixallo/">Pixallo</a></li>
+            <li><a href="../echallo/">Echallo</a></li>
+            <li><a href="../modallo/">Modallo</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-games" aria-current="true">Games</button>
+          <ul id="menu-games">
+            <li><a href="../games/">All games</a></li>
+            <li><a href="../number-go-up/">Number Go Up</a></li>
+            <li><a href="../magical-locks/" aria-current="page">Magical Locks</a></li>
+            <li><a href="../plop/">Plop</a></li>
+            <li><a href="../softlock-sorcerer/">Softlock Sorcerer</a></li>
+          </ul>
+        </li>
+        <li><a href="../allosecure/">AlloSecure</a></li>
+        <li><a href="../news/">News</a></li>
+        <li><a href="../#guilds">Guilds</a></li>
+        <li><a href="../ai/">How we use AI</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
     </nav>
   </div>
+  <div class="second"><nav aria-label="Magical Locks">
+    <span class="name"><span aria-hidden="true">🔐</span> Magical Locks</span>
+    <ul>
+      <li><a href="#vault">The Vault</a></li>
+      <li><a href="#hourglass">The Hourglass</a></li>
+      <li><a href="#learn">Tutorials</a></li>
+      <li><a href="#updates">Progress</a></li>
+      <li><a href="#where">Where to play</a></li>
+    </ul>
+  </nav></div>
 </header>
+<!-- /menu -->
 
 <main id="main">
   <section class="hero">
@@ -48,15 +81,16 @@
           <a class="button secondary" href="#where">Where to play</a>
         </div>
         <ul class="points">
-          <li>Coming soon to Windows, Linux and Android</li>
+          <li>Coming to Windows, Linux and Android</li>
+          <li><span>Now at the <a href="#updates">Building stage</a></span></li>
           <li>Every lock can be opened by reasoning alone</li>
           <li>Offline and private: no account, no ads, no tracking</li>
         </ul>
       </div>
       <figure class="panel" style="margin:0">
         <div class="banner"><h2>A sanctum, part way</h2><span class="muted small">Classic</span></div>
-        <img class="shot" src="../images/magical-locks/lock.webp" width="1120" height="716"
-             alt="A sanctum in Magical Locks: a purple field of rune stones in a gold rim, split into six sectors, three of them cleared and ringed in green, with numbers and golden seals on the rest.">
+        <img class="shot" src="../images/magical-locks/lock.webp" width="1120" height="764"
+             alt="A sanctum in Magical Locks: a purple field of rune stones in a gold rim, split into six sectors, two of them cleared and ringed in green, with numbers and golden seals on the rest.">
       </figure>
     </div>
   </section>
@@ -96,16 +130,16 @@
           </ul>
           <figure class="game-shot">
             <img src="../images/magical-locks/vault.webp" width="1120" height="716" loading="lazy"
-                 alt="The first zone of the vault: a sector outlined in violet and named Far-sight, partly opened, in a wide field of shut stones.">
-            <figcaption>The first zone, with a Far-sight sector under way.</figcaption>
+                 alt="The first zone of the vault: two cleared sectors ringed in green, and beside them a Cross part way, in teal, with a plus sign on each corner and beside each number.">
+            <figcaption>The first zone, with a Cross under way: its colour and corner signs say so.</figcaption>
           </figure>
           <div class="points-grid locks-points vault-points">
             <div><strong>A charm for every sector</strong><span>A ward soaks up a trap. A scrying
               stone finds one, and a dowsing rod seals one your numbers already prove. A heart
               gives a zone one more life.</span></div>
             <div><strong>Runes that bend the rules</strong><span>In a Cross, corners don't count.
-              Far-sight counts two steps out. Timed gives you 90 seconds. Clear one for three
-              charms.</span></div>
+              In a Diagonal, only corners do. A Line looks five stones along, a Pointer shows you an
+              arrow, and Veiled keeps a few numbers to itself. Clear one for three charms.</span></div>
             <div><strong>Guardians and relics</strong><span>Guardian sectors hold more traps than
               the rest, and keep the relics and lore. What you find is yours for good, whatever
               becomes of the vault.</span></div>
@@ -153,7 +187,7 @@
             </div>
             <figure class="game-shot">
               <img src="../images/magical-locks/hourglass.webp" width="1120" height="716" loading="lazy"
-                   alt="A run of The Hourglass: cleared sectors ringed in green in the middle, and shut ones round them saying how many traps each holds, from 12 to 16.">
+                   alt="A run of The Hourglass: cleared sectors ringed in green in the middle, and shut ones round them saying how many traps each holds, from 14 to 16.">
               <figcaption>Each shut sector says how many traps it holds. Choose your trouble.</figcaption>
             </figure>
           </div>
@@ -194,7 +228,8 @@
               <div><strong>The first moves</strong><span>Sealing a trap you've proved, and opening the
                 rest round a number. That's the whole game, really.</span></div>
               <div><strong>The Vault's</strong><span>Two small zones, a dowsing rod, a ward and a heart
-                to try, and a Cross to get caught out by somewhere safe.</span></div>
+                to try, and a Cross to get caught out by somewhere safe. The other runes have short
+                ones of their own.</span></div>
               <div><strong>The Hourglass's</strong><span>Four small sectors, an upgrade to pick and
                 sand that politely waits while you read.</span></div>
             </div>
@@ -257,11 +292,22 @@
   <section id="updates">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Updates</p>
-        <h2>What's new</h2>
-        <p>Newest first. For everything else we make, there's <a href="../news/">the news</a>.</p>
+        <p class="kicker">Progress</p>
+        <h2>Where Magical Locks is</h2>
       </div>
+      <ol class="stages" aria-label="Magical Locks's stages">
+        <li class="done"><strong>Idea</strong><span>Done</span></li>
+        <li class="now" aria-current="step"><strong>Building</strong><span>Here now</span></li>
+        <li class="later"><strong>Testing</strong><span>To come</span></li>
+        <li class="later"><strong>On sale</strong><span>To come</span></li>
+      </ol>
+      <p class="stage-note">The Vault, The Hourglass, all twelve single locks and the tutorials can be played from start to finish. It isn't on sale yet, and we're still building.</p>
+      <h3 class="updates-title">What's new</h3>
       <ol class="updates">
+        <li>
+          <div class="update-head"><span class="update-version">0.18</span><strong>A vault you can read</strong><span class="muted small">December 2026</span></div>
+          <p>Every special sector in the Vault has its own colour, border and corner signs, and there are no more words over the stones. Line, Pointer and Diagonal are new. Veiled hides one number in eight, where it used to hide a third. Far-sight is gone for now. Cross, Veiled, Line, Diagonal and Pointer each have a short tutorial and a page in the Compendium, and the hardest sectors keep away from the middle.</p>
+        </li>
         <li>
           <div class="update-head"><span class="update-version">0.17</span><strong>Pictures, patterns, and locks that wait for you</strong><span class="muted small">December 2026</span></div>
           <p>The Compendium has a picture for every word, and a new Patterns page of the numbers that always prove a trap. A lock or a run you leave part way is kept, and comes back where it stood. It's smoother on the phone, which now starts with Hold to open: a tap seals and a press and hold opens, so a slip costs nothing. The smaller locks no longer ask for a difficulty. Underneath, the whole game was rebuilt on AlloEngine, the engine all our games share.</p>
@@ -283,17 +329,22 @@
   </section>
 </main>
 
+<!-- foot: made by tools/menu.py -->
 <footer>
   <div class="wrap">
-    <span>Made by <a href="../">AlloWorld</a>. © 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
       <a href="../news/">News</a>
       <a href="../number-go-up/">Number Go Up</a>
       <a href="../magical-locks/">Magical Locks</a>
       <a href="../plop/">Plop</a>
-      <a href="../#ai">How we use AI</a>
+      <a href="../privacy/number-go-up/">Privacy policy</a>
+      <a href="../licence/number-go-up/">Licence</a>
+      <a href="../support/">Support</a>
+      <a href="../ai/">How we use AI</a>
     </nav>
   </div>
 </footer>
+<!-- /foot -->
 </body>
 </html>

@@ -46,11 +46,11 @@ button.button { font-family: var(--sans); }
 .answer.empty { color: var(--muted); font-style: italic; }
 .field input, .field textarea, .field select {
   width: 100%; font: 400 15px var(--sans); color: var(--text);
-  background: var(--field); border: 1px solid var(--border); border-radius: var(--corner-s);
+  background: var(--field); border: 1px solid var(--edge); border-radius: var(--corner-s);
   padding: var(--space-s) var(--space-m);
 }
 .field textarea { min-height: 72px; resize: vertical; }
-.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); outline: none; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
 
 /* Colour swatches */
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-s); margin: var(--space-m) 0; }
@@ -111,7 +111,7 @@ figcaption { margin-top: var(--space-s); font-size: 14px; color: var(--muted); }
 .item { scroll-margin-top: 72px; }
 .item .today {
   display: block; width: 100%; height: 160px; object-fit: contain;
-  background: var(--field); border: 1px solid var(--border); border-radius: var(--corner-s);
+  background: var(--field); border: 1px solid var(--edge); border-radius: var(--corner-s);
 }
 
 /* What Claude made, to be replaced: a group, then a link to each of its cards */

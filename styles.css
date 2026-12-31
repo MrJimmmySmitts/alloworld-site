@@ -9,6 +9,7 @@
   --field: #080C14;
   --banner: #282621;
   --border: #34322C;
+  --edge: #7A7468; /* a field's outline: 3:1 against what's behind it */
   --text: #EEE8DD;
   --muted: #B3AC9F;
   --accent: #E9B949;
@@ -68,47 +69,11 @@ img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--accent); text-underline-offset: 3px; }
 
+::placeholder { color: var(--muted); opacity: 1; }
+
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--corner-s); }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-xl); }
-
-.skip {
-  position: absolute; left: var(--space-l); top: -48px; z-index: 2;
-  background: var(--accent); color: var(--on-accent); padding: var(--space-s) var(--space-l);
-  border-radius: var(--corner-s); font-weight: 600;
-}
-.skip:focus { top: var(--space-l); }
-
-/* The top bar */
-.top {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-.top .wrap {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-l);
-  min-height: 64px;
-}
-.brand {
-  display: flex; align-items: center; gap: var(--space-m);
-  color: var(--text); text-decoration: none; font: 22px/1 var(--serif); white-space: nowrap;
-}
-.brand img { width: 32px; height: 32px; }
-/* The way home, before a product's own name: AlloWorld / Number Go Up */
-.crumbs { display: flex; align-items: center; gap: var(--space-s); min-width: 0; }
-.crumbs .home {
-  display: flex; align-items: center; gap: var(--space-s); min-height: 48px;
-  color: var(--muted); text-decoration: none; font: 600 14px var(--sans); white-space: nowrap;
-}
-.crumbs .home:hover { color: var(--text); }
-.crumbs .home .mark { color: var(--accent); font-size: 18px; }
-.crumbs .sep { color: var(--muted); font-size: 18px; }
-.top nav { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
-.top nav a {
-  color: var(--muted); text-decoration: none; font: 600 14px var(--sans);
-  padding: var(--space-s) var(--space-m); border-radius: var(--corner-s);
-  transition: color var(--short) ease-out, background var(--short) ease-out;
-}
-.top nav a:hover { color: var(--text); background: var(--accent-soft); }
 
 /* Type */
 .kicker {
@@ -184,21 +149,11 @@ section { padding: 56px 0; }
   color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(var(--accent-rgb), .3);
 }
 
-/* AlloWorld's wordmark: the name beside a gold diamond */
-.wordmark .mark { color: var(--accent); font-size: 18px; }
-
 /* A product: its icon beside what it is */
 .product-body { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
 .product-body p { margin: 0; color: var(--muted); max-width: 44em; }
 .product-body .buttons { margin-top: var(--space-l); }
 
-/* A game still to come: a locked frame, dimmed, with its padlock badge */
-.card.locked {
-  position: relative; background: var(--field);
-  border: 1px dashed rgba(var(--accent-rgb), .38);
-}
-.card.locked h3, .card.locked .icon { opacity: .72; }
-.card.locked:hover { border-color: rgba(var(--accent-rgb), .6); box-shadow: inset 0 0 18px rgba(var(--accent-rgb), .1); }
 .lock-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); }
 .lock-row .badge { margin-left: 0; }
 
@@ -237,7 +192,7 @@ section { padding: 56px 0; }
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-l); }
 .download { display: flex; flex-direction: column; gap: var(--space-m); }
 .download .button { justify-content: center; width: 100%; }
-.download .alt { font-size: 14px; color: var(--muted); }
+.download .alt { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; color: var(--muted); }
 .release-note { margin-top: var(--space-xl); color: var(--muted); font-size: 14px; }
 .updates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
 .updates li { background: var(--raised); border: 1px solid var(--border); border-radius: var(--corner-m); padding: var(--space-l) var(--space-xl); }
@@ -255,7 +210,10 @@ section { padding: 56px 0; }
 .prose p, .prose li { color: var(--text); }
 .prose li + li { margin-top: var(--space-s); }
 .prose code { font-size: 14px; background: var(--raised); padding: 1px var(--space-xs); border-radius: var(--corner-s); }
-.prose .lead { color: var(--muted); }
+.prose code { overflow-wrap: anywhere; }
+.prose pre { max-width: 100%; overflow-x: auto; }
+.prose pre code { overflow-wrap: normal; }
+.prose .lead, .prose .kicker { color: var(--muted); }
 
 /* The foot */
 footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: var(--space-xxl); }
@@ -264,7 +222,7 @@ footer .wrap {
   padding-top: var(--space-xl); padding-bottom: var(--space-xl); color: var(--muted); font-size: 14px;
 }
 footer nav { display: flex; flex-wrap: wrap; gap: var(--space-l); }
-footer a { color: var(--muted); }
+footer a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); }
 footer a:hover { color: var(--accent); }
 
 /* ----- The fanfare demo: a small Bounty Board to press and hold ----- */
@@ -274,7 +232,7 @@ footer a:hover { color: var(--accent); }
 .demo-level {
   width: 56px; height: 56px; border-radius: 50%; display: grid; place-content: center; text-align: center;
   background: var(--accent); color: var(--on-accent); border: 3px solid var(--banner);
-  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .45); font: 700 10px var(--sans); line-height: 1.1;
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .45); font: 700 11px var(--sans); line-height: 1.1;
 }
 .demo-level strong { font: 22px/1 var(--serif); }
 .demo-level.up { animation: level-up 900ms ease-out; }
@@ -398,9 +356,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .lock-row { justify-content: flex-start; }
 
 /* Seven cards: three to the first row, four narrower ones to the second, so both rows fill */
-.cards.seven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.cards.seven > * { grid-column: span 4; }
-.cards.seven > :nth-child(n+4) { grid-column: span 3; }
 
 /* Magical Locks: a lock face of rune stones inside a gold rim */
 .locks { margin: 0 0 var(--space-xl); border-color: rgba(var(--accent-rgb), .55); box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .08); }
@@ -548,15 +503,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .sorcerer .banner h3 { color: var(--epic); font-size: 24px; }
 .sorcerer .badge { color: var(--epic); background: #1A1424; border-color: rgba(184, 102, 245, .45); }
 .sorcerer .panel-body .whisper { color: var(--epic); }
-.sorcerer-row { display: flex; flex-wrap: wrap; gap: var(--space-l); align-items: center; margin-top: var(--space-xl); }
-.sorcerer-row .button { background: #1A1424; color: var(--epic); border-color: rgba(184, 102, 245, .45); }
-.sorcerer-row .button:disabled { opacity: .55; cursor: not-allowed; }
-.sorcerer-downloads .sorcerer-row { margin-top: var(--space-l); }
-.sorcerer-row .button:hover { box-shadow: inset 0 0 12px rgba(184, 102, 245, .3); }
-.sorcerer .release-note { margin-top: var(--space-l); }
-.sorcerer-said { color: var(--text); font-weight: 600; min-height: 1.5em; }
-.shake { animation: shake 360ms ease-in-out; }
-@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
 
 /* A game's own page: its pictures, and its panels' headings */
 .feature-game .banner h2 { font-size: 26px; }
@@ -571,6 +517,56 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .slime-facts li { border-color: rgba(var(--slime-rgb), .3); background: rgba(var(--slime-rgb), .07); }
 .slime-facts b { color: var(--slime); }
 .jellies .wide-jelly { grid-column: span 2; }
+
+/* A product's progress: four stages along a line, each said in words too */
+.stages { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 800px; margin: 0; padding: 0; }
+.stages li { position: relative; padding-top: 40px; }
+.stages li::before { content: ""; position: absolute; z-index: 1; top: 4px; left: 0; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--muted); background: var(--bg); color: var(--on-accent); font: 700 14px/20px var(--sans); text-align: center; }
+.stages li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 24px; right: 0; height: 2px; background: var(--border); }
+.stages .done::before { content: "✓"; border-color: var(--accent); background: var(--accent); }
+.stages .done:not(:last-child)::after { background: var(--accent); }
+.stages .now::before { border: 6px solid var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .3); }
+.stages strong { display: block; font: 20px/1.3 var(--serif); }
+.stages .now strong { color: var(--accent); }
+.stages .later strong { color: var(--muted); }
+.stages span { color: var(--muted); font-size: 14px; }
+.stage-note { max-width: 44em; margin: var(--space-xl) 0 0; color: var(--muted); }
+.updates-title { margin: var(--space-xxl) 0 var(--space-l); }
+
+/* Games: the four with pages of their own, and the seven beside a picture each */
+.game-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--space-xl); }
+.game-panel { display: flex; flex-direction: column; margin: 0; }
+.game-panel .shot { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.game-panel .panel-body { display: flex; flex-direction: column; flex: 1; }
+.game-panel .panel-body p { margin: 0; color: var(--muted); }
+.game-panel .panel-body .whisper { margin-bottom: var(--space-m); }
+.game-panel .buttons { margin-top: auto; padding-top: var(--space-l); }
+.game-card { padding: 0 0 var(--space-xl); overflow: hidden; }
+.game-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--field); border-bottom: 1px solid var(--border); }
+.game-card h3 { margin: var(--space-l) var(--space-xl) 0; }
+.game-card p { margin: var(--space-s) var(--space-xl) 0; }
+@media (min-width: 600px) { /* the seventh would sit alone on its row, so it fills it */
+  .game-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; padding: 0; }
+  .game-card:last-child img { grid-row: 1 / -1; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--border); }
+  .game-card:last-child h3 { grid-area: 2 / 2; margin-top: 0; }
+  .game-card:last-child p { grid-area: 3 / 2; }
+}
+
+/* AlloEngine and its tools: whole pictures of their windows, the modules, and the way a game is made */
+.tool-shot { margin-top: var(--space-xl); }
+.tool-points { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl) var(--space-l); }
+.modules-title { margin: var(--space-xxl) 0 var(--space-m); color: var(--accent); }
+.section-head + .modules-title { margin-top: 0; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 var(--space-xxl); margin: 0; }
+.modules > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-l); padding: var(--space-m) 0; border-top: 1px solid var(--border); }
+.modules dt { font: 18px/1.35 var(--serif); }
+.modules dd { margin: 0; color: var(--muted); }
+.modules dd span { display: block; color: var(--accent); font-size: 14px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; max-width: 52em; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 var(--space-l); padding: var(--space-l) 0; border-top: 1px solid var(--border); }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; color: var(--accent); font: 36px/1 var(--serif); }
+.steps strong { font: 20px/1.3 var(--serif); }
+.steps span { grid-column: 2; color: var(--muted); }
 
 /* News: who it's about and when, then what happened */
 .news-title { margin-bottom: var(--space-l); }
@@ -589,16 +585,10 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 @media (max-width: 1199px) {
   h1 { font-size: 44px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards.seven > *, .cards.seven > :nth-child(n+4) { grid-column: span 6; }
-  .cards.seven > :last-child { grid-column: 1 / -1; }
   .cards.latest > :last-child { grid-column: 1 / -1; }
   .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .jellies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 979px) {
-  /* The top bar keeps to one line: the guilds' and Privacy links go (their sections stay). */
-  .top nav a.wide { display: none; }
 }
 @media (max-width: 839px) {
   .hero-grid, .pair { grid-template-columns: 1fr; }
@@ -614,8 +604,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 @media (max-width: 599px) {
   .cards { grid-template-columns: 1fr; }
-  .cards.seven { grid-template-columns: 1fr; }
-  .cards.seven > *, .cards.seven > :nth-child(n+4), .cards.seven > :last-child { grid-column: auto; }
   .shot-pair { grid-template-columns: 1fr; }
   .locks-points { grid-template-columns: 1fr; }
   .vault-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -625,8 +613,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .demo-tasks { grid-template-columns: 1fr; }
   .slime-intro { flex-direction: column; align-items: flex-start; }
   .wrap { padding: 0 var(--space-l); }
-  .top nav a:not(.keep) { display: none; }
-  .crumbs .home .word { display: none; }
   h1 { font-size: 34px; }
   .panel-body { padding: var(--space-l); }
 }
@@ -634,5 +620,62 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 /* Motion can be turned down */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
 }
+/* The goo never stops by itself, so goo.js has a button for it, and without the script it's still */
+.goo-still .slime, .goo-still .slime * { animation-play-state: paused !important; }
+html:not(.js) .slime, html:not(.js) .slime * { animation: none; }
+.goo-button {
+  min-height: 32px; margin-left: auto; padding: 0 var(--space-m); border: 1px solid var(--slime); border-radius: var(--corner-s);
+  background: var(--slime-deep); color: var(--slime); font: 600 14px var(--sans); cursor: pointer;
+}
+
+/* The Sorcerer's page: a very long report, its table, its chart and a great many notes */
+.case .whisper { font: italic 20px/1.5 var(--serif); color: var(--epic); }
+.case > section { margin-top: 56px; }
+.case .aside { margin: var(--space-xs) 0 var(--space-l); color: var(--muted); font: italic 16px/1.5 var(--serif); }
+.case h3 { margin: var(--space-xl) 0 0; font-size: 20px; color: var(--epic); }
+.case .contents { margin-top: var(--space-xl); padding: var(--space-l) var(--space-xl); background: var(--field); border: 1px solid rgba(184, 102, 245, .45); border-radius: var(--corner-m); }
+.case .contents ol { columns: 2 220px; margin: 0; padding-left: var(--space-xl); }
+.case .contents li + li { margin-top: 0; }
+.case .contents a { display: inline-block; padding: var(--space-xs) 0; }
+.case sup { line-height: 0; }
+.case .ref { padding: var(--space-xs); font-family: var(--sans); text-decoration: none; }
+.case .ref:hover { text-decoration: underline; }
+.case blockquote { margin: var(--space-l) 0 0; padding: var(--space-xs) 0 var(--space-xs) var(--space-l); border-left: 2px solid var(--epic); }
+.case blockquote p { margin: 0; font: 18px/1.6 var(--serif); }
+.case blockquote p + p { margin-top: var(--space-xs); color: var(--muted); font: 15px/1.5 var(--sans); }
+.table-scroll { overflow-x: auto; margin-top: var(--space-l); }
+.case table { width: 100%; border-collapse: collapse; }
+.case caption, .case figcaption { padding-bottom: var(--space-s); color: var(--muted); font-size: 14px; text-align: left; }
+.case th, .case td { padding: var(--space-s) var(--space-m); border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
+.case thead th { color: var(--accent); }
+.suspicion { max-width: 472px; margin: var(--space-xl) 0; }
+.suspicion svg { display: block; width: 100%; height: auto; margin-bottom: var(--space-s); }
+.hours { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-s) var(--space-l); }
+.floors { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-m) var(--space-l); }
+.floors dt { color: var(--accent); }
+.floors dd { margin: 0; }
+.hours dt { color: var(--accent); }
+.hours dd { margin: 0; }
+.notes { padding-left: var(--space-xxl); }
+.case .notes li { color: var(--muted); font-size: 15px; padding: var(--space-xs) var(--space-s); border-radius: var(--corner-s); }
+.case .notes li:target { background: var(--accent-soft); color: var(--text); }
+.case .notes li, .case sup a { scroll-margin-top: 96px; }
+.found { display: none; }
+.found:target { display: block; padding: var(--space-xl); background: #1A1424; border: 1px solid var(--epic); border-radius: var(--corner-l); }
+.case .found h2 { margin: 0; color: var(--epic); }
+
+/* The home page: the short word on AI, the steps of making a game, and Modallo's row */
+.ai-short { align-self: center; padding: 0; }
+.ai-short .panel-body p { margin: 0 0 var(--space-m); }
+.flow { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-l) var(--space-xl); }
+.flow li { counter-increment: step; display: grid; gap: var(--space-xs); align-content: start; padding-top: var(--space-m); border-top: 2px solid var(--accent); }
+.flow strong { font: 20px/1.3 var(--serif); }
+.flow strong::before { content: counter(step) ". "; color: var(--accent); }
+.flow span { color: var(--muted); }
+.banner h4 { margin: 0; font: 20px/1.3 var(--serif); color: var(--accent); }
+.planned { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-l); margin-top: var(--space-xl); }
+.planned h4 { margin: 0; font: 20px/1.3 var(--serif); }
+.planned p { margin: var(--space-xs) 0 0; color: var(--muted); }
+.games-two { margin-top: var(--space-xl); }

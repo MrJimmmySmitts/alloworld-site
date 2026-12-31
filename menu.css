@@ -1,0 +1,105 @@
+/* The top of every page: the skip link, the main menu, and a long page's own links in a
+   second row. tools/menu.py puts the menu itself on each page, and copies this file into
+   the two pages that work offline, so it uses only the tokens both have.
+
+   Without the script, the groups open under a pointer or the keyboard's focus, and a
+   narrow window shows the whole menu. With it (the "js" class), menu.js opens them. */
+
+.skip {
+  position: absolute; left: var(--space-l); top: -64px; z-index: 5;
+  background: var(--accent); color: var(--on-accent); padding: var(--space-m) var(--space-l);
+  border-radius: var(--corner-s); font-weight: 600;
+}
+.skip:focus { top: var(--space-s); }
+
+.top { background: var(--surface); border-bottom: 1px solid var(--border); }
+.top .bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 var(--space-l); max-width: 1200px; min-height: 64px; margin: 0 auto; padding: 0 var(--space-xl);
+}
+.top ul { list-style: none; margin: 0; padding: 0; }
+
+.brand {
+  display: flex; align-items: center; gap: var(--space-m); min-height: 48px;
+  color: var(--text); text-decoration: none; font: 22px/1 var(--serif); white-space: nowrap;
+}
+.brand .mark { color: var(--accent); font-size: 18px; }
+
+/* The main menu's links and groups */
+.menu { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.menu > li { position: relative; }
+.menu a, .menu button {
+  display: flex; align-items: center; gap: var(--space-s); width: 100%; min-height: 44px;
+  padding: 0 10px; border: 0; border-radius: var(--corner-s); background: none;
+  color: var(--muted); font: 600 14px var(--sans); text-decoration: none; text-align: left;
+  white-space: nowrap; cursor: pointer;
+}
+.menu a:hover, .menu button:hover, .menu button[aria-expanded="true"] {
+  color: var(--text); background: var(--accent-soft);
+}
+.menu button::after, .menu-button::after {
+  content: ""; width: 7px; height: 7px; margin: -4px 2px 0 0;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.menu button[aria-expanded="true"]::after, .menu-button[aria-expanded="true"]::after {
+  margin-top: 4px; transform: rotate(225deg);
+}
+
+/* Where you are: gold, and a line as well as the colour */
+.top [aria-current] { color: var(--accent); }
+.menu [aria-current], .second [aria-current] { border-radius: 0; box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* What a group holds, over the page */
+.menu ul {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 4; min-width: 200px;
+  padding: var(--space-s); background: var(--raised, #111827); border: 1px solid var(--accent);
+  border-radius: var(--corner-m); box-shadow: 0 12px 28px rgba(0, 0, 0, .6);
+}
+.menu ul [aria-current] { box-shadow: inset 2px 0 0 var(--accent); }
+.menu .open > ul { display: block; }
+html:not(.js) .menu > li:hover > ul, html:not(.js) .menu > li:focus-within > ul { display: block; }
+
+.menu-button {
+  display: none; align-items: center; gap: var(--space-m); min-height: 44px; padding: 0 var(--space-l);
+  border: 1px solid var(--accent); border-radius: var(--corner-m); background: var(--accent-soft);
+  color: var(--accent); font: 600 16px var(--sans); cursor: pointer;
+}
+
+/* A long page's own links */
+.second { background: var(--banner); border-top: 1px solid var(--border); }
+.second:has(> nav[hidden]) { display: none; }
+.second nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xs);
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--space-xl);
+}
+.second .name {
+  display: flex; align-items: center; gap: var(--space-s); min-height: 44px; margin-right: var(--space-l);
+  color: var(--text); font: 18px/1.2 var(--serif); text-decoration: none;
+}
+.second .name img { width: 24px; height: 24px; }
+.second ul { display: flex; flex-wrap: wrap; }
+.second li a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 10px;
+  color: var(--muted); font: 600 14px var(--sans); text-decoration: none; border-radius: var(--corner-s);
+}
+.second a:hover { color: var(--text); }
+.second li a:hover { background: var(--accent-soft); }
+
+/* No room for the row: one Menu button, and the same links in the same order */
+@media (max-width: 1039px) {
+  .js .menu-button { display: flex; }
+  .top .main-menu { flex-basis: 100%; padding-bottom: var(--space-m); }
+  .js .main-menu:not(.open) { display: none; }
+  .menu { display: block; border-top: 1px solid var(--border); padding-top: var(--space-s); }
+  .menu a, .menu button { min-height: 48px; font-size: 16px; }
+  .menu button { justify-content: space-between; }
+  .menu ul {
+    position: static; padding: 0 0 0 var(--space-l); background: none; border: 0; box-shadow: none;
+  }
+  html:not(.js) .menu ul { display: block; }
+}
+@media (max-width: 599px) {
+  .top .bar, .second nav { padding: 0 var(--space-l); }
+  .second ul { margin-left: -10px; }
+}
+@media print { .menu-button, .main-menu, .second, .skip { display: none !important; } }

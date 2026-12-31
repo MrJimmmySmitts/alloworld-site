@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05070D">
 <!-- One file on purpose: the page also offers itself as a download, to fill in offline.
-     So everything is inline, and links to the site are full addresses. Nothing is sent
+     So everything is inline; a saved copy's menu leads to the site itself. Nothing is sent
      anywhere: Save survey downloads a .survey.md file, which the tester emails. -->
 <style>
   :root {
     /* Midnight and Gold: the app's tokens, as in the site's styles.css. */
     --bg: #05070D; --surface: #0B101B; --raised: #111827; --field: #080C14;
-    --banner: #282621; --border: #34322C; --text: #EEE8DD; --muted: #B3AC9F;
+    --banner: #282621; --border: #34322C; --edge: #7A7468; --text: #EEE8DD; --muted: #B3AC9F;
     --accent: #E9B949; --accent-rgb: 233, 185, 73; --on-accent: #05070D; --accent-soft: #2F2B22;
     --success: #34D399; --danger: #F87171;
     --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --space-xl: 24px; --space-xxl: 32px;
@@ -30,9 +30,6 @@
   h1 { font-size: 44px; line-height: 1.1; margin-top: var(--space-m); }
   h2 { font-size: 18px; color: var(--accent); }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--space-xl); }
-  .top { background: var(--surface); border-bottom: 1px solid var(--border); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-l); }
-  .brand { color: var(--text); text-decoration: none; font: 22px/1 var(--serif); }
   .kicker { margin: 0; color: var(--accent); font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
   .lead { color: var(--muted); font-size: 18px; margin: var(--space-l) 0 0; }
   .intro { padding: 48px 0 var(--space-xxl); }
@@ -47,10 +44,11 @@
   .field .hint { font: 400 12px var(--sans); color: var(--muted); }
   .field input, .field textarea, .field select {
     font: 400 15px var(--sans); color: var(--text); background: var(--field);
-    border: 1px solid var(--border); border-radius: var(--corner-s); padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--edge); border-radius: var(--corner-s); padding: var(--space-s) var(--space-m);
   }
   .field textarea { min-height: 96px; resize: vertical; }
-  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); outline: none; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
   .field[hidden] { display: none; }
   .buttons { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: center; }
   .button {
@@ -69,7 +67,8 @@
   .sent[hidden] { display: none; }
   footer { border-top: 1px solid var(--border); padding: var(--space-xl) 0; color: var(--muted); font-size: 14px; margin-top: 48px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-l); }
-  footer nav { display: flex; gap: var(--space-l); }
+  footer nav { display: flex; flex-wrap: wrap; gap: var(--space-l); }
+  footer nav a { display: inline-flex; align-items: center; min-height: 32px; }
   @media (max-width: 599px) { h1 { font-size: 34px; } .panel-body { padding: var(--space-l); } }
   /* The survey's questions: star ratings and pills */
   .questions { display: grid; gap: var(--space-xl); }
@@ -80,7 +79,7 @@
   .stars input, .pills input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .stars span, .pills span {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-    border: 1px solid var(--border); border-radius: var(--corner-m); background: var(--field);
+    border: 1px solid var(--edge); border-radius: var(--corner-m); background: var(--field);
     color: var(--muted); font-weight: 600; padding: 0 var(--space-l);
   }
   .stars span { width: 52px; padding: 0; }
@@ -88,22 +87,163 @@
   .stars input:checked + span, .pills input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .stars input:focus-visible + span, .pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ends { display: flex; justify-content: space-between; max-width: calc(5 * 52px + 4 * var(--space-s)); margin-top: var(--space-xs); }
+/* menu.css: copied by tools/menu.py */
+/* The top of every page: the skip link, the main menu, and a long page's own links in a
+   second row. tools/menu.py puts the menu itself on each page, and copies this file into
+   the two pages that work offline, so it uses only the tokens both have.
+
+   Without the script, the groups open under a pointer or the keyboard's focus, and a
+   narrow window shows the whole menu. With it (the "js" class), menu.js opens them. */
+
+.skip {
+  position: absolute; left: var(--space-l); top: -64px; z-index: 5;
+  background: var(--accent); color: var(--on-accent); padding: var(--space-m) var(--space-l);
+  border-radius: var(--corner-s); font-weight: 600;
+}
+.skip:focus { top: var(--space-s); }
+
+.top { background: var(--surface); border-bottom: 1px solid var(--border); }
+.top .bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 var(--space-l); max-width: 1200px; min-height: 64px; margin: 0 auto; padding: 0 var(--space-xl);
+}
+.top ul { list-style: none; margin: 0; padding: 0; }
+
+.brand {
+  display: flex; align-items: center; gap: var(--space-m); min-height: 48px;
+  color: var(--text); text-decoration: none; font: 22px/1 var(--serif); white-space: nowrap;
+}
+.brand .mark { color: var(--accent); font-size: 18px; }
+
+/* The main menu's links and groups */
+.menu { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.menu > li { position: relative; }
+.menu a, .menu button {
+  display: flex; align-items: center; gap: var(--space-s); width: 100%; min-height: 44px;
+  padding: 0 10px; border: 0; border-radius: var(--corner-s); background: none;
+  color: var(--muted); font: 600 14px var(--sans); text-decoration: none; text-align: left;
+  white-space: nowrap; cursor: pointer;
+}
+.menu a:hover, .menu button:hover, .menu button[aria-expanded="true"] {
+  color: var(--text); background: var(--accent-soft);
+}
+.menu button::after, .menu-button::after {
+  content: ""; width: 7px; height: 7px; margin: -4px 2px 0 0;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.menu button[aria-expanded="true"]::after, .menu-button[aria-expanded="true"]::after {
+  margin-top: 4px; transform: rotate(225deg);
+}
+
+/* Where you are: gold, and a line as well as the colour */
+.top [aria-current] { color: var(--accent); }
+.menu [aria-current], .second [aria-current] { border-radius: 0; box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* What a group holds, over the page */
+.menu ul {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 4; min-width: 200px;
+  padding: var(--space-s); background: var(--raised, #111827); border: 1px solid var(--accent);
+  border-radius: var(--corner-m); box-shadow: 0 12px 28px rgba(0, 0, 0, .6);
+}
+.menu ul [aria-current] { box-shadow: inset 2px 0 0 var(--accent); }
+.menu .open > ul { display: block; }
+html:not(.js) .menu > li:hover > ul, html:not(.js) .menu > li:focus-within > ul { display: block; }
+
+.menu-button {
+  display: none; align-items: center; gap: var(--space-m); min-height: 44px; padding: 0 var(--space-l);
+  border: 1px solid var(--accent); border-radius: var(--corner-m); background: var(--accent-soft);
+  color: var(--accent); font: 600 16px var(--sans); cursor: pointer;
+}
+
+/* A long page's own links */
+.second { background: var(--banner); border-top: 1px solid var(--border); }
+.second:has(> nav[hidden]) { display: none; }
+.second nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xs);
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--space-xl);
+}
+.second .name {
+  display: flex; align-items: center; gap: var(--space-s); min-height: 44px; margin-right: var(--space-l);
+  color: var(--text); font: 18px/1.2 var(--serif); text-decoration: none;
+}
+.second .name img { width: 24px; height: 24px; }
+.second ul { display: flex; flex-wrap: wrap; }
+.second li a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 10px;
+  color: var(--muted); font: 600 14px var(--sans); text-decoration: none; border-radius: var(--corner-s);
+}
+.second a:hover { color: var(--text); }
+.second li a:hover { background: var(--accent-soft); }
+
+/* No room for the row: one Menu button, and the same links in the same order */
+@media (max-width: 1039px) {
+  .js .menu-button { display: flex; }
+  .top .main-menu { flex-basis: 100%; padding-bottom: var(--space-m); }
+  .js .main-menu:not(.open) { display: none; }
+  .menu { display: block; border-top: 1px solid var(--border); padding-top: var(--space-s); }
+  .menu a, .menu button { min-height: 48px; font-size: 16px; }
+  .menu button { justify-content: space-between; }
+  .menu ul {
+    position: static; padding: 0 0 0 var(--space-l); background: none; border: 0; box-shadow: none;
+  }
+  html:not(.js) .menu ul { display: block; }
+}
+@media (max-width: 599px) {
+  .top .bar, .second nav { padding: 0 var(--space-l); }
+  .second ul { margin-left: -10px; }
+}
+@media print { .menu-button, .main-menu, .second, .skip { display: none !important; } }
+/* end of menu.css */
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="https://alloworld.com.au/">AlloWorld</a>
-    <a class="small" href="https://alloworld.com.au/#explorers-guild">The Explorers' Guild</a>
+<!-- menu: made by tools/menu.py -->
+<script>document.documentElement.classList.add("js")</script>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top" data-address="https://alloworld.com.au/explorers-guild/survey/">
+  <div class="bar">
+    <a class="brand" href="../../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span> AlloWorld</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+    <nav class="main-menu" id="main-menu" aria-label="Main">
+      <ul class="menu">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-alloengine">AlloEngine</button>
+          <ul id="menu-alloengine">
+            <li><a href="../../alloengine/">AlloEngine</a></li>
+            <li><a href="../../pixallo/">Pixallo</a></li>
+            <li><a href="../../echallo/">Echallo</a></li>
+            <li><a href="../../modallo/">Modallo</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-games">Games</button>
+          <ul id="menu-games">
+            <li><a href="../../games/">All games</a></li>
+            <li><a href="../../number-go-up/">Number Go Up</a></li>
+            <li><a href="../../magical-locks/">Magical Locks</a></li>
+            <li><a href="../../plop/">Plop</a></li>
+            <li><a href="../../softlock-sorcerer/">Softlock Sorcerer</a></li>
+          </ul>
+        </li>
+        <li><a href="../../allosecure/">AlloSecure</a></li>
+        <li><a href="../../news/">News</a></li>
+        <li><a href="../../#guilds">Guilds</a></li>
+        <li><a href="../../ai/">How we use AI</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../support/">Support</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
+<!-- /menu -->
 
-<main class="wrap">
+<main id="main" class="wrap">
   <section class="intro">
     <p class="kicker">The Explorers' Guild</p>
     <h1>The Explorers' survey</h1>
     <p class="lead">A few quick questions about how the town feels after your travels. Answer
       what you like, save it, and email the file to AlloWorld. It takes about five minutes.</p>
+    <p class="small">Fields marked * need filling in.</p>
   </section>
 
   <form id="survey" novalidate>
@@ -158,7 +298,7 @@
       <div class="panel-body fields">
         <label class="field">
           <span>Explorer name <b>*</b></span>
-          <input name="name" maxlength="40" required placeholder="Your callsign">
+          <input name="name" autocomplete="nickname" maxlength="40" required placeholder="Your callsign">
         </label>
         <label class="field">
           <span>Platform</span>
@@ -194,15 +334,23 @@
     and open it in your browser.</p>
 </main>
 
+<!-- foot: made by tools/menu.py -->
 <footer>
   <div class="wrap">
     <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
+      <a href="https://alloworld.com.au/news/">News</a>
+      <a href="https://alloworld.com.au/number-go-up/">Number Go Up</a>
+      <a href="https://alloworld.com.au/magical-locks/">Magical Locks</a>
+      <a href="https://alloworld.com.au/plop/">Plop</a>
       <a href="https://alloworld.com.au/privacy/number-go-up/">Privacy policy</a>
+      <a href="https://alloworld.com.au/licence/number-go-up/">Licence</a>
       <a href="https://alloworld.com.au/support/">Support</a>
+      <a href="https://alloworld.com.au/ai/">How we use AI</a>
     </nav>
   </div>
 </footer>
+<!-- /foot -->
 
 <script>
 /* Builds the survey as a .survey.md file and downloads it: nothing is sent anywhere.
@@ -362,6 +510,98 @@ form.addEventListener("submit", (event) => {
 // The downloaded copy is already offline: its "Download this survey" link would lead nowhere.
 if (location.protocol === "file:") document.getElementById("offline").hidden = true;
 recall();
+</script>
+<script>
+/* menu.js: copied by tools/menu.py */
+// The main menu: groups that open by a press or by pointing, and the Menu button on narrow
+// windows. Tab never opens a group by itself; Enter or Space does, and Esc closes it and goes
+// back to its button. tools/menu.py copies this file into the two pages that work offline.
+
+(function () {
+  "use strict";
+
+  const top = document.querySelector(".top");
+  const button = top.querySelector(".menu-button");
+  const main = document.getElementById("main-menu");
+  const groups = [...main.querySelectorAll("li")].filter((item) => item.querySelector("ul"));
+  const narrow = matchMedia("(max-width: 1039px)");
+  const LINGER = 300; // a pointer may stray off a group this long, in ms
+
+  // A saved copy of an offline page has no site beside it: its links go to the real one.
+  if (location.protocol === "file:" && top.dataset.address) {
+    top.querySelectorAll("a").forEach((link) => {
+      link.href = new URL(link.getAttribute("href"), top.dataset.address).href;
+    });
+  }
+
+  function set(group, open) {
+    group.classList.toggle("open", open);
+    group.querySelector("button").setAttribute("aria-expanded", String(open));
+    if (!open) delete group.dataset.pointed;
+  }
+
+  function closeAll(but) {
+    groups.forEach((group) => { if (group !== but) set(group, false); });
+  }
+
+  function setMain(open) {
+    main.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (!open) closeAll();
+  }
+
+  button.addEventListener("click", () => setMain(!main.classList.contains("open")));
+
+  groups.forEach((group) => {
+    let leaving = 0;
+    group.querySelector("button").addEventListener("click", () => {
+      // A press on a group the pointer has just opened keeps it open.
+      const keep = "pointed" in group.dataset;
+      delete group.dataset.pointed;
+      closeAll(group);
+      set(group, keep || !group.classList.contains("open"));
+    });
+    group.addEventListener("pointerenter", (event) => {
+      clearTimeout(leaving);
+      if (event.pointerType !== "mouse" || narrow.matches || group.classList.contains("open")) return;
+      closeAll(group);
+      set(group, true);
+      group.dataset.pointed = "";
+    });
+    group.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || narrow.matches) return;
+      leaving = setTimeout(() => {
+        if (!group.contains(document.activeElement)) set(group, false);
+      }, LINGER);
+    });
+    group.addEventListener("focusout", (event) => {
+      if (!narrow.matches && event.relatedTarget && !group.contains(event.relatedTarget)) set(group, false);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const open = groups.find((group) => group.classList.contains("open"));
+    if (open) {
+      const inside = open.contains(document.activeElement);
+      set(open, false);
+      if (inside) open.querySelector("button").focus();
+    } else if (main.classList.contains("open")) {
+      const inside = main.contains(document.activeElement);
+      setMain(false);
+      if (inside) button.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!top.contains(event.target)) closeAll();
+  });
+
+  // A link to a part of this same page leaves the menu open over it: close it.
+  main.addEventListener("click", (event) => { if (event.target.closest("a")) setMain(false); });
+  narrow.addEventListener("change", () => setMain(false));
+})();
+/* end of menu.js */
 </script>
 </body>
 </html>

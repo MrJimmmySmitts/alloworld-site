@@ -2,7 +2,7 @@
 
 AlloWorld's website: AlloWorld's own home page, with what it makes and its guilds, the news,
 and the pages for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up), where the app
-is downloaded, Magical Locks and Plop. Plain static files (HTML, CSS, one small script), no build
+is downloaded, Magical Locks and Plop. Plain static files (HTML, CSS, a few small scripts), no build
 step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
 
 © 2026 AlloWorld (ABN 74 158 953 936), all rights reserved.
@@ -11,11 +11,17 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: the three latest pieces of news, Number Go Up with a fanfare demo to try, Magical Locks and Plop in a panel each (a rune-stone face in a gold rim; a wobbling blob of blue goo oozing out of its frame) with a way to their pages, the other seven games coming soon (in locked frames), Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `index.html` | AlloWorld's home page, in this order: welcome, with a short word on AI beside it (`#ai`), AlloEngine with how a game is made and its tools, Number Go Up (`#made`), Magical Locks and Plop (`#games`), AlloSecure, the three latest pieces of news, the guilds (Night Watch, Explorers', Artists') and about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `ai/` | How AlloWorld uses AI, in full. The home page has a short version: change them together |
+| `allosecure/` | What AlloSecure does, and that AlloWorld keeps its own passwords and keys in it. Never which keys, and no promise of how safe it is |
+| `alloengine/` | AlloEngine: its window, its modules by name (and the game each is in), how a game is made today, and the aim of making them without generative AI. It's AlloWorld's own and isn't sold, so there's no download or price here. Say what's true today, and mark an aim as an aim: investors read it |
+| `pixallo/`, `echallo/`, `modallo/` | AlloEngine's tools: what the first two do, with whole pictures of them, and Modallo, which is only planned. They say they're part of AlloEngine, and nothing about buying them |
+| `games/` | Everything to play: Number Go Up, Magical Locks, Plop and Softlock Sorcerer in a panel each, with a way to their pages, then the other seven (`#side-quests`), each with a picture |
+| `softlock-sorcerer/` | The Committee's findings on Softlock Sorcerer: a very long report, all of it made up, with a great many notes. The game's real downloads are in it somewhere, and where isn't said here. Notes are numbered in order: add one at the end, or renumber them all, and keep every number leading somewhere. No real people or companies in it |
 | `news/` | The news (`#latest`), newest first, and where each game has got to (`#games`). The newest three are on the home page too: change both together |
 | `magical-locks/` | Magical Locks' page: the Vault of the Ancients, The Hourglass, the tutorials and the Compendium, Classic, where to play it (`#where`), and its updates (`#updates`). Like every Side Quest, it isn't a free download: it's to be a one-off payment, and its repository is private, so never link its releases here |
 | `plop/` | Plop's page: the story, how it plays, the six bodies, the jellyfish and bosses, and its updates (`#updates`). It says what's built, not what's planned. The story's turns and how Meso is unlocked are kept secret, and there are no downloads: its repository is private |
-| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its updates (`#updates`), each release newest first |
+| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its progress (`#updates`): the line of stages, then each release newest first. Its Side Quests (`#side-quests`) say what your level does in each of the seven; the Games page says what each is |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
@@ -25,10 +31,13 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `portal/` | The artists' portal (not linked from the site): the art and audio brief, encrypted with a shared code. `portal.bin` is made by the private `alloworld-portal` repository's `tools/portal.py`, never edited here; `portal.js` decrypts it in the visitor's browser. Artists ask studio@alloworld.com.au for the code |
 | `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
+| `tools/menu.py` | The menu and the foot, in one place: it puts them on every page, with each long page's own links in a second row, and checks them (below) |
+| `menu.css`, `menu.js` | How the menu looks, and how it opens: groups by a press, by pointing or from the keyboard, and one Menu button on a narrow window. Without the script every link still shows |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of their product's newest release in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
+| `goo.js` | The button that stops Plop's goo moving, and lets it go again. Anything that moves for more than five seconds needs one |
+| `tools/standards.js` | Measures every page against what a script can check of WCAG 2.2 AA: run it as its first lines say after changing how a page looks, and add new pages to its list |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
-| `sorcerer.js` | Softlock Sorcerer's button, which answers back six times and shows the downloads on the seventh |
 | `popouts.js` | Cards with `data-pop` open a `<dialog>` with screenshots and more about them |
 | `images/` | The app's icon and screenshots of the Town Square and Mini view; `images/inside/` holds each panel's screenshot for the pop-outs, and `images/magical-locks/` and `images/plop/` those games' |
 
@@ -55,9 +64,31 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 - **The two games' screenshots** are drawn by the games themselves: Plop's from its test
   profiles, played by `tools/traveller.py` there (1440 by 810), and Magical Locks' from its window
   with a throwaway save, played by `tools/players.py` (1120 by 820, cut to 716 tall).
+- **AlloEngine's and its tools' pictures** are their own windows: Pixallo's and Echallo's `task shots`,
+  and AlloEngine's with its example, Slime Invaders, being played. Their captions say what's a stand-in made in code.
+- **The seven games' pictures** (`images/games/`) are drawn by each game's own code, played by its `tools/scenes.py`
+  or `tools/shots.py`. Draw them with `QT_QPA_PLATFORM=windows`: offscreen, Windows has no fonts and words come out as boxes.
+- **A product's stage** (Idea, Building, Testing, On sale) is the user's to say. It's in the `stages` list on its page, and on
+  its badge on the Games page and the point under its name at the top of its page: change them together.
 - **A release of a game** gets a piece of news and a line in its page's updates.
 - **The fanfare demo** uses the app's numbers and words (rarity XP and hold times, coin,
   the combo from three, the pop-ups' headings); change them together.
+
+## The menu
+
+Every page has the same menu, in the same order, and marks the page you're on (WCAG 2.2, level
+AA; W3C's menu tutorials). Never edit it in a page: change `MENU` or `PAGES` in `tools/menu.py`,
+or `menu.css` and `menu.js`, then
+
+```
+python tools/menu.py            puts it on every page
+python tools/menu.py --check    fails if a page differs, or a link on the site is broken
+python tools/menu.py --publish  the same, and fails if a page is still to be written
+```
+
+A new page needs its line in `PAGES` and the four `menu` and `foot` marks. The report and the
+survey can be saved to use offline, so they carry copies of `menu.css` and `menu.js`, which
+the tool keeps up to date. Run `--publish` before any change goes to `main`, which is the live site.
 
 ## Trying it
 
