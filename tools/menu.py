@@ -74,16 +74,17 @@ PAGES: dict[str, Page] = {
     "echallo/": Page("Echallo", "", (
         ("Making sounds", "#making"), ("Changing sounds", "#changing"), ("Music", "#music"))),
     "modallo/": Page(),
-    "games/": Page(), "softlock-sorcerer/": Page(), "allosecure/": Page(), "ai/": Page(),
+    "games/": Page(),
+    "softlock-sorcerer/": Page(), "allosecure/": Page(), "ai/": Page(),
     "number-go-up/": Page("Number Go Up", _APP_ICON, (
-        ("Features", "#features"), ("Free and full", "#editions"), ("Guilds", "#guilds"),
-        ("Privacy", "#privacy"), ("Updates", "#updates"), ("Download", "#download"))),
+        ("Features", "#features"), ("Side Quests", "#side-quests"), ("Free and full", "#editions"),
+        ("Guilds", "#guilds"), ("Privacy", "#privacy"), ("Progress", "#updates"), ("Download", "#download"))),
     "magical-locks/": Page("Magical Locks", "🔐", (
         ("The Vault", "#vault"), ("The Hourglass", "#hourglass"), ("Tutorials", "#learn"),
-        ("Updates", "#updates"), ("Where to play", "#where"))),
+        ("Progress", "#updates"), ("Where to play", "#where"))),
     "plop/": Page("Plop", "🫧", (
         ("The story", "#story"), ("How it plays", "#play"), ("Bodies", "#bodies"),
-        ("Jellyfish", "#jellyfish"), ("Updates", "#updates"))),
+        ("Jellyfish", "#jellyfish"), ("Progress", "#updates"))),
     "news/": Page("News", "", (("Latest", "#latest"), ("The games", "#games"))),
     "support/": Page("Number Go Up", _APP_ICON, _APP_PAGES),
     "install/windows-linux/": _APP, "install/android/": _APP,

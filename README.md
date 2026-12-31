@@ -14,10 +14,11 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `index.html` | AlloWorld's home page: the three latest pieces of news, Number Go Up with a fanfare demo to try, Magical Locks and Plop in a panel each (a rune-stone face in a gold rim; a wobbling blob of blue goo oozing out of its frame) with a way to their pages, the other seven games coming soon (in locked frames), Softlock Sorcerer's panel, whose button answers back and gives up its free downloads on the seventh press, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
 | `alloengine/` | AlloEngine: its window, its modules by name (and the game each is in), how a game is made today, and the aim of making them without generative AI. It's AlloWorld's own and isn't sold, so there's no download or price here. Say what's true today, and mark an aim as an aim: investors read it |
 | `pixallo/`, `echallo/`, `modallo/` | AlloEngine's tools: what the first two do, with whole pictures of them, and Modallo, which is only planned. They say they're part of AlloEngine, and nothing about buying them |
+| `games/` | Everything to play: Number Go Up, Magical Locks, Plop and Softlock Sorcerer in a panel each, with a way to their pages, then the other seven (`#side-quests`), each with a picture |
 | `news/` | The news (`#latest`), newest first, and where each game has got to (`#games`). The newest three are on the home page too: change both together |
 | `magical-locks/` | Magical Locks' page: the Vault of the Ancients, The Hourglass, the tutorials and the Compendium, Classic, where to play it (`#where`), and its updates (`#updates`). Like every Side Quest, it isn't a free download: it's to be a one-off payment, and its repository is private, so never link its releases here |
 | `plop/` | Plop's page: the story, how it plays, the six bodies, the jellyfish and bosses, and its updates (`#updates`). It says what's built, not what's planned. The story's turns and how Meso is unlocked are kept secret, and there are no downloads: its repository is private |
-| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its updates (`#updates`), each release newest first |
+| `number-go-up/` | Number Go Up's page: features (each card opens a pop-out with screenshots and more), a fanfare demo, phone and computer, free and full, privacy, downloads, and its progress (`#updates`): the line of stages, then each release newest first. Its Side Quests (`#side-quests`) say what your level does in each of the seven; the Games page says what each is |
 | `install/windows-linux/`, `install/android/` | How to install the app, and link a phone to a computer |
 | `support/` | Where to get help, forgotten passwords, the full version |
 | `licence/number-go-up/` | The app's end-user licence |
@@ -61,6 +62,10 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
   with a throwaway save, played by `tools/players.py` (1120 by 820, cut to 716 tall).
 - **AlloEngine's and its tools' pictures** are their own windows: Pixallo's and Echallo's `task shots`,
   and AlloEngine's with its example, Slime Invaders, being played. Their captions say what's a stand-in made in code.
+- **The seven games' pictures** (`images/games/`) are drawn by each game's own code, played by its `tools/scenes.py`
+  or `tools/shots.py`. Draw them with `QT_QPA_PLATFORM=windows`: offscreen, Windows has no fonts and words come out as boxes.
+- **A product's stage** (Idea, Building, Testing, On sale) is the user's to say. It's in the `stages` list on its page, and on
+  its badge on the Games page and the point under its name at the top of its page: change them together.
 - **A release of a game** gets a piece of news and a line in its page's updates.
 - **The fanfare demo** uses the app's numbers and words (rarity XP and hold times, coin,
   the combo from three, the pop-ups' headings); change them together.
