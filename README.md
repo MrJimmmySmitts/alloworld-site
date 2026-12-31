@@ -11,7 +11,9 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | AlloWorld's home page: the three latest pieces of news, Number Go Up with a fanfare demo to try, Magical Locks and Plop in a panel each (a rune-stone face in a gold rim; a wobbling blob of blue goo oozing out of its frame) with a way to their pages, the other seven games coming soon (in locked frames), a word to Softlock Sorcerer's page, the guilds (Night Watch, Explorers', Artists'), about, and how AlloWorld uses AI (`#ai`, linked from the footer). Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `index.html` | AlloWorld's home page, in this order: welcome, with a short word on AI beside it (`#ai`), AlloEngine with how a game is made and its tools, Number Go Up (`#made`), Magical Locks and Plop (`#games`), AlloSecure, the three latest pieces of news, the guilds (Night Watch, Explorers', Artists') and about. Old links to Number Go Up's sections (`/#download`, `/#features`...) are sent on to its page |
+| `ai/` | How AlloWorld uses AI, in full. The home page has a short version: change them together |
+| `allosecure/` | What AlloSecure does, and that AlloWorld keeps its own passwords and keys in it. Never which keys, and no promise of how safe it is |
 | `alloengine/` | AlloEngine: its window, its modules by name (and the game each is in), how a game is made today, and the aim of making them without generative AI. It's AlloWorld's own and isn't sold, so there's no download or price here. Say what's true today, and mark an aim as an aim: investors read it |
 | `pixallo/`, `echallo/`, `modallo/` | AlloEngine's tools: what the first two do, with whole pictures of them, and Modallo, which is only planned. They say they're part of AlloEngine, and nothing about buying them |
 | `games/` | Everything to play: Number Go Up, Magical Locks, Plop and Softlock Sorcerer in a panel each, with a way to their pages, then the other seven (`#side-quests`), each with a picture |

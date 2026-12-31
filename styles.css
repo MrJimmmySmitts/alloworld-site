@@ -151,13 +151,6 @@ section { padding: 56px 0; }
 .product-body p { margin: 0; color: var(--muted); max-width: 44em; }
 .product-body .buttons { margin-top: var(--space-l); }
 
-/* A game still to come: a locked frame, dimmed, with its padlock badge */
-.card.locked {
-  position: relative; background: var(--field);
-  border: 1px dashed rgba(var(--accent-rgb), .38);
-}
-.card.locked h3, .card.locked .icon { opacity: .72; }
-.card.locked:hover { border-color: rgba(var(--accent-rgb), .6); box-shadow: inset 0 0 18px rgba(var(--accent-rgb), .1); }
 .lock-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); }
 .lock-row .badge { margin-left: 0; }
 
@@ -214,7 +207,7 @@ section { padding: 56px 0; }
 .prose p, .prose li { color: var(--text); }
 .prose li + li { margin-top: var(--space-s); }
 .prose code { font-size: 14px; background: var(--raised); padding: 1px var(--space-xs); border-radius: var(--corner-s); }
-.prose .lead { color: var(--muted); }
+.prose .lead, .prose .kicker { color: var(--muted); }
 
 /* The foot */
 footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: var(--space-xxl); }
@@ -357,9 +350,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .feature-game .lock-row { justify-content: flex-start; }
 
 /* Seven cards: three to the first row, four narrower ones to the second, so both rows fill */
-.cards.seven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.cards.seven > * { grid-column: span 4; }
-.cards.seven > :nth-child(n+4) { grid-column: span 3; }
 
 /* Magical Locks: a lock face of rune stones inside a gold rim */
 .locks { margin: 0 0 var(--space-xl); border-color: rgba(var(--accent-rgb), .55); box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .08); }
@@ -589,8 +579,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 @media (max-width: 1199px) {
   h1 { font-size: 44px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards.seven > *, .cards.seven > :nth-child(n+4) { grid-column: span 6; }
-  .cards.seven > :last-child { grid-column: 1 / -1; }
   .cards.latest > :last-child { grid-column: 1 / -1; }
   .locks-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -610,8 +598,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 }
 @media (max-width: 599px) {
   .cards { grid-template-columns: 1fr; }
-  .cards.seven { grid-template-columns: 1fr; }
-  .cards.seven > *, .cards.seven > :nth-child(n+4), .cards.seven > :last-child { grid-column: auto; }
   .shot-pair { grid-template-columns: 1fr; }
   .locks-points { grid-template-columns: 1fr; }
   .vault-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -666,3 +652,17 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
 .found { display: none; }
 .found:target { display: block; padding: var(--space-xl); background: #1A1424; border: 1px solid var(--epic); border-radius: var(--corner-l); }
 .case .found h2 { margin: 0; color: var(--epic); }
+
+/* The home page: the short word on AI, the steps of making a game, and Modallo's row */
+.ai-short { align-self: center; padding: 0; }
+.ai-short .panel-body p { margin: 0 0 var(--space-m); }
+.flow { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-l) var(--space-xl); }
+.flow li { counter-increment: step; display: grid; gap: var(--space-xs); align-content: start; padding-top: var(--space-m); border-top: 2px solid var(--accent); }
+.flow strong { font: 20px/1.3 var(--serif); }
+.flow strong::before { content: counter(step) ". "; color: var(--accent); }
+.flow span { color: var(--muted); }
+.banner h4 { margin: 0; font: 20px/1.3 var(--serif); color: var(--accent); }
+.planned { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-l); margin-top: var(--space-xl); }
+.planned h4 { margin: 0; font: 20px/1.3 var(--serif); }
+.planned p { margin: var(--space-xs) 0 0; color: var(--muted); }
+.games-two { margin-top: var(--space-xl); }
