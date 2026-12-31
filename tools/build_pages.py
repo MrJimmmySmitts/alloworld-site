@@ -23,6 +23,8 @@ import re
 import sys
 from pathlib import Path
 
+import menu
+
 SITE = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/MrJimmmySmitts/number-go-up/blob/main/"
 
@@ -196,28 +198,12 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/png" href="{up}images/favicon.png">
 <link rel="stylesheet" href="{up}styles.css">
+<link rel="stylesheet" href="{up}menu.css">
+<script src="{up}menu.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
-
-<header class="top">
-  <div class="wrap">
-    <div class="crumbs">
-      <a class="home" href="{up}" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span><span class="word">AlloWorld</span></a>
-      <span class="sep" aria-hidden="true">/</span
-    ><a class="brand" href="{up}number-go-up/" aria-label="Number Go Up">
-      <img src="{up}images/icon.png" alt="" width="32" height="32">
-      Number Go Up
-    </a>
-    </div>
-    <nav aria-label="Main">
-      <a href="{up}install/windows-linux/">Windows and Linux</a>
-      <a href="{up}install/android/">Android</a>
-      <a href="{up}support/">Support</a>
-      <a class="keep" href="{up}number-go-up/#download">Download</a>
-    </nav>
-  </div>
-</header>
+<!-- menu: made by tools/menu.py -->
+<!-- /menu -->
 
 <main id="main" class="wrap">
 <article class="prose">
@@ -227,16 +213,8 @@ def page(title: str, kicker: str, intro: str, body: str, depth: int, description
 </article>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 <a href="{up}">AlloWorld</a> (ABN 74 158 953 936). All rights reserved.</span>
-    <nav aria-label="Footer">
-      <a href="{up}privacy/number-go-up/">Privacy policy</a>
-      <a href="{up}licence/number-go-up/">Licence</a>
-      <a href="{up}support/">Support</a>
-    </nav>
-  </div>
-</footer>
+<!-- foot: made by tools/menu.py -->
+<!-- /foot -->
 </body>
 </html>
 """
@@ -279,7 +257,7 @@ def write(path: str, text: str) -> None:
     """Write a page under the site, in UTF-8 with LF line ends."""
     target_file = SITE / path / "index.html"
     target_file.parent.mkdir(parents=True, exist_ok=True)
-    target_file.write_bytes(text.encode("utf-8"))
+    target_file.write_bytes(menu.fill(f"{path}/", text).encode("utf-8"))
     print(f"wrote {target_file.relative_to(SITE).as_posix()}")
 
 

@@ -72,44 +72,6 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-xl); }
 
-.skip {
-  position: absolute; left: var(--space-l); top: -48px; z-index: 2;
-  background: var(--accent); color: var(--on-accent); padding: var(--space-s) var(--space-l);
-  border-radius: var(--corner-s); font-weight: 600;
-}
-.skip:focus { top: var(--space-l); }
-
-/* The top bar */
-.top {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-.top .wrap {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-l);
-  min-height: 64px;
-}
-.brand {
-  display: flex; align-items: center; gap: var(--space-m);
-  color: var(--text); text-decoration: none; font: 22px/1 var(--serif); white-space: nowrap;
-}
-.brand img { width: 32px; height: 32px; }
-/* The way home, before a product's own name: AlloWorld / Number Go Up */
-.crumbs { display: flex; align-items: center; gap: var(--space-s); min-width: 0; }
-.crumbs .home {
-  display: flex; align-items: center; gap: var(--space-s); min-height: 48px;
-  color: var(--muted); text-decoration: none; font: 600 14px var(--sans); white-space: nowrap;
-}
-.crumbs .home:hover { color: var(--text); }
-.crumbs .home .mark { color: var(--accent); font-size: 18px; }
-.crumbs .sep { color: var(--muted); font-size: 18px; }
-.top nav { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
-.top nav a {
-  color: var(--muted); text-decoration: none; font: 600 14px var(--sans);
-  padding: var(--space-s) var(--space-m); border-radius: var(--corner-s);
-  transition: color var(--short) ease-out, background var(--short) ease-out;
-}
-.top nav a:hover { color: var(--text); background: var(--accent-soft); }
-
 /* Type */
 .kicker {
   margin: 0; color: var(--accent); font: 700 12px var(--sans);
@@ -183,9 +145,6 @@ section { padding: 56px 0; }
   font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase;
   color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(var(--accent-rgb), .3);
 }
-
-/* AlloWorld's wordmark: the name beside a gold diamond */
-.wordmark .mark { color: var(--accent); font-size: 18px; }
 
 /* A product: its icon beside what it is */
 .product-body { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
@@ -596,10 +555,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .vault-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .jellies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 979px) {
-  /* The top bar keeps to one line: the guilds' and Privacy links go (their sections stay). */
-  .top nav a.wide { display: none; }
-}
 @media (max-width: 839px) {
   .hero-grid, .pair { grid-template-columns: 1fr; }
   .pair .panel:last-child { max-width: 340px; }
@@ -625,8 +580,6 @@ dialog.pop[open] { animation: pop-in 180ms ease-out; }
   .demo-tasks { grid-template-columns: 1fr; }
   .slime-intro { flex-direction: column; align-items: flex-start; }
   .wrap { padding: 0 var(--space-l); }
-  .top nav a:not(.keep) { display: none; }
-  .crumbs .home .word { display: none; }
   h1 { font-size: 34px; }
   .panel-body { padding: var(--space-l); }
 }

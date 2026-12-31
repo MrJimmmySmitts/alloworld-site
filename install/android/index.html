@@ -8,28 +8,57 @@
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../menu.css">
+<script src="../../menu.js" defer></script>
 </head>
 <body>
+<!-- menu: made by tools/menu.py -->
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to the content</a>
-
 <header class="top">
-  <div class="wrap">
-    <div class="crumbs">
-      <a class="home" href="../../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span><span class="word">AlloWorld</span></a>
-      <span class="sep" aria-hidden="true">/</span
-    ><a class="brand" href="../../number-go-up/" aria-label="Number Go Up">
-      <img src="../../images/icon.png" alt="" width="32" height="32">
-      Number Go Up
-    </a>
-    </div>
-    <nav aria-label="Main">
-      <a href="../../install/windows-linux/">Windows and Linux</a>
-      <a href="../../install/android/">Android</a>
-      <a href="../../support/">Support</a>
-      <a class="keep" href="../../number-go-up/#download">Download</a>
+  <div class="bar">
+    <a class="brand" href="../../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span> AlloWorld</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+    <nav class="main-menu" id="main-menu" aria-label="Main">
+      <ul class="menu">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-alloengine">AlloEngine</button>
+          <ul id="menu-alloengine">
+            <li><a href="../../alloengine/">AlloEngine</a></li>
+            <li><a href="../../pixallo/">Pixallo</a></li>
+            <li><a href="../../echallo/">Echallo</a></li>
+            <li><a href="../../modallo/">Modallo</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-games" aria-current="true">Games</button>
+          <ul id="menu-games">
+            <li><a href="../../games/">All games</a></li>
+            <li><a href="../../number-go-up/" aria-current="true">Number Go Up</a></li>
+            <li><a href="../../magical-locks/">Magical Locks</a></li>
+            <li><a href="../../plop/">Plop</a></li>
+            <li><a href="../../softlock-sorcerer/">Softlock Sorcerer</a></li>
+          </ul>
+        </li>
+        <li><a href="../../allosecure/">AlloSecure</a></li>
+        <li><a href="../../news/">News</a></li>
+        <li><a href="../../#guilds">Guilds</a></li>
+        <li><a href="../../ai/">How we use AI</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../support/">Support</a></li>
+      </ul>
     </nav>
   </div>
+  <div class="second"><nav aria-label="Number Go Up">
+    <a class="name" href="../../number-go-up/"><img src="../../images/icon.png" alt="" width="24" height="24"> Number Go Up</a>
+    <ul>
+      <li><a href="../../install/windows-linux/">Windows and Linux</a></li>
+      <li><a href="../../install/android/" aria-current="page">Android</a></li>
+      <li><a href="../../number-go-up/#download">Download</a></li>
+    </ul>
+  </nav></div>
 </header>
+<!-- /menu -->
 
 <main id="main" class="wrap">
 <article class="prose">
@@ -72,15 +101,22 @@
 </article>
 </main>
 
+<!-- foot: made by tools/menu.py -->
 <footer>
   <div class="wrap">
-    <span>© 2026 <a href="../../">AlloWorld</a> (ABN 74 158 953 936). All rights reserved.</span>
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
+      <a href="../../news/">News</a>
+      <a href="../../number-go-up/">Number Go Up</a>
+      <a href="../../magical-locks/">Magical Locks</a>
+      <a href="../../plop/">Plop</a>
       <a href="../../privacy/number-go-up/">Privacy policy</a>
       <a href="../../licence/number-go-up/">Licence</a>
       <a href="../../support/">Support</a>
+      <a href="../../ai/">How we use AI</a>
     </nav>
   </div>
 </footer>
+<!-- /foot -->
 </body>
 </html>

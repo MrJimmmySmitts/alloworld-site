@@ -12,31 +12,60 @@
 <link rel="canonical" href="https://alloworld.com.au/number-go-up/">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../menu.css">
+<script src="../menu.js" defer></script>
 </head>
 <body>
+<!-- menu: made by tools/menu.py -->
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to the content</a>
-
 <header class="top">
-  <div class="wrap">
-    <div class="crumbs">
-      <a class="home" href="../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span><span class="word">AlloWorld</span></a>
-      <span class="sep" aria-hidden="true">/</span
-    ><a class="brand" href="./" aria-label="Number Go Up">
-      <img src="../images/icon.png" alt="" width="32" height="32">
-      Number Go Up
-    </a>
-    </div>
-    <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#editions">Free and full</a>
-      <a class="wide" href="#guilds">Guilds</a>
-      <a class="wide" href="#privacy">Privacy</a>
-      <a class="wide" href="#updates">Updates</a>
-      <a href="../support/">Support</a>
-      <a class="keep" href="#download">Download</a>
+  <div class="bar">
+    <a class="brand" href="../" aria-label="AlloWorld, home"><span class="mark" aria-hidden="true">◆</span> AlloWorld</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+    <nav class="main-menu" id="main-menu" aria-label="Main">
+      <ul class="menu">
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-alloengine">AlloEngine</button>
+          <ul id="menu-alloengine">
+            <li><a href="../alloengine/">AlloEngine</a></li>
+            <li><a href="../pixallo/">Pixallo</a></li>
+            <li><a href="../echallo/">Echallo</a></li>
+            <li><a href="../modallo/">Modallo</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false" aria-controls="menu-games" aria-current="true">Games</button>
+          <ul id="menu-games">
+            <li><a href="../games/">All games</a></li>
+            <li><a href="../number-go-up/" aria-current="page">Number Go Up</a></li>
+            <li><a href="../magical-locks/">Magical Locks</a></li>
+            <li><a href="../plop/">Plop</a></li>
+            <li><a href="../softlock-sorcerer/">Softlock Sorcerer</a></li>
+          </ul>
+        </li>
+        <li><a href="../allosecure/">AlloSecure</a></li>
+        <li><a href="../news/">News</a></li>
+        <li><a href="../#guilds">Guilds</a></li>
+        <li><a href="../ai/">How we use AI</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
     </nav>
   </div>
+  <div class="second"><nav aria-label="Number Go Up">
+    <span class="name"><img src="../images/icon.png" alt="" width="24" height="24"> Number Go Up</span>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#editions">Free and full</a></li>
+      <li><a href="#guilds">Guilds</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+  </nav></div>
 </header>
+<!-- /menu -->
 
 <main id="main">
   <section class="hero">
@@ -338,16 +367,23 @@
   </section>
 </main>
 
+<!-- foot: made by tools/menu.py -->
 <footer>
   <div class="wrap">
-    <span>Number Go Up is made by <a href="../">AlloWorld</a>. © 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
+    <span>© 2026 AlloWorld (ABN 74 158 953 936). All rights reserved.</span>
     <nav aria-label="Footer">
+      <a href="../news/">News</a>
+      <a href="../number-go-up/">Number Go Up</a>
+      <a href="../magical-locks/">Magical Locks</a>
+      <a href="../plop/">Plop</a>
       <a href="../privacy/number-go-up/">Privacy policy</a>
       <a href="../licence/number-go-up/">Licence</a>
       <a href="../support/">Support</a>
+      <a href="../ai/">How we use AI</a>
     </nav>
   </div>
 </footer>
+<!-- /foot -->
 
 <dialog id="pop-character" class="pop" aria-labelledby="pop-character-title">
   <div class="banner"><h3 id="pop-character-title">Your character</h3><button class="pop-close" type="button" aria-label="Close">✕</button></div>

@@ -2,7 +2,7 @@
 
 AlloWorld's website: AlloWorld's own home page, with what it makes and its guilds, the news,
 and the pages for [Number Go Up](https://github.com/MrJimmmySmitts/number-go-up), where the app
-is downloaded, Magical Locks and Plop. Plain static files (HTML, CSS, one small script), no build
+is downloaded, Magical Locks and Plop. Plain static files (HTML, CSS, a few small scripts), no build
 step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves it as is.
 
 © 2026 AlloWorld (ABN 74 158 953 936), all rights reserved.
@@ -25,6 +25,8 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `portal/` | The artists' portal (not linked from the site): the art and audio brief, encrypted with a shared code. `portal.bin` is made by the private `alloworld-portal` repository's `tools/portal.py`, never edited here; `portal.js` decrypts it in the visitor's browser. Artists ask studio@alloworld.com.au for the code |
 | `brief/number-go-up/` | The brief's old address: sends visitors on to `portal/` |
 | `tools/build_pages.py` | Makes the pages above from the app's own docs |
+| `tools/menu.py` | The menu and the foot, in one place: it puts them on every page, with each long page's own links in a second row, and checks them (below) |
+| `menu.css`, `menu.js` | How the menu looks, and how it opens: groups by a press, by pointing or from the keyboard, and one Menu button on a narrow window. Without the script every link still shows |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
 | `downloads.js` | Points the download links at the files of their product's newest release in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
@@ -58,6 +60,22 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 - **A release of a game** gets a piece of news and a line in its page's updates.
 - **The fanfare demo** uses the app's numbers and words (rarity XP and hold times, coin,
   the combo from three, the pop-ups' headings); change them together.
+
+## The menu
+
+Every page has the same menu, in the same order, and marks the page you're on (WCAG 2.2, level
+AA; W3C's menu tutorials). Never edit it in a page: change `MENU` or `PAGES` in `tools/menu.py`,
+or `menu.css` and `menu.js`, then
+
+```
+python tools/menu.py            puts it on every page
+python tools/menu.py --check    fails if a page differs, or a link on the site is broken
+python tools/menu.py --publish  the same, and fails if a page is still to be written
+```
+
+A new page needs its line in `PAGES` and the four `menu` and `foot` marks. The report and the
+survey can be saved to use offline, so they carry copies of `menu.css` and `menu.js`, which
+the tool keeps up to date. Run `--publish` before any change goes to `main`, which is the live site.
 
 ## Trying it
 
