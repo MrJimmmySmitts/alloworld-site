@@ -34,7 +34,7 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
 | `tools/menu.py` | The menu and the foot, in one place: it puts them on every page, with each long page's own links in a second row, and checks them (below) |
 | `menu.css`, `menu.js` | How the menu looks, and how it opens: groups by a press, by pointing or from the keyboard, and one Menu button on a narrow window. Without the script every link still shows |
 | `styles.css` | The app's design system in CSS: Midnight and Gold, the 4 px grid, type scale and corners |
-| `downloads.js` | Points the download links at the files of their product's newest release in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
+| `downloads.js` | Points each download link at the newest of its product's releases that has its file in the public AlloWorld-Releases repository (`data-product` on a link names the product; Number Go Up by default) |
 | `goo.js` | The button that stops Plop's goo moving, and lets it go again. Anything that moves for more than five seconds needs one |
 | `tools/standards.js` | Measures every page against what a script can check of WCAG 2.2 AA: run it as its first lines say after changing how a page looks, and add new pages to its list |
 | `fanfare.js` | A small Bounty Board to press and hold: the app's XP and coin chips, coin bursts, combo, critical, level-up and board-cleared pop-ups, with the app's numbers and words. Still under reduced motion |
@@ -48,8 +48,9 @@ step, served by GitHub Pages; any static host (Cloudflare Pages, Netlify) serves
   them there, never as a number in a rule.
 - **Downloads** need no edit for a new release: every product's releases are in
   [AlloWorld-Releases](https://github.com/MrJimmmySmitts/AlloWorld-Releases), tagged
-  `<product>-v<version>`, and `downloads.js` finds the newest published one of each and links
-  its files by their endings (`-setup.exe`, `-android.apk`, ...). Without the script every
+  `<product>-v<version>`, and `downloads.js` links each button to the
+  newest published one with that file, by its ending (`-setup.exe`, `-android.apk`, ...), so a
+  version can come out for Windows first. Keep an older release up while a button needs it. Without the script every
   link opens that product's releases. A draft isn't found until it's published.
 - **The document pages** (install guides, licence, privacy policy) are made from the
   app's own files (`docs/install-desktop.md`, `docs/install-android.md`, `LICENSE`,
